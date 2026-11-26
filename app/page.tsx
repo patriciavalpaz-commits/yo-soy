@@ -19,6 +19,7 @@ import { StickyCtaMobile } from "@/components/landing/ui";
 import { HeroVisual } from "@/components/app/HeroVisual";
 import { Logo } from "@/components/app/Logo";
 import { LuzPresenta } from "@/components/app/LuzPresenta";
+import { FirmaCreadora } from "@/components/app/FirmaCreadora";
 
 const CTA_HREF = "/onboarding";
 const CTA_LABEL = "Empezar mi pausa de hoy";
@@ -147,6 +148,7 @@ export default function PaginaDeVentas() {
         nombre="la Garantía de Paz"
         condicionMarked="Si en 15 días Yo Soy no te ayuda a tener tu pausa con Dios, nos escribes y [b]te devolvemos todo[/b]. Sin preguntas."
         pisoLegal="Respaldada por Hotmart · 15 días"
+        firma={<FirmaCreadora />}
       />
 
       {/* 8. FAQ — objeciones de la ficha, en orden de fuerza */}

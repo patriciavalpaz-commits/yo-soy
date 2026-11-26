@@ -1,4 +1,5 @@
 'use client';
+import type { ReactNode } from 'react';
 
 // KIT DE LANDING — §7 GARANTÍA (blueprint: 55 §7)
 // Franja propia compacta (48-64px) bajo la oferta — NO una línea perdida.
@@ -25,7 +26,7 @@ export interface GarantiaProps {
   id?: string;
 }
 
-export function Garantia({ nombre, condicionMarked, pisoLegal, icon: Icono = ShieldCheck, id }: GarantiaProps) {
+export function Garantia({ nombre, condicionMarked, pisoLegal, icon: Icono = ShieldCheck, id, firma }: GarantiaProps & { firma?: ReactNode }) {
   warnCopy('Garantía → condición', condicionMarked, 30);
   const { contenedor, item } = useReveal();
 
@@ -63,6 +64,8 @@ export function Garantia({ nombre, condicionMarked, pisoLegal, icon: Icono = Shi
             </div>
           </Hairline>
         </motion.div>
+        {/* Extensión Yo Soy: la firma real de la creadora, bajo la garantía */}
+        {firma && <motion.div variants={item}>{firma}</motion.div>}
       </motion.div>
     </SectionShell>
   );
