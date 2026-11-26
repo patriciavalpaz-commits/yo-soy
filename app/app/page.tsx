@@ -1,0 +1,306 @@
+"use client";
+
+// HOY — el ritual diario (M0 de 56): 1) el dato de hoy (versículo nuevo + Luz recuerda ayer) · 2) la acción de 1 tap
+// (¿cómo llegas hoy?) · 3) la racha visible, no protagonista (estado M4 si falta la pausa) · 4) el insight de la semana.
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { motion, useReducedMotion } from "motion/react";
+import { Check } from "lucide-react";
+import { BatteryLow, CloudRain, DeviceMobile, HandsPraying, Sun } from "@phosphor-icons/react";
+import { CifraAnimada } from "@/components/landing/CifraAnimada";
+import { PantallaBloqueo } from "@/components/app/PantallaBloqueo";
+import { Resalta } from "@/components/onboarding/piezas";
+import { ANIMO_CORTO, LUZ_SOBRE_AYER, versiculoDelDia } from "@/lib/contenido";
+import { leerRespuestas, type Animo } from "@/lib/onboarding";
+import { fondoPorId, leerFondo } from "@/lib/preferencias";
+import { animoFrecuente, calcularRacha, hoyISO, pausaDe, registrarAnimo, semanaActual, sumarDias } from "@/lib/progreso";
+import { useEnCliente } from "@/lib/useEnCliente";
+import { useProgreso } from "@/lib/useProgreso";
+
+const OPCIONES: { id: Animo; Icono: typeof Sun }[] = [
+  { id: "ansiosa", Icono: CloudRain },
+  { id: "cansada", Icono: BatteryLow },
+  { id: "lejos", Icono: HandsPraying },
+  { id: "en-paz", Icono: Sun },
+];
+
+const EnlaceVivo = motion.create(Link);
+const MARCA_RECIEN = "yosoy:pausa-recien";
+
+function leerMarca(): boolean {
+  try {
+    return sessionStorage.getItem(MARCA_RECIEN) === "1";
+  } catch (e) {
+    console.warn("[hoy] no se pudo leer la marca", e);
+    return false;
+  }
+}
+
+const DIAS = ["L", "M", "M", "J", "V", "S", "D"];
+
+function saludo(h: number): string {
+  return h < 12 ? "Buenos días" : h < 19 ? "Buenas tardes" : "Buenas noches";
+}
+
+export default function Hoy() {
+  const reduce = useReducedMotion();
+  const router = useRouter();
+  const enCliente = useEnCliente();
+  const pausas = useProgreso();
+  const [yendo, setYendo] = useState<Animo | null>(null);
+  // Al salir de Hoy (la pantalla queda oculta, no se desmonta) se libera el bloqueo de doble toque.
+  useEffect(() => () => setYendo(null), []);
+  // La celebración (brillo + check con resorte) solo justo después del Amén, no en cada visita.
+  // Se lee al renderizar (la app conserva pantallas ocultas entre navegaciones, así que no basta con leerlo al montar).
+  const celebrar = enCliente && leerMarca();
+  useEffect(() => {
+    if (!celebrar) return;
+    const t = setTimeout(() => {
+      try {
+        sessionStorage.removeItem(MARCA_RECIEN);
+      } catch (e) {
+        console.warn("[hoy] no se pudo limpiar la marca", e);
+      }
+    }, 1500);
+    return () => clearTimeout(t);
+  }, [celebrar]);
+
+  if (!enCliente || pausas === null) {
+    return (
+      <div className="flex flex-col gap-4 pt-8" aria-busy="true">
+        <div className="h-10 w-2/3 animate-pulse rounded-lg bg-[var(--surface-2)]" />
+        <div className="h-64 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-2)]" />
+        <div className="h-24 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-2)]" />
+      </div>
+    );
+  }
+
+  const ahora = new Date();
+  const hoy = hoyISO(ahora);
+  const nombre = leerRespuestas()?.nombre ?? "";
+  const hoyPausa = pausaDe(hoy, pausas);
+  const ayer = pausaDe(sumarDias(hoy, -1), pausas);
+  const racha = calcularRacha(pausas, hoy);
+  const semana = semanaActual(pausas, hoy);
+  const insight = animoFrecuente(pausas, hoy);
+  const v = versiculoDelDia(hoy);
+  const fondo = fondoPorId(leerFondo());
+  const fecha = ahora.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" });
+  const circ = 2 * Math.PI * 22;
+  const lleno = Math.min(racha.dias, 7) / 7;
+
+  const entrar = (i: number) =>
+    reduce
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 } }
+      : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.4, delay: 0.06 * i, ease: [0.16, 1, 0.3, 1] as const } };
+
+  return (
+    <div className="pt-6">
+      {/* Encabezado: fecha real + saludo + racha (visible, no protagonista) */}
+      <motion.header {...entrar(0)} className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold text-[var(--text-secondary)]">{fecha.charAt(0).toUpperCase() + fecha.slice(1)}</p>
+          <h1 className="mt-1 text-2xl font-semibold leading-tight [font-family:var(--font-display)]">
+            {saludo(ahora.getHours())}
+            {nombre ? `, ${nombre}` : ""}
+          </h1>
+        </div>
+        <Link
+          href="/app/yo"
+          aria-label={`Racha de ${racha.dias} ${racha.dias === 1 ? "día" : "días"}${racha.hoyHecha ? "" : ", falta la pausa de hoy"}`}
+          className="relative flex size-14 shrink-0 items-center justify-center"
+        >
+          {racha.hoyHecha && (
+            <motion.span
+              aria-hidden="true"
+              className="absolute -inset-2 rounded-full"
+              style={{ background: "radial-gradient(circle, color-mix(in oklab, var(--accent-2) 40%, transparent), transparent 70%)" }}
+              initial={reduce || !celebrar ? false : { scale: 0.5, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 170, damping: 22, delay: 0.3 }}
+            />
+          )}
+          <svg viewBox="0 0 50 50" className="absolute size-14 -rotate-90" aria-hidden="true">
+            <circle cx="25" cy="25" r="22" fill="none" stroke="color-mix(in oklab, var(--text-secondary) 20%, transparent)" strokeWidth="3" />
+            <motion.circle
+              cx="25"
+              cy="25"
+              r="22"
+              fill="none"
+              stroke={racha.hoyHecha ? "var(--accent-2)" : "color-mix(in oklab, var(--text-secondary) 55%, transparent)"}
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeDasharray={circ}
+              initial={reduce ? false : { strokeDashoffset: circ }}
+              animate={{ strokeDashoffset: circ * (1 - lleno) }}
+              transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            />
+          </svg>
+          <span className="relative flex flex-col items-center leading-none">
+            <span className={`text-sm font-bold tabular-nums ${racha.hoyHecha ? "" : "text-[var(--text-secondary)]"}`}>
+              {racha.dias === 0 ? "Día" : <CifraAnimada valor={String(racha.dias)} duracion={0.7} />}
+            </span>
+            <span className="text-[11px] font-bold tracking-tight text-[var(--text-secondary)]">{racha.dias === 0 ? "1" : racha.dias === 1 ? "DÍA" : "DÍAS"}</span>
+          </span>
+        </Link>
+      </motion.header>
+
+      {/* 1. El dato de hoy: Luz recuerda ayer (la inversión de ayer cambia lo que la app dice hoy) */}
+      {!racha.hoyHecha && (
+        <motion.div {...entrar(1)} className="mt-4 flex items-center gap-2">
+          <span className="relative size-12 shrink-0 overflow-hidden rounded-full border-2 border-[var(--surface)] bg-[var(--surface-2)] shadow-[var(--shadow-1)]">
+            <Image src="/imagenes/luz.png" alt="Luz" fill sizes="48px" className="object-cover object-top" />
+          </span>
+          <p className="rounded-[var(--radius-card)] bg-[var(--surface)] px-4 py-3 text-sm font-medium leading-relaxed shadow-[var(--shadow-1)]">
+            {ayer ? LUZ_SOBRE_AYER[ayer.animo] : "Hoy empezamos juntas. Elige cómo llegas y te acompaño."}
+          </p>
+        </motion.div>
+      )}
+
+      <motion.section {...entrar(2)} aria-label="Tu versículo de hoy" className="relative mt-4">
+        <PantallaBloqueo
+          className="h-52 rounded-[var(--radius-card)] shadow-[var(--shadow-2)]"
+          cita={v.cita}
+          versiculo={v.texto}
+          sello
+          fondoSrc={fondo.src}
+          fondoPosicion={fondo.posicion}
+        />
+        <EnlaceVivo
+          href="/app/fondos"
+          whileTap={{ scale: 0.94 }}
+          aria-label="Ponerlo de fondo en mi celular"
+          className="absolute right-3 top-3 z-10 flex size-11 items-center justify-center rounded-full bg-[var(--glass-ink)] text-[var(--on-photo)] backdrop-blur-md"
+        >
+          <DeviceMobile size={22} weight="duotone" aria-hidden="true" />
+        </EnlaceVivo>
+      </motion.section>
+
+      {/* 2. La acción de 1 tap → 3. la pausa */}
+      <motion.section {...entrar(3)} aria-labelledby="titulo-pausa" className="mt-4">
+        {racha.hoyHecha ? (
+          <div
+            className="flex items-center gap-3 rounded-[var(--radius-card)] p-4 shadow-[var(--shadow-1)]"
+            style={{ background: "linear-gradient(180deg, color-mix(in oklab, var(--accent-2) 14%, var(--surface)), var(--surface))" }}
+          >
+            <motion.span
+              initial={reduce || !celebrar ? false : { scale: 0.4 }}
+              animate={{ scale: 1 }}
+              transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.25 }}
+              className="flex size-10 shrink-0 items-center justify-center rounded-full"
+              style={{ background: "linear-gradient(180deg, var(--accent-soft), var(--accent))" }}
+            >
+              <Check size={20} strokeWidth={3} color="var(--on-accent)" aria-hidden="true" />
+            </motion.span>
+            <div>
+              <h2 id="titulo-pausa" className="text-lg font-semibold [font-family:var(--font-display)]">Tu pausa de hoy está hecha</h2>
+              <p className="text-sm text-[var(--text-secondary)]">Mañana te espera un versículo nuevo.</p>
+            </div>
+          </div>
+        ) : (
+          <div className="rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">
+            <h2 id="titulo-pausa" className="text-lg font-semibold [font-family:var(--font-display)]">
+              ¿Cómo <Resalta>llegas</Resalta> hoy?
+            </h2>
+            <div role="group" aria-label="Cómo llegas hoy" className="mt-3 grid grid-cols-2 gap-2">
+              {OPCIONES.map(({ id, Icono }) => {
+                const sel = (yendo ?? hoyPausa?.animo) === id;
+                return (
+                  <motion.button
+                    key={id}
+                    type="button"
+                    aria-label={`${ANIMO_CORTO[id]}: empezar mi pausa`}
+                    aria-pressed={sel}
+                    disabled={yendo !== null}
+                    whileTap={{ scale: 0.97 }}
+                    onClick={() => {
+                      if (yendo) return;
+                      setYendo(id);
+                      registrarAnimo(id, hoy);
+                      router.push("/app/orar");
+                    }}
+                    className={`flex min-h-12 items-center gap-2 rounded-[var(--radius-button)] px-3 text-left text-sm font-semibold ${
+                      sel
+                        ? "border-2 border-[var(--accent)] bg-[color-mix(in_oklab,var(--accent)_10%,var(--surface))]"
+                        : "border border-[color-mix(in_oklab,var(--text-primary)_12%,transparent)] bg-[var(--bg)]"
+                    }`}
+                  >
+                    <Icono size={20} weight={sel ? "fill" : "duotone"} color="var(--accent)" className="shrink-0" aria-hidden="true" />
+                    <span className="flex min-w-0 flex-col leading-tight">
+                      {ANIMO_CORTO[id]}
+                      {!hoyPausa && ayer?.animo === id && <span className="text-[11px] font-bold text-[var(--accent)]">Como ayer</span>}
+                    </span>
+                  </motion.button>
+                );
+              })}
+            </div>
+            {hoyPausa ? (
+              <EnlaceVivo
+                href="/app/orar"
+                whileTap={{ scale: 0.97 }}
+                transition={{ duration: 0.12 }}
+                className="mt-4 flex h-14 items-center justify-center gap-2 rounded-[var(--radius-button)] text-base font-semibold text-[var(--on-accent)] shadow-[0_10px_24px_-8px_color-mix(in_oklab,var(--accent)_60%,transparent)] [background:var(--cta-bg)]"
+              >
+                Empezar mi pausa de 3 minutos
+              </EnlaceVivo>
+            ) : (
+              <p className="mt-3 text-sm text-[var(--text-secondary)]">Toca cómo llegas y empieza tu pausa.</p>
+            )}
+          </div>
+        )}
+      </motion.section>
+
+      {/* Racha de la semana (visible, no protagonista) */}
+      <motion.section {...entrar(4)} aria-label="Tu semana" className="mt-4 rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+          <h2 className="text-lg font-semibold [font-family:var(--font-display)]">Tu semana</h2>
+          <p className="text-xs text-[var(--text-secondary)]">
+            {racha.hoyHecha ? "Hoy ya cuenta" : racha.dias === 0 ? "Tu primera pausa empieza tu racha" : "Tu pausa de hoy mantiene tu racha"}
+          </p>
+        </div>
+        <ol className="mt-3 grid grid-cols-7 gap-1 text-center">
+          {semana.map((d, i) => (
+            <li key={d.fecha} className="flex flex-col items-center gap-1">
+              <span className={`text-xs font-semibold ${d.esHoy ? "text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}`}>{DIAS[i]}</span>
+              <span
+                aria-label={`${d.fecha}${d.hecha ? ", pausa hecha" : ""}`}
+                className={`flex size-8 items-center justify-center rounded-full ${
+                  d.hecha ? "" : d.esHoy ? "border-2 border-dashed border-[var(--accent)]" : "bg-[var(--surface-2)]"
+                }`}
+                style={d.hecha ? { background: "linear-gradient(180deg, var(--accent-soft), var(--accent))" } : undefined}
+              >
+                {d.hecha && <Check size={14} strokeWidth={3.4} color="var(--on-accent)" aria-hidden="true" />}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </motion.section>
+
+      {!insight && (
+        <motion.p {...entrar(5)} className="mt-4 rounded-[var(--radius-card)] border border-dashed border-[color-mix(in_oklab,var(--accent)_35%,transparent)] p-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+          <span className="block text-xs font-bold uppercase tracking-widest text-[var(--accent)]">Muy pronto</span>
+          Con tus primeras pausas, Luz te cuenta cómo vas llegando cada semana.
+        </motion.p>
+      )}
+
+      {/* 4. El insight que no sabía (la inversión hecha visible) */}
+      {insight && (
+        <motion.section {...entrar(5)} aria-label="Lo que Luz notó" className="mt-4 rounded-[var(--radius-card)] p-4 shadow-[var(--shadow-2)]"
+          style={{
+            border: "1px solid transparent",
+            background:
+              "linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, color-mix(in oklab, var(--accent) 45%, transparent), color-mix(in oklab, var(--accent) 15%, transparent) 60%) border-box",
+          }}
+        >
+          <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">Lo que Luz notó</p>
+          <p className="mt-1 text-base leading-relaxed">
+            Llegaste <strong className="font-semibold">{ANIMO_CORTO[insight.animo].toLowerCase()}</strong> {insight.veces} de tus últimos {insight.dias} días. Está bien: para eso es esta pausa.
+          </p>
+        </motion.section>
+      )}
+    </div>
+  );
+}

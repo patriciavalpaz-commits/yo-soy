@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@import "../components/landing/tokens.css";
+
+/* Tokens de la app (FICHA-ARTE.md — "Amanecer"). El kit de la página de ventas usa los de tokens.css;
+   aquí se exponen como utilidades de Tailwind para el resto de la app. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--text-primary);
+  --color-ink-2: var(--text-secondary);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-figtree), "Segoe UI", sans-serif;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* En capa base para que las utilidades (focus:outline-none, focus:border-…) puedan ajustarlo por componente. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* Títulos que reciben el foco por programa (para lectores de pantalla) no muestran anillo. */
+  [tabindex="-1"]:focus,
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
+}

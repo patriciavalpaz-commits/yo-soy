@@ -1,0 +1,383 @@
+"use client";
+
+// ORAR — la Pausa Yo Soy diaria (3 pasos): versículo por ánimo · oración hecha para ella · reflexión → Amén.
+// El ánimo elegido hoy (en Hoy o aquí) cambia el versículo y la oración (loop de 24: la inversión cambia la recompensa).
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { Check } from "lucide-react";
+import {
+  BatteryLow,
+  CloudRain,
+  HandsPraying,
+  Sun,
+} from "@phosphor-icons/react";
+import { BotonPrincipal, Resalta } from "@/components/onboarding/piezas";
+import { ANIMO_CORTO } from "@/lib/contenido";
+import {
+  REFLEXIONES,
+  VERSICULOS,
+  leerRespuestas,
+  oracionBase,
+  type Animo,
+  type RespuestasOnboarding,
+} from "@/lib/onboarding";
+import {
+  calcularRacha,
+  completarPausa,
+  hoyISO,
+  pausaDe,
+  registrarAnimo,
+} from "@/lib/progreso";
+import { useEnCliente } from "@/lib/useEnCliente";
+import { leerAcceso } from "@/lib/plan";
+import { BloqueoPlan } from "@/components/app/BloqueoPlan";
+import { useProgreso } from "@/lib/useProgreso";
+
+const OPCIONES: { id: Animo; Icono: typeof Sun }[] = [
+  { id: "ansiosa", Icono: CloudRain },
+  { id: "cansada", Icono: BatteryLow },
+  { id: "lejos", Icono: HandsPraying },
+  { id: "en-paz", Icono: Sun },
+];
+
+const POR_DEFECTO: RespuestasOnboarding = {
+  nombre: "",
+  animo: "en-paz",
+  pesos: [],
+  momento: "despertar",
+  dias: 7,
+  fondo: false,
+};
+
+export default function Orar() {
+  const reduce = useReducedMotion();
+  const enCliente = useEnCliente();
+  const pausas = useProgreso();
+  const [recienHecha, setRecienHecha] = useState(false);
+  const [cambiando, setCambiando] = useState(false);
+  const celebracionRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (recienHecha)
+      celebracionRef.current?.scrollIntoView({
+        behavior: reduce ? "auto" : "smooth",
+        block: "center",
+      });
+  }, [recienHecha, reduce]);
+
+  if (!enCliente || pausas === null) {
+    return (
+      <div className="flex flex-col gap-4 pt-8" aria-busy="true">
+        <div className="h-10 w-2/3 animate-pulse rounded-lg bg-[var(--surface-2)]" />
+        <div className="h-40 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-2)]" />
+        <div className="h-48 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-2)]" />
+      </div>
+    );
+  }
+
+  const hoy = hoyISO();
+  const pausa = pausaDe(hoy, pausas);
+  const base = leerRespuestas() ?? POR_DEFECTO;
+  const racha = calcularRacha(pausas, hoy);
+
+  const entrar = (i: number) =>
+    reduce
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 } }
+      : {
+          initial: { opacity: 0, y: 14 },
+          animate: { opacity: 1, y: 0 },
+          transition: {
+            duration: 0.4,
+            delay: 0.07 * i,
+            ease: [0.16, 1, 0.3, 1] as const,
+          },
+        };
+
+  // Sin ánimo de hoy: primero 1 tap (la pausa se arma con eso).
+  if (!pausa || (cambiando && !pausa.completada)) {
+    return (
+      <div className="pt-8">
+        <motion.p
+          {...entrar(0)}
+          className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]"
+        >
+          Tu pausa de hoy · 3 minutos
+        </motion.p>
+        <motion.h1
+          {...entrar(1)}
+          className="mt-2 text-3xl font-semibold leading-tight [font-family:var(--font-display)]"
+        >
+          ¿Cómo <Resalta>llegas</Resalta> hoy?
+        </motion.h1>
+        <motion.p
+          {...entrar(2)}
+          className="mt-2 text-base text-[var(--text-secondary)]"
+        >
+          Con eso elijo tu versículo y escribo tu oración.
+        </motion.p>
+        <motion.div
+          {...entrar(3)}
+          role="group"
+          aria-label="Cómo llegas hoy"
+          className="mt-6 flex flex-col gap-3"
+        >
+          {OPCIONES.map(({ id, Icono }) => (
+            <motion.button
+              key={id}
+              type="button"
+              aria-pressed={pausa?.animo === id}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => {
+                registrarAnimo(id, hoy);
+                setCambiando(false);
+              }}
+              className="flex min-h-14 items-center gap-3 rounded-[var(--radius-button)] border border-[color-mix(in_oklab,var(--text-primary)_12%,transparent)] bg-[var(--surface)] px-4 text-left text-base font-semibold shadow-[var(--shadow-1)]"
+            >
+              <span className="flex size-10 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--accent)_10%,transparent)]">
+                <Icono
+                  size={22}
+                  weight="duotone"
+                  color="var(--accent)"
+                  aria-hidden="true"
+                />
+              </span>
+              {ANIMO_CORTO[id]}
+            </motion.button>
+          ))}
+        </motion.div>
+
+        {/* Lo que trae la pausa: los 3 pasos numerados (dispositivo propio de la FICHA-ARTE) */}
+        <motion.section
+          {...entrar(4)}
+          aria-label="Lo que trae tu pausa"
+          className="mt-8 rounded-[var(--radius-card)] p-4"
+          style={{
+            background:
+              "linear-gradient(180deg, color-mix(in oklab, var(--accent-2) 10%, var(--surface)), var(--surface))",
+          }}
+        >
+          <h2 className="text-sm font-semibold">Lo que trae tu pausa</h2>
+          <ol className="mt-3 flex flex-col gap-3">
+            {[
+              ["Un versículo", "elegido para cómo llegas"],
+              ["Una oración", "escrita para lo que hoy te pesa"],
+              ["Una reflexión", "corta, para llevar en el día"],
+            ].map(([t, d], i) => (
+              <li key={t} className="flex items-center gap-3">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-[var(--accent)] text-sm font-bold text-[var(--accent)]">
+                  {i + 1}
+                </span>
+                <p className="text-sm">
+                  <strong className="font-semibold">{t}</strong>{" "}
+                  <span className="text-[var(--text-secondary)]">{d}</span>
+                </p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-3 text-xs font-semibold text-[var(--text-secondary)]">
+            1 minuto cada paso · {racha.dias}{" "}
+            {racha.dias === 1 ? "día" : "días"} seguidos
+          </p>
+        </motion.section>
+      </div>
+    );
+  }
+
+  const r: RespuestasOnboarding = { ...base, animo: pausa.animo };
+  const v = VERSICULOS[pausa.animo];
+  const oracion = oracionBase(r);
+  const hecha = pausa.completada;
+  // Gratis: versículo sí; oración y reflexión son del plan completo (la primera pausa del recorrido ya contó hoy).
+  const bloqueada = !hecha && leerAcceso() === "gratis";
+
+  return (
+    <div className="pt-8">
+      <motion.header {...entrar(0)}>
+        <div className="flex items-center gap-2">
+          <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
+            Hoy llegas {ANIMO_CORTO[pausa.animo].toLowerCase()}
+          </p>
+          {!hecha && (
+            <button
+              type="button"
+              onClick={() => setCambiando(true)}
+              className="min-h-11 px-2 text-xs font-semibold text-[var(--text-secondary)] underline-offset-4 hover:underline"
+            >
+              Cambiar
+            </button>
+          )}
+        </div>
+        <h1 className="mt-2 text-3xl font-semibold leading-tight [font-family:var(--font-display)]">
+          {base.nombre ? `${base.nombre}, esta` : "Esta"} pausa es{" "}
+          <Resalta>para ti</Resalta>
+        </h1>
+      </motion.header>
+
+      <motion.section {...entrar(1)} aria-label="Tu versículo" className="mt-6">
+        <Encabezado n={1} hecho texto="Tu versículo · 1 min" />
+        <blockquote
+          className="rounded-[var(--radius-card)] p-5 text-[var(--on-photo)] shadow-[var(--shadow-2)]"
+          style={{
+            background:
+              "linear-gradient(160deg, var(--sunset-3), var(--sunset-4))",
+          }}
+        >
+          <p className="text-xl leading-snug [font-family:var(--font-display)]">
+            «{v.texto}»
+          </p>
+          <cite className="mt-2 block text-xs font-bold uppercase not-italic tracking-wider text-[var(--on-photo-accent)]">
+            {v.cita} · Reina-Valera 1909
+          </cite>
+        </blockquote>
+      </motion.section>
+
+      {bloqueada ? (
+        <motion.section
+          {...entrar(2)}
+          aria-label="Tu oración y tu reflexión"
+          className="mt-6"
+        >
+          <BloqueoPlan
+            titulo="Tu oración y tu reflexión de hoy"
+            vistaPrevia={oracion[0]}
+          >
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">
+              Escritas para cómo llegas hoy, cada día, con tu racha y tu fondo
+              del día.
+            </p>
+          </BloqueoPlan>
+        </motion.section>
+      ) : (
+        <>
+          <motion.section
+            {...entrar(2)}
+            aria-label="Tu oración"
+            className="mt-6"
+          >
+            <Encabezado n={2} hecho={hecha} texto="Tu oración · 1 min" />
+            <div
+              className="rounded-[var(--radius-card)] p-5 shadow-[var(--shadow-2)]"
+              style={{
+                border: "1.5px solid transparent",
+                background:
+                  "linear-gradient(180deg, color-mix(in oklab, var(--accent-2) 8%, var(--surface)), var(--surface)) padding-box, linear-gradient(160deg, var(--accent-soft), color-mix(in oklab, var(--accent-soft) 15%, transparent) 70%) border-box",
+              }}
+            >
+              {oracion.map((p) => (
+                <p
+                  key={p}
+                  className="text-lg leading-relaxed [font-family:var(--font-display)] [&+p]:mt-3"
+                >
+                  {p}
+                </p>
+              ))}
+            </div>
+          </motion.section>
+
+          <motion.section
+            {...entrar(3)}
+            aria-label="Tu reflexión"
+            className="mt-6"
+          >
+            <Encabezado n={3} hecho={hecha} texto="Tu reflexión · 1 min" />
+            <p className="rounded-[var(--radius-card)] bg-[var(--surface)] p-5 text-base font-medium leading-relaxed shadow-[var(--shadow-1)]">
+              {REFLEXIONES[pausa.animo]}
+            </p>
+          </motion.section>
+        </>
+      )}
+
+      <div className="mt-8" ref={celebracionRef}>
+        {bloqueada ? null : hecha ? (
+          <motion.div
+            initial={recienHecha && !reduce ? { opacity: 0, y: 8 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            role="status"
+            className="flex flex-col items-center gap-2 text-center"
+          >
+            <motion.span
+              initial={recienHecha && !reduce ? { scale: 0.5 } : false}
+              animate={{ scale: 1 }}
+              transition={{ type: "spring", stiffness: 260, damping: 18 }}
+              className="flex size-16 items-center justify-center rounded-full shadow-[0_10px_24px_-8px_color-mix(in_oklab,var(--accent)_60%,transparent)]"
+              style={{
+                background:
+                  "linear-gradient(180deg, var(--accent-soft), var(--accent))",
+              }}
+            >
+              <Check
+                size={30}
+                strokeWidth={3}
+                color="var(--on-accent)"
+                aria-hidden="true"
+              />
+            </motion.span>
+            <p className="mt-2 text-lg font-semibold [font-family:var(--font-display)]">
+              {racha.dias} {racha.dias === 1 ? "día" : "días"} seguidos con Dios
+            </p>
+            <p className="text-sm text-[var(--text-secondary)]">
+              Mañana te espera un versículo nuevo.
+            </p>
+            <Link
+              href="/app"
+              className="mt-2 flex min-h-11 items-center px-4 text-sm font-semibold text-[var(--accent)] underline-offset-4 hover:underline"
+            >
+              Volver a Hoy
+            </Link>
+          </motion.div>
+        ) : (
+          <BotonPrincipal
+            onClick={() => {
+              completarPausa(pausa.animo, hoy);
+              try {
+                sessionStorage.setItem("yosoy:pausa-recien", "1");
+              } catch (e) {
+                console.warn("[orar] no se pudo marcar la celebración", e);
+              }
+              setRecienHecha(true);
+            }}
+          >
+            Amén
+          </BotonPrincipal>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Encabezado({
+  n,
+  hecho = false,
+  texto,
+}: {
+  n: number;
+  hecho?: boolean;
+  texto: string;
+}) {
+  return (
+    <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-[var(--text-secondary)]">
+      {hecho ? (
+        <span
+          className="flex size-6 items-center justify-center rounded-full"
+          style={{
+            background:
+              "linear-gradient(180deg, var(--accent-soft), var(--accent))",
+          }}
+        >
+          <Check
+            size={13}
+            strokeWidth={3.4}
+            color="var(--on-accent)"
+            aria-label={`Paso ${n} hecho`}
+          />
+        </span>
+      ) : (
+        <span className="flex size-6 items-center justify-center rounded-full border-2 border-[var(--accent)] text-xs font-bold text-[var(--accent)]">
+          {n}
+        </span>
+      )}
+      {texto}
+    </p>
+  );
+}

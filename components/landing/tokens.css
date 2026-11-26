@@ -1,0 +1,105 @@
+/* ============================================================================
+   KIT DE LANDING — tokens.css
+   EL ÚNICO ARCHIVO QUE SE TEMATIZA. Los componentes del kit consumen SOLO estas
+   variables: cambias estos valores con la FICHA-ARTE.md del proyecto y toda la
+   landing cambia de piel sin tocar un .tsx.
+
+   Cómo se usa (orden de "EL KIT PRIMERO" en 55-DISENO-DE-LANDING.md):
+   1. FICHA-ARTE.md aprobada (16 PASO 0 — jamás inventar hex aquí).
+   2. Reemplazar TODOS los valores marcados "← reemplazar con FICHA-ARTE".
+   3. Importar este archivo en app/globals.css DESPUÉS de @import "tailwindcss".
+   4. Verificar contraste AA (≥4.5:1 texto / ≥3:1 UI) con los valores finales.
+
+   Reglas que NO cambian al tematizar:
+   - Ni #000 ni #FFF puros; casi-negro y casi-blanco CON tinte (DESIGN-CORE §2).
+   - El acento va SOLO en CTA y dato clave (60-30-10) — el kit ya lo aplica así.
+   - --chip-bg y los color-mix derivados se recalculan solos desde --accent.
+   ============================================================================ */
+
+:root {
+  /* ── SUPERFICIES (3 niveles: base / elevada / hundida) ── */
+  /* Tematizado con FICHA-ARTE.md de Yo Soy — dirección "Amanecer" (aprobada 2026-11-24) */
+  --bg: #f8f1e6;              /* crema */
+  --surface: #fffaf2;         /* superficie elevada */
+  --surface-2: #f3e6d4;       /* hundido */
+
+  /* ── TEXTO ── */
+  --text-primary: #2b1d12;
+  --text-secondary: #6e5c4a;  /* texto 2º de la ficha (#7D6A57) oscurecido para AA ≥4.5:1 en las 3 superficies */
+  --text-tertiary: #6e5c4a;
+
+  /* ── MARCA ── */
+  --accent: #8f5822;          /* tinta de acento: tostado oscurecido para texto AA (5.2:1 bg · 5.6:1 surface · 4.8:1 surface-2, medido) */
+  --accent-2: #c8873f;        /* tostado claro de la ficha (degradés, anillo de racha) */
+  --accent-soft: #d99b55;     /* degradés decorativos (chips, pasos hechos) */
+  /* Botón principal: degradé tostado de la ficha, oscurecido para que el texto pase AA (≥4.5:1 en todo el degradé) */
+  --cta-bg: linear-gradient(180deg, #a2642a, #8a5220);
+  --on-accent: #fffaf2;
+  --error: #b8483a;           /* semántico de la ficha: solo para errores */
+  /* Botón sobre fondo oscuro (CTA final): el degradé original de la ficha con texto oscuro (≥7:1) */
+  --cta-bg-claro: linear-gradient(180deg, #d99b55, #b97733);
+
+  /* ── 2ª NOTA: atardecer de la pantalla de bloqueo (dispositivo propio de la ficha) ── */
+  --sunset-1: #e9a25f;
+  --sunset-2: #d9784f;
+  --sunset-3: #6d3b47;
+  --sunset-4: #3a2232;
+  --sun-glow: #ffeebe;
+  --on-photo: #fffaf2;        /* texto sobre la foto */
+  --on-photo-accent: #ffd9a6; /* cita bíblica sobre la foto */
+  --glass-ink: rgb(28 18 12 / 0.62);
+
+  /* ── FORMA ── */
+  --radius-card: 24px;
+  --radius-button: 16px;
+
+  /* ── TIPOGRAFÍA (cargadas con next/font en app/layout.tsx) ── */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-figtree), 'Segoe UI', sans-serif;
+
+  /* ── SOMBRAS con tinte cálido de la ficha (rgb 120 70 30) ── */
+  --shadow-1: 0 1px 2px rgb(120 70 30 / 0.08);
+  --shadow-2: 0 14px 34px -14px rgb(120 70 30 / 0.28);
+
+  /* ── DERIVADOS (no se tocan: se recalculan solos desde --accent) ── */
+  --chip-bg: color-mix(in oklab, var(--accent) 10%, transparent);
+}
+
+/* ============================================================================
+   EJEMPLO LLENO (referencia de cómo queda tematizado — NO copiar estos hex a
+   una app real: fallan el test de intercambiabilidad de 16/DESIGN-CORE §4.
+   App ficticia de finanzas, modo oscuro DERIVADO, acento latón, display grotesk)
+
+:root {
+  --bg: #101216;
+  --surface: #171a21;
+  --surface-2: #12141a;
+  --text-primary: #e7e9ee;
+  --text-secondary: #9ca1ad;
+  --text-tertiary: #767c89;
+  --accent: #c9a24b;
+  --accent-2: #c9a24b;
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --font-display: 'Archivo', 'Helvetica Neue', sans-serif;
+  --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+  --shadow-1: 0 1px 2px rgb(5 6 10 / 0.5);
+  --shadow-2: 0 12px 32px -12px rgb(5 6 10 / 0.6);
+  --chip-bg: color-mix(in oklab, var(--accent) 10%, transparent);
+}
+============================================================================ */
+
+/* Base mínima que el kit asume (no tematizar) */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
