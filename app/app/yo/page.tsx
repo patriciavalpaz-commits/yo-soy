@@ -14,6 +14,7 @@ import { MOMENTOS, leerRespuestas } from "@/lib/onboarding";
 import { animoFrecuente, calcularRacha, hoyISO } from "@/lib/progreso";
 import { useEnCliente } from "@/lib/useEnCliente";
 import { leerAcceso } from "@/lib/plan";
+import { MiCuenta } from "@/components/app/MiCuenta";
 import { useProgreso } from "@/lib/useProgreso";
 
 const CLAVES_LOCALES = ["yosoy:onboarding", "yosoy:plan", "yosoy:pausas", "yosoy:fondo", "yosoy:biblia", "yosoy:acceso"];
@@ -125,6 +126,8 @@ export default function Yo() {
           </li>
         </ul>
       </motion.section>
+
+      <MiCuenta />
 
       <motion.section {...entrar(5)} aria-label="Ayuda y legal" className="mt-6">
         <h2 className="text-sm font-semibold">Ayuda</h2>

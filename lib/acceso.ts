@@ -1,8 +1,11 @@
-// Envío del enlace de acceso (magic link — método primario de 26-AUTH-MODERNO, decisión Hotmart-first).
-// El servicio real (Supabase Auth + correo propio) se conecta en la Sesión 6. Mientras tanto la función
-// responde con honestidad que el envío aún no está activo: nunca finge haber enviado un correo.
+// Acceso sin contraseña (26, decisión Hotmart-first): el correo trae ENLACE + CÓDIGO de 6 dígitos.
+// El código se escribe en el mismo navegador donde empezó (el fallo #1 del enlace solo es abrirlo en otro).
+// Errores genéricos: nunca se revela si un correo existe (anti-enumeración).
 
-export type ResultadoEnvio = { ok: true } | { ok: false; motivo: "no-configurado" | "fallo" };
+import { supabaseNavegador } from "./supabase/client";
+
+export type ResultadoEnvio = { ok: true } | { ok: false; motivo: "no-configurado" | "fallo" | "espera" };
+export type ResultadoCodigo = { ok: true } | { ok: false; motivo: "invalido" | "fallo" };
 
 const CORREO_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -12,6 +15,29 @@ export function correoValido(correo: string): boolean {
 
 export async function enviarEnlaceDeAcceso(correo: string): Promise<ResultadoEnvio> {
   if (!correoValido(correo)) return { ok: false, motivo: "fallo" };
-  const configurado = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
-  return configurado ? { ok: false, motivo: "fallo" } : { ok: false, motivo: "no-configurado" };
+  const supabase = supabaseNavegador();
+  if (!supabase) return { ok: false, motivo: "no-configurado" };
+  const { error } = await supabase.auth.signInWithOtp({
+    email: correo.trim().toLowerCase(),
+    options: { emailRedirectTo: `${window.location.origin}/auth/callback`, shouldCreateUser: true },
+  });
+  if (!error) return { ok: true };
+  console.warn("[acceso] no se pudo enviar el correo", error.status);
+  return { ok: false, motivo: error.status === 429 ? "espera" : "fallo" };
+}
+
+export async function verificarCodigo(correo: string, codigo: string): Promise<ResultadoCodigo> {
+  const supabase = supabaseNavegador();
+  if (!supabase) return { ok: false, motivo: "fallo" };
+  const limpio = codigo.replace(/\D/g, "");
+  if (limpio.length < 6) return { ok: false, motivo: "invalido" };
+  const { error } = await supabase.auth.verifyOtp({ email: correo.trim().toLowerCase(), token: limpio, type: "email" });
+  if (!error) return { ok: true };
+  console.warn("[acceso] código no válido", error.status);
+  return { ok: false, motivo: error.status && error.status < 500 ? "invalido" : "fallo" };
+}
+
+export async function cerrarSesion(): Promise<void> {
+  const supabase = supabaseNavegador();
+  if (supabase) await supabase.auth.signOut();
 }

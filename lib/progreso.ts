@@ -1,5 +1,6 @@
 // Progreso diario de Yo Soy (loop de retención — ESTADO.md, Sesión 5).
-// Hoy vive en el celular (localStorage); en la Sesión 6 pasa a la cuenta (Supabase, con RLS por usuaria).
+// El celular (localStorage) es la copia rápida; con cuenta, cada cambio se sube a Supabase (RLS por usuaria)
+// mediante el evento "yosoy:pausa-cambiada", que escucha el Sincronizador (lib/sincronizar.ts).
 
 import type { Animo } from "./onboarding";
 
@@ -50,17 +51,32 @@ function guardar(pausas: Pausa[]): boolean {
   return ok;
 }
 
+function avisarCambio(p: Pausa): void {
+  window.dispatchEvent(new CustomEvent<Pausa>("yosoy:pausa-cambiada", { detail: p }));
+}
+
+/** Reemplaza el historial local por uno ya fusionado con la cuenta (lo usa el Sincronizador). */
+export function reemplazarPausas(pausas: Pausa[]): void {
+  guardar([...pausas].sort((a, b) => a.fecha.localeCompare(b.fecha)));
+}
+
 /** Registra (o actualiza) el ánimo de hoy. */
 export function registrarAnimo(animo: Animo, fecha = hoyISO()): boolean {
   const pausas = leerPausas().filter((p) => p.fecha !== fecha);
   const previa = leerPausas().find((p) => p.fecha === fecha);
-  return guardar([...pausas, { fecha, animo, completada: previa?.completada ?? false }].sort((a, b) => a.fecha.localeCompare(b.fecha)));
+  const nueva = { fecha, animo, completada: previa?.completada ?? false };
+  const ok = guardar([...pausas, nueva].sort((a, b) => a.fecha.localeCompare(b.fecha)));
+  avisarCambio(nueva);
+  return ok;
 }
 
 /** Marca la pausa de hoy como completada (el "Amén"). */
 export function completarPausa(animo: Animo, fecha = hoyISO()): boolean {
   const pausas = leerPausas().filter((p) => p.fecha !== fecha);
-  return guardar([...pausas, { fecha, animo, completada: true }].sort((a, b) => a.fecha.localeCompare(b.fecha)));
+  const nueva = { fecha, animo, completada: true };
+  const ok = guardar([...pausas, nueva].sort((a, b) => a.fecha.localeCompare(b.fecha)));
+  avisarCambio(nueva);
+  return ok;
 }
 
 export function pausaDe(fecha: string, pausas = leerPausas()): Pausa | undefined {

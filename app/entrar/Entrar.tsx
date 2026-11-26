@@ -4,6 +4,7 @@
 // (enviando · enviado · error) diseñados. Mensajes de error genéricos (anti-enumeración, 26).
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useEnCliente } from "@/lib/useEnCliente";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -11,11 +12,12 @@ import { motion, useReducedMotion } from "motion/react";
 import { Lock, MailCheck } from "lucide-react";
 import { Logo } from "@/components/app/Logo";
 import { BotonPrincipal, Resalta } from "@/components/onboarding/piezas";
-import { correoValido, enviarEnlaceDeAcceso } from "@/lib/acceso";
+import { correoValido, enviarEnlaceDeAcceso, verificarCodigo } from "@/lib/acceso";
 import { leerRespuestas } from "@/lib/onboarding";
 
 type Contexto = "anual" | "mensual" | "gratis" | "comprador";
-type Estado = "inicial" | "enviando" | "enviado" | "error" | "no-configurado";
+type Estado = "inicial" | "enviando" | "enviado" | "error" | "espera" | "no-configurado";
+type EstadoCodigo = "inicial" | "verificando" | "invalido" | "fallo";
 
 const TEXTOS: Record<Contexto, { titulo: React.ReactNode; porque: string }> = {
   anual: {
@@ -65,6 +67,22 @@ export function Entrar() {
   const [correo, setCorreo] = useState("");
   const [estado, setEstado] = useState<Estado>("inicial");
   const [tocado, setTocado] = useState(false);
+  const [codigo, setCodigo] = useState("");
+  const [estadoCodigo, setEstadoCodigo] = useState<EstadoCodigo>("inicial");
+  const router = useRouter();
+  const enlaceVencido = parametros.get("enlace") === "vencido";
+
+  const confirmar = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (estadoCodigo === "verificando") return;
+    setEstadoCodigo("verificando");
+    const res = await verificarCodigo(correo, codigo);
+    if (res.ok) {
+      router.push("/app");
+      return;
+    }
+    setEstadoCodigo(res.motivo);
+  };
 
   const valido = correoValido(correo);
   const enviar = async (e: React.FormEvent) => {
@@ -73,7 +91,7 @@ export function Entrar() {
     if (!valido || estado === "enviando") return;
     setEstado("enviando");
     const res = await enviarEnlaceDeAcceso(correo);
-    setEstado(res.ok ? "enviado" : res.motivo === "no-configurado" ? "no-configurado" : "error");
+    setEstado(res.ok ? "enviado" : res.motivo === "no-configurado" ? "no-configurado" : res.motivo === "espera" ? "espera" : "error");
   };
 
   const t = TEXTOS[contexto];
@@ -100,8 +118,49 @@ export function Entrar() {
           <MailCheck size={48} color="var(--accent)" className="mx-auto" aria-hidden="true" />
           <h1 className="mt-6 text-3xl font-semibold [font-family:var(--font-display)]">Revisa tu correo</h1>
           <p className="mt-3 text-base text-[var(--text-secondary)]">
-            Te enviamos tu enlace de acceso a <strong className="font-semibold text-[var(--text-primary)]">{correo}</strong>.
+            Te enviamos tu acceso a <strong className="font-semibold text-[var(--text-primary)]">{correo}</strong>. Toca el enlace del correo,
+            o escribe aquí el código de 6 dígitos.
           </p>
+          <form onSubmit={confirmar} noValidate className="mt-8 text-left">
+            <label htmlFor="codigo" className="text-sm font-semibold">
+              ¿Recibiste un código? Escríbelo aquí
+            </label>
+            <input
+              id="codigo"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={8}
+              value={codigo}
+              onChange={(e) => {
+                setCodigo(e.target.value.replace(/\D/g, ""));
+                if (estadoCodigo !== "verificando") setEstadoCodigo("inicial");
+              }}
+              aria-invalid={estadoCodigo === "invalido"}
+              aria-describedby="ayuda-codigo"
+              placeholder="000000"
+              className="mt-2 h-14 w-full rounded-[var(--radius-button)] border border-[color-mix(in_oklab,var(--text-primary)_15%,transparent)] bg-[var(--surface)] px-4 text-center text-2xl tracking-[0.4em] tabular-nums focus:border-[var(--accent)] focus:outline-none aria-[invalid=true]:border-[var(--error)]"
+            />
+            <p id="ayuda-codigo" role="status" className="mt-2 min-h-5 text-sm text-[var(--error)]">
+              {estadoCodigo === "invalido" && "Ese código no coincide o ya venció. Revisa el último correo o pide uno nuevo."}
+              {estadoCodigo === "fallo" && "No pudimos comprobar el código. Revisa tu conexión e intenta otra vez."}
+            </p>
+            <div className="mt-4">
+              <BotonPrincipal tipo="submit" deshabilitado={estadoCodigo === "verificando"}>
+                {estadoCodigo === "verificando" ? "Entrando…" : "Entrar a mi pausa"}
+              </BotonPrincipal>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setEstado("inicial");
+                setCodigo("");
+                setEstadoCodigo("inicial");
+              }}
+              className="mx-auto mt-3 flex min-h-11 items-center px-2 text-sm font-semibold text-[var(--text-secondary)] underline-offset-4 hover:underline"
+            >
+              Usar otro correo o pedir otro código
+            </button>
+          </form>
         </motion.section>
       ) : (
         <form onSubmit={enviar} noValidate className="flex flex-1 flex-col">
@@ -146,6 +205,16 @@ export function Entrar() {
             </p>
           </motion.div>
 
+          {enlaceVencido && estado === "inicial" && (
+            <p role="alert" className="mt-2 rounded-[var(--radius-button)] bg-[var(--surface-2)] px-4 py-3 text-sm">
+              Ese enlace ya se usó o venció. Escribe tu correo y te mandamos uno nuevo.
+            </p>
+          )}
+          {estado === "espera" && (
+            <p role="alert" className="mt-2 rounded-[var(--radius-button)] bg-[var(--surface-2)] px-4 py-3 text-sm">
+              Ya te enviamos un correo hace poco. Espera un minuto y vuelve a intentarlo, o revisa tu bandeja y la carpeta de spam.
+            </p>
+          )}
           {estado === "error" && (
             <p role="alert" className="mt-2 rounded-[var(--radius-button)] bg-[var(--surface-2)] px-4 py-3 text-sm">
               No pudimos enviar el enlace. Revisa tu correo e intenta de nuevo en un momento.
@@ -166,7 +235,7 @@ export function Entrar() {
             </BotonPrincipal>
             <p className="mt-3 flex items-center justify-center gap-1.5 text-sm text-[var(--text-secondary)]">
               <Lock size={14} aria-hidden="true" />
-              Sin contraseñas: te llega un enlace de un solo uso
+              Sin contraseñas: te llega un enlace y un código de un solo uso
             </p>
           </motion.div>
         </form>

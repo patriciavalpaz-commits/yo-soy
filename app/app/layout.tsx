@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AvisoGuardado } from "@/components/app/AvisoGuardado";
+import { Sincronizador } from "@/components/app/Sincronizador";
 import { Suspense } from "react";
 import { BarraNav, BarraNavBase } from "@/components/app/BarraNav";
 
@@ -17,6 +18,7 @@ export default function LayoutApp({ children }: { children: React.ReactNode }) {
         }}
       />
       <main className="mx-auto w-full max-w-md px-5 pb-28">{children}</main>
+      <Sincronizador />
       <AvisoGuardado />
       <Suspense fallback={<BarraNavBase ruta="" />}>
         <BarraNav />
