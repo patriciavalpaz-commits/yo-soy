@@ -1,0 +1,94 @@
+// Hotmart → Yo Soy: verificación del hottok y traducción de eventos a estados de suscripción (18).
+// Solo servidor. Nada aquí viaja al navegador.
+
+import crypto from "node:crypto";
+
+export type EstadoSuscripcion = "prueba" | "activa" | "atrasada" | "cancelada" | "vencida" | "reembolsada" | "contracargo";
+export type Plan = "anual" | "mensual";
+
+/** Comparación en tiempo constante (anti timing-attack). Hashear ambos lados iguala la longitud. */
+export function hottokValido(recibido: string | null, esperado: string): boolean {
+  if (!recibido) return false;
+  const a = crypto.createHash("sha256").update(recibido).digest();
+  const b = crypto.createHash("sha256").update(esperado).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+/** Forma mínima del payload v2 de Hotmart que usamos (todo opcional: es input de internet). */
+export interface PayloadHotmart {
+  id?: string;
+  event?: string;
+  creation_date?: number;
+  data?: {
+    product?: { id?: number | string };
+    buyer?: { email?: string; name?: string };
+    subscriber?: { email?: string; code?: string };
+    purchase?: {
+      transaction?: string;
+      offer?: { code?: string };
+      price?: { value?: number; currency_value?: string };
+    };
+    subscription?: { subscriber?: { code?: string }; plan?: { name?: string } };
+  };
+}
+
+export interface EventoTraducido {
+  estado: EstadoSuscripcion;
+  economico: "venta" | "reembolso" | "contracargo" | null;
+}
+
+/**
+ * ⚠️ VERIFICAR con una compra de prueba real: asumimos que el inicio de la prueba gratis llega como
+ * PURCHASE_APPROVED con precio 0. Si Hotmart usa otro evento/flag, ajustar aquí (18 §"evento de inicio de trial").
+ */
+export function traducirEvento(p: PayloadHotmart): EventoTraducido | null {
+  const precio = Number(p.data?.purchase?.price?.value ?? NaN);
+  switch (p.event) {
+    case "PURCHASE_APPROVED":
+    case "PURCHASE_COMPLETE":
+      return precio === 0 ? { estado: "prueba", economico: null } : { estado: "activa", economico: "venta" };
+    case "PURCHASE_DELAYED":
+      return { estado: "atrasada", economico: null };
+    case "SUBSCRIPTION_CANCELLATION":
+      return { estado: "cancelada", economico: null };
+    case "PURCHASE_EXPIRED":
+    case "PURCHASE_CANCELED":
+      return { estado: "vencida", economico: null };
+    case "PURCHASE_REFUNDED":
+      return { estado: "reembolsada", economico: "reembolso" };
+    case "PURCHASE_CHARGEBACK":
+      return { estado: "contracargo", economico: "contracargo" };
+    default:
+      return null; // SWITCH_PLAN y otros: se registran como "ignorado" (manejo propio pendiente, ESTADO.md)
+  }
+}
+
+const DIA = 86_400_000;
+
+/** Hasta cuándo dura el acceso según el estado (incluye unos días de gracia para cobros que se demoran). */
+export function venceSegun(estado: EstadoSuscripcion, plan: Plan | null, ahora = Date.now()): Date {
+  switch (estado) {
+    case "prueba":
+      return new Date(ahora + 8 * DIA);
+    case "activa":
+      return new Date(ahora + (plan === "anual" ? 368 : 34) * DIA);
+    case "atrasada":
+      return new Date(ahora + 5 * DIA);
+    case "cancelada":
+      return new Date(ahora); // la RPC conserva el vencimiento ya pagado
+    default:
+      return new Date(ahora);
+  }
+}
+
+export function correoDe(p: PayloadHotmart): string | null {
+  const c = (p.data?.buyer?.email ?? p.data?.subscriber?.email ?? "").trim().toLowerCase();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c) ? c : null;
+}
+
+/** Id estable por evento (nunca Date.now(): rompería el dedupe). */
+export function idDeEvento(p: PayloadHotmart): string | null {
+  if (p.id) return String(p.id);
+  const t = p.data?.purchase?.transaction;
+  return t && p.event ? `${p.event}:${t}` : null;
+}

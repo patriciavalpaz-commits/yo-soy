@@ -13,6 +13,7 @@ import { Lock, MailCheck } from "lucide-react";
 import { Logo } from "@/components/app/Logo";
 import { BotonPrincipal, Resalta } from "@/components/onboarding/piezas";
 import { correoValido, enviarEnlaceDeAcceso, verificarCodigo } from "@/lib/acceso";
+import { guardarIntencion, urlCheckout } from "@/lib/checkout";
 import { leerRespuestas } from "@/lib/onboarding";
 
 type Contexto = "anual" | "mensual" | "gratis" | "comprador";
@@ -78,7 +79,10 @@ export function Entrar() {
     setEstadoCodigo("verificando");
     const res = await verificarCodigo(correo, codigo);
     if (res.ok) {
-      router.push("/app");
+      // Si eligió un plan de pago, sigue directo a la página de pago de Hotmart con su correo.
+      const pago = contexto === "anual" || contexto === "mensual" ? urlCheckout(contexto, correo.trim().toLowerCase()) : null;
+      if (pago) window.location.href = pago;
+      else router.push("/app");
       return;
     }
     setEstadoCodigo(res.motivo);
@@ -90,6 +94,8 @@ export function Entrar() {
     setTocado(true);
     if (!valido || estado === "enviando") return;
     setEstado("enviando");
+    if (contexto === "anual" || contexto === "mensual") guardarIntencion(contexto);
+    else if (contexto === "gratis") guardarIntencion(null);
     const res = await enviarEnlaceDeAcceso(correo);
     setEstado(res.ok ? "enviado" : res.motivo === "no-configurado" ? "no-configurado" : res.motivo === "espera" ? "espera" : "error");
   };
