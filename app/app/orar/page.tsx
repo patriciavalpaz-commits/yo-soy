@@ -66,6 +66,17 @@ export default function Orar() {
       });
   }, [recienHecha, reduce]);
 
+  // Si llega desde una tarjeta de Hoy (#versiculo, #oracion, #reflexion), baja a ese paso cuando ya se pintó.
+  const listo = enCliente && pausas !== null;
+  useEffect(() => {
+    if (!listo) return;
+    const ancla = window.location.hash.slice(1);
+    if (!ancla) return;
+    // Tras el reposicionamiento de la navegación (que lleva arriba), bajamos al paso pedido.
+    const t = setTimeout(() => document.getElementById(ancla)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 350);
+    return () => clearTimeout(t);
+  }, [listo, reduce]);
+
   if (!enCliente || pausas === null) {
     return (
       <div className="flex flex-col gap-4 pt-8" aria-busy="true">
@@ -214,7 +225,7 @@ export default function Orar() {
         </h1>
       </motion.header>
 
-      <motion.section {...entrar(1)} aria-label="Tu versículo" className="mt-6">
+      <motion.section {...entrar(1)} aria-label="Tu versículo" id="versiculo" className="mt-6 scroll-mt-6">
         <Encabezado n={1} hecho texto="Tu versículo · 1 min" />
         <blockquote
           className="rounded-[var(--radius-card)] p-5 text-[var(--on-photo)] shadow-[var(--shadow-2)]"
@@ -236,8 +247,11 @@ export default function Orar() {
         <motion.section
           {...entrar(2)}
           aria-label="Tu oración y tu reflexión"
-          className="mt-6"
+          id="oracion"
+          className="mt-6 scroll-mt-6"
         >
+          {/* La tarjeta "Tu reflexión" de Hoy también llega aquí cuando el plan está bloqueado */}
+          <span id="reflexion" className="block scroll-mt-6" aria-hidden="true" />
           <BloqueoPlan
             titulo="Tu oración y tu reflexión de hoy"
             vistaPrevia={oracion[0]}
@@ -253,7 +267,8 @@ export default function Orar() {
           <motion.section
             {...entrar(2)}
             aria-label="Tu oración"
-            className="mt-6"
+            id="oracion"
+            className="mt-6 scroll-mt-6"
           >
             <Encabezado n={2} hecho={hecha} texto="Tu oración · 1 min" />
             <div
@@ -278,7 +293,8 @@ export default function Orar() {
           <motion.section
             {...entrar(3)}
             aria-label="Tu reflexión"
-            className="mt-6"
+            id="reflexion"
+            className="mt-6 scroll-mt-6"
           >
             <Encabezado n={3} hecho={hecha} texto="Tu reflexión · 1 min" />
             <p className="rounded-[var(--radius-card)] bg-[var(--surface)] p-5 text-base font-medium leading-relaxed shadow-[var(--shadow-1)]">

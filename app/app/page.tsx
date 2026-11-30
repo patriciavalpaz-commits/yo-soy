@@ -11,6 +11,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Check } from "lucide-react";
 import { BatteryLow, CloudRain, DeviceMobile, HandsPraying, Sun } from "@phosphor-icons/react";
 import { CifraAnimada } from "@/components/landing/CifraAnimada";
+import { TarjetasPausa } from "@/components/app/TarjetasPausa";
 import { PantallaBloqueo } from "@/components/app/PantallaBloqueo";
 import { Resalta } from "@/components/onboarding/piezas";
 import { ANIMO_CORTO, LUZ_SOBRE_AYER, versiculoDelDia } from "@/lib/contenido";
@@ -95,7 +96,7 @@ export default function Hoy() {
   const entrar = (i: number) =>
     reduce
       ? { initial: { opacity: 0 }, animate: { opacity: 1 } }
-      : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.4, delay: 0.06 * i, ease: [0.16, 1, 0.3, 1] as const } };
+      : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.4, delay: 0.06 * i + (i >= 4 ? 0.2 : 0), ease: [0.16, 1, 0.3, 1] as const } };
 
   return (
     <div className="pt-6">
@@ -252,6 +253,9 @@ export default function Hoy() {
           </div>
         )}
       </motion.section>
+
+      {/* Los 3 pasos de la pausa como tarjetas con foto (plan diario visual) */}
+      <TarjetasPausa hecha={racha.hoyHecha} animoElegido={Boolean(hoyPausa)} />
 
       {/* Racha de la semana (visible, no protagonista) */}
       <motion.section {...entrar(4)} aria-label="Tu semana" className="mt-4 rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">

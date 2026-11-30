@@ -30,7 +30,10 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const ruta = request.nextUrl.pathname;
-  if (!user && (ruta === "/app" || ruta.startsWith("/app/"))) {
+  // Solo para revisar pantallas en la computadora de desarrollo: exige modo desarrollo Y la variable local.
+  // En Vercel (preview y producción) NODE_ENV es "production", así que esto nunca aplica allí.
+  const revisionLocal = process.env.NODE_ENV === "development" && process.env.YOSOY_REVISION_LOCAL === "1";
+  if (!user && !revisionLocal && (ruta === "/app" || ruta.startsWith("/app/"))) {
     const destino = request.nextUrl.clone();
     destino.pathname = "/entrar";
     destino.search = "";

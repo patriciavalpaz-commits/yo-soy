@@ -11,6 +11,7 @@ import { supabaseNavegador } from "@/lib/supabase/client";
 export function MiCuenta() {
   const router = useRouter();
   const [correo, setCorreo] = useState<string | null>(null);
+  const [cargada, setCargada] = useState(false);
   const [saliendo, setSaliendo] = useState(false);
 
   useEffect(() => {
@@ -18,7 +19,9 @@ export function MiCuenta() {
     supabaseNavegador()
       ?.auth.getUser()
       .then(({ data }) => {
-        if (activo) setCorreo(data.user?.email ?? null);
+        if (!activo) return;
+        setCorreo(data.user?.email ?? null);
+        setCargada(true);
       });
     return () => {
       activo = false;
@@ -41,6 +44,8 @@ export function MiCuenta() {
             <>
               Entraste con <strong className="font-semibold text-[var(--text-primary)]">{correo}</strong>
             </>
+          ) : cargada ? (
+            "No hay una cuenta abierta en este celular."
           ) : (
             "Cargando tu cuenta…"
           )}

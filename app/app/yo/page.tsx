@@ -15,9 +15,12 @@ import { animoFrecuente, calcularRacha, hoyISO } from "@/lib/progreso";
 import { useEnCliente } from "@/lib/useEnCliente";
 import { leerAcceso } from "@/lib/plan";
 import { MiCuenta } from "@/components/app/MiCuenta";
+import { Logros } from "@/components/app/Logros";
+import { VersiculosGuardados } from "@/components/app/VersiculosGuardados";
+import { leerFavoritos } from "@/lib/lectura";
 import { useProgreso } from "@/lib/useProgreso";
 
-const CLAVES_LOCALES = ["yosoy:onboarding", "yosoy:plan", "yosoy:pausas", "yosoy:fondo", "yosoy:biblia", "yosoy:acceso"];
+const CLAVES_LOCALES = ["yosoy:onboarding", "yosoy:plan", "yosoy:pausas", "yosoy:fondo", "yosoy:biblia", "yosoy:acceso", "yosoy:lectura", "yosoy:favoritos"];
 
 export default function Yo() {
   const reduce = useReducedMotion();
@@ -40,6 +43,7 @@ export default function Yo() {
   const racha = calcularRacha(pausas, hoy);
   const total = pausas.filter((p) => p.completada).length;
   const insight = animoFrecuente(pausas, hoy);
+  const favoritos = leerFavoritos();
   const completo = leerAcceso() === "completo";
   const momento = MOMENTOS.find((m) => m.id === r?.momento);
 
@@ -86,6 +90,9 @@ export default function Yo() {
           Llegaste <strong className="font-semibold">{ANIMO_CORTO[insight.animo].toLowerCase()}</strong> {insight.veces} de tus últimos {insight.dias} días.
         </motion.p>
       )}
+
+      <Logros pausas={pausas} guardados={favoritos.length} />
+      <VersiculosGuardados favoritos={favoritos} />
 
       <motion.section {...entrar(3)} aria-labelledby="titulo-plan" className="mt-6 rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">
         <div className="flex items-center gap-3">

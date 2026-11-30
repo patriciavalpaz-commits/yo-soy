@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Suspense, use, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cargarIndice, cargarLibro, guardarUltimaLectura } from "@/lib/biblia";
+import { TextoCapitulo } from "@/components/app/TextoCapitulo";
 import { useEnCliente } from "@/lib/useEnCliente";
 
 export function Lector({ libro, capitulo }: { libro: string; capitulo: string }) {
@@ -76,19 +77,7 @@ function Capitulo({ codigo, n, pos }: { codigo: string; n: number; pos: number }
       </h1>
       {cap.titulo && <p className="mt-2 text-sm italic text-[var(--text-secondary)]">{cap.titulo}</p>}
 
-      <div className="mt-6 rounded-[var(--radius-card)] bg-[var(--surface)] p-5 shadow-[var(--shadow-1)]">
-        <p className="text-lg leading-[1.75] [font-family:var(--font-display)]">
-          {cap.v.map((t, i) =>
-            t ? (
-              <span key={i}>
-                <sup className="mr-1 align-super text-xs font-bold text-[var(--accent)] [font-family:var(--font-body)]">{i + 1}</sup>
-                {t}{" "}
-              </span>
-            ) : null,
-          )}
-        </p>
-        <p className="mt-4 text-xs font-semibold text-[var(--text-secondary)]">Reina-Valera 1909 · dominio público</p>
-      </div>
+      <TextoCapitulo key={`${codigo}-${n}`} codigo={codigo} nombre={libro.nombre} capitulo={n} versiculos={cap.v} />
 
       <nav aria-label="Capítulos" className="mt-6 grid grid-cols-2 gap-3 pb-4">
         {anterior ? (
