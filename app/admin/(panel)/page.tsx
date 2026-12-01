@@ -27,43 +27,58 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
 
   return (
     <>
-      <Encabezado titulo="Tu negocio de un vistazo" bajada="Tus números reales: se actualizan cada vez que abres esta página." />
+      <Encabezado
+        titulo={
+          !esteMes
+            ? `Así te fue en ${nombreMes(mes, true)}`
+            : nuncaVendio
+              ? "Todo listo para empezar a vender"
+              : g.gananciaUSD > 0
+                ? `Vas ${usd(g.gananciaUSD)} limpios este mes`
+                : "Tu negocio este mes"
+        }
+        bajada={
+          esteMes && !lista.some((a) => a.nivel !== "info")
+            ? "Nada urgente que revisar. Tus números son reales y se actualizan cada vez que abres esta página."
+            : "Tus números son reales y se actualizan cada vez que abres esta página."
+        }
+      />
       <SelectorMes ruta="/admin" mes={mes} etiqueta={nombre} anterior={mes > desde ? mesVecino(mes, -1) : null} siguiente={esteMes ? null : mesVecino(mes, 1)} />
       {esteMes && <Avisos avisos={lista} />}
       <PrimeraVenta hayVentas={!nuncaVendio} />
 
       <Aparece>
-        <section className="relative overflow-hidden rounded-[var(--radius-card)] p-6 text-[var(--on-accent)] shadow-[var(--shadow-2)] [background:var(--cta-bg)] md:p-8">
+        <section className="relative z-10 overflow-hidden rounded-[var(--radius-card)] p-6 text-[var(--on-accent)] shadow-[var(--shadow-2)] [background:var(--cta-bg)] md:p-8">
           {/* Dispositivo de la ficha: el amanecer que sube detrás (mismo sol de la pantalla de bloqueo de la app). */}
           <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24" style={{ background: "linear-gradient(0deg, color-mix(in oklab, var(--sunset-3) 45%, transparent), transparent)" }} />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-12 right-6 size-32 rounded-full"
+            className="pointer-events-none absolute -bottom-16 -right-6 size-28 rounded-full"
             style={{ background: "radial-gradient(circle, var(--sun-glow) 0%, var(--sunset-1) 45%, color-mix(in oklab, var(--sunset-1) 0%, transparent) 70%)", opacity: 0.85 }}
           />
-          <h2 className="relative text-sm font-semibold opacity-90">Tu ganancia de {nombre}</h2>
+          <h2 className="relative z-10 text-sm font-semibold opacity-90">Tu ganancia de {nombre}</h2>
           {g.brutoUSD > 0 ? (
             <>
-              <p className="relative mt-2 text-balance text-2xl font-semibold leading-snug [font-family:var(--font-display)]">
+              <p className="relative z-10 mt-2 text-balance text-2xl font-semibold leading-snug [font-family:var(--font-display)]">
                 Facturaste {usd(g.brutoUSD)} y te quedaron <span className="whitespace-nowrap underline decoration-2 underline-offset-4">{usd(g.gananciaUSD)} limpios</span>
               </p>
-              <p className="relative mt-2 text-sm opacity-90">
+              <p className="relative z-10 mt-2 text-sm opacity-90">
                 De cada $1 que cobras, te quedan {usd(Math.round((g.margen ?? 0) * 100))}
                 {g.estimado ? " (incluye montos estimados)" : ""}.
               </p>
             </>
           ) : nuncaVendio ? (
             <>
-              <p className="relative mt-2 text-balance text-2xl font-semibold leading-snug [font-family:var(--font-display)]">Tus ventas todavía están apagadas</p>
-              <p className="relative mt-2 text-sm opacity-90">Cuando las enciendas en Hotmart, aquí verás cada mes cuánto facturaste y cuánto te quedó limpio.</p>
+              <p className="relative z-10 mt-2 text-balance text-2xl font-semibold leading-snug [font-family:var(--font-display)]">Tus ventas todavía están apagadas</p>
+              <p className="relative z-10 mt-2 text-sm opacity-90">Cuando las enciendas en Hotmart, aquí verás cada mes cuánto facturaste y cuánto te quedó limpio.</p>
             </>
           ) : (
             <>
-              <p className="relative mt-2 text-2xl font-semibold leading-snug [font-family:var(--font-display)]">Sin cobros en {nombre}</p>
-              <p className="relative mt-2 text-sm opacity-90">Ese mes Hotmart no registró ventas cobradas.</p>
+              <p className="relative z-10 mt-2 text-2xl font-semibold leading-snug [font-family:var(--font-display)]">Sin cobros en {nombre}</p>
+              <p className="relative z-10 mt-2 text-sm opacity-90">Ese mes Hotmart no registró ventas cobradas.</p>
             </>
           )}
-          <div className="relative mt-5">
+          <div className="relative z-10 mt-5">
             {tarea ? (
               <BotonEnlace href={tarea.enlace} claro>
                 Anotar impuestos y gastos
@@ -74,7 +89,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
               </BotonEnlace>
             )}
           </div>
-          {tarea && <p className="relative mt-3 text-sm opacity-90">Es una sola vez: así tu ganancia muestra lo que de verdad te queda.</p>}
+          {tarea && <p className="relative z-10 mt-3 text-sm opacity-90">Es una sola vez: así tu ganancia muestra lo que de verdad te queda.</p>}
         </section>
       </Aparece>
 
@@ -83,7 +98,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
           {/* Con 0 ventas, las cifras de cobro no se muestran: el héroe ya lo dice (sin ruido de ceros). */}
           {!nuncaVendio && <Tarjeta i={1} etiqueta="Clientas pagando" numero={v.pagando} detalle="hoy, con su plan al día" />}
           {!nuncaVendio && <Tarjeta i={2} etiqueta="Te entra cada mes" numero={v.mrrUSD} formato="usd" detalle="lo que suman cada mes los planes activos" />}
-          <Tarjeta i={3} etiqueta="Activas este mes" numero={u.activasMes} detalle={`de ${u.cuentas} ${u.cuentas === 1 ? "cuenta" : "cuentas"}`} />
+          <Tarjeta i={3} etiqueta="Activas este mes" numero={u.activasMes} detalle="abrieron la app este mes" />
           <Tarjeta i={4} etiqueta="Cuentas nuevas este mes" numero={u.cuentasNuevasMes} detalle="personas que crearon su cuenta" />
           {nuncaVendio && (
             <Tarjeta
@@ -91,14 +106,14 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
               etiqueta="Hicieron su primera pausa"
               numero={u.activacion}
               formato="pct"
-              detalle={u.cuentas > 0 ? `${u.activadas} de ${u.cuentas} cuentas` : undefined}
+              detalle={u.cuentas > 0 ? `${u.activadas} de ${u.cuentas} ya ${u.activadas === 1 ? "probó" : "probaron"} una pausa` : undefined}
             />
           )}
           <Tarjeta
             i={6}
             etiqueta="Pausas este mes"
             numero={u.pausasMes}
-            detalle={u.pausasMes > 0 && u.activasMes > 0 ? `${(u.pausasMes / u.activasMes).toFixed(1)} por clienta activa` : "pausas de 3 minutos completadas"}
+            detalle={u.pausasMes > 0 && u.activasMes > 0 ? `${(u.pausasMes / u.activasMes).toFixed(1)} por ${nuncaVendio ? "persona" : "clienta"} activa` : "pausas de 3 minutos completadas"}
           />
         </div>
       ) : (

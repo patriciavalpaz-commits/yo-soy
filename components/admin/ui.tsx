@@ -1,6 +1,6 @@
 // Piezas del panel (17: un dato héroe por tarjeta + insight en lenguaje claro; "Sin datos" cuando no existe).
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, ChevronLeft, ChevronRight, CircleCheck } from "lucide-react";
+import { AlertTriangle, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Aviso } from "@/lib/admin/metricas";
 import { Aparece, Cifra, type Formato } from "./Movimiento";
 
@@ -84,13 +84,7 @@ export function Insignia({ tono, children }: { tono: "bueno" | "medio" | "malo" 
 
 export function Avisos({ avisos }: { avisos: Aviso[] }) {
   const importantes = avisos.filter((a) => a.nivel !== "info");
-  if (importantes.length === 0) {
-    return (
-      <p role="status" className="mb-6 flex items-center gap-2 rounded-[var(--radius-card)] border border-[color-mix(in_oklab,var(--success)_30%,transparent)] bg-[color-mix(in_oklab,var(--success)_8%,var(--surface))] px-4 py-3 font-semibold text-[var(--success)]">
-        <CircleCheck size={20} aria-hidden="true" /> Todo en orden: no hay nada urgente que revisar
-      </p>
-    );
-  }
+  if (importantes.length === 0) return null; // el "todo en orden" se dice en la bajada de la página
   return (
     <div role="alert" className="mb-6 flex flex-col gap-3">
       {importantes.map((a) => {
