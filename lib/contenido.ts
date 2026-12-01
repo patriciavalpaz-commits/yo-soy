@@ -33,6 +33,12 @@ export const FONDOS = [
   { id: "cruz", src: "/imagenes/cruz-amanecer.png", nombre: "Cruz al amanecer", posicion: "71% 50%" },
   { id: "biblia", src: "/imagenes/biblia-amanecer.png", nombre: "Biblia y café", posicion: "38% 50%" },
   { id: "puerta", src: "/imagenes/jesus-puerta.png", nombre: "Jesús a la puerta", posicion: "66% 50%" },
+  // Agregadas el 2026-12-01 (de la dueña). La del olivo venía con un texto mal escrito abajo: se recortó.
+  { id: "olivo", src: "/imagenes/jesus-olivo.jpg", nombre: "Bajo el olivo", posicion: "40% 50%" },
+  { id: "agua", src: "/imagenes/agua-viva.jpg", nombre: "Agua viva", posicion: "45% 50%" },
+  { id: "consuela", src: "/imagenes/jesus-consuela.jpg", nombre: "Él te consuela", posicion: "50% 50%" },
+  { id: "flores", src: "/imagenes/oracion-flores.jpg", nombre: "Oración al alba", posicion: "50% 50%" },
+  { id: "nudos", src: "/imagenes/jesus-desata-nudos.jpg", nombre: "Él desata tus nudos", posicion: "55% 50%" },
 ] as const;
 
 /** Línea de Luz que recuerda el ánimo de ayer (la inversión de ayer cambia lo que la app dice hoy). */
