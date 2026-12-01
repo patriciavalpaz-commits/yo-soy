@@ -16,13 +16,12 @@ import {
 import { BotonPrincipal, Resalta } from "@/components/onboarding/piezas";
 import { ANIMO_CORTO } from "@/lib/contenido";
 import {
-  REFLEXIONES,
   VERSICULOS,
   leerRespuestas,
-  oracionBase,
   type Animo,
   type RespuestasOnboarding,
 } from "@/lib/onboarding";
+import { usePausaDelDia } from "@/lib/usePausaDelDia";
 import {
   calcularRacha,
   completarPausa,
@@ -31,7 +30,6 @@ import {
   registrarAnimo,
 } from "@/lib/progreso";
 import { useEnCliente } from "@/lib/useEnCliente";
-import { leerAcceso } from "@/lib/plan";
 import { BloqueoPlan } from "@/components/app/BloqueoPlan";
 import { useProgreso } from "@/lib/useProgreso";
 
@@ -76,6 +74,14 @@ export default function Orar() {
     const t = setTimeout(() => document.getElementById(ancla)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 350);
     return () => clearTimeout(t);
   }, [listo, reduce]);
+
+  // La oración y la reflexión las entrega el servidor solo si el plan completo está verificado (61 Gate 5/8).
+  const pausaHoy = enCliente && pausas ? pausaDe(hoyISO(), pausas) : undefined;
+  const respuestas = enCliente ? (leerRespuestas() ?? POR_DEFECTO) : POR_DEFECTO;
+  const { contenido, reintentar } = usePausaDelDia(
+    pausaHoy ? { animo: pausaHoy.animo, peso: respuestas.pesos[0] ?? "otra", momento: respuestas.momento } : null,
+    "app",
+  );
 
   if (!enCliente || pausas === null) {
     return (
@@ -195,12 +201,10 @@ export default function Orar() {
     );
   }
 
-  const r: RespuestasOnboarding = { ...base, animo: pausa.animo };
   const v = VERSICULOS[pausa.animo];
-  const oracion = oracionBase(r);
   const hecha = pausa.completada;
-  // Gratis: versículo sí; oración y reflexión son del plan completo (la primera pausa del recorrido ya contó hoy).
-  const bloqueada = !hecha && leerAcceso() === "gratis";
+  // Gratis: versículo sí; oración y reflexión son del plan completo y solo llegan si el servidor lo confirma.
+  const bloqueada = contenido.estado !== "completo";
 
   return (
     <div className="pt-8">
@@ -243,7 +247,20 @@ export default function Orar() {
         </blockquote>
       </motion.section>
 
-      {bloqueada ? (
+      {contenido.estado === "cargando" ? (
+        <div className="mt-6 flex flex-col gap-4" aria-busy="true" aria-label="Preparando tu oración">
+          <div className="h-44 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-2)]" />
+          <div className="h-24 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-2)]" />
+        </div>
+      ) : contenido.estado === "error" ? (
+        <section role="alert" className="mt-6 rounded-[var(--radius-card)] bg-[var(--surface)] p-5 shadow-[var(--shadow-1)]">
+          <p className="font-semibold">No pudimos traer tu oración</p>
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">Revisa tu conexión a internet. Tu racha y tu versículo siguen aquí.</p>
+          <button type="button" onClick={reintentar} className="mt-3 min-h-11 rounded-[var(--radius-button)] bg-[var(--surface-2)] px-4 text-sm font-semibold active:scale-[0.97]">
+            Volver a intentar
+          </button>
+        </section>
+      ) : contenido.estado === "gratis" ? (
         <motion.section
           {...entrar(2)}
           aria-label="Tu oración y tu reflexión"
@@ -254,7 +271,7 @@ export default function Orar() {
           <span id="reflexion" className="block scroll-mt-6" aria-hidden="true" />
           <BloqueoPlan
             titulo="Tu oración y tu reflexión de hoy"
-            vistaPrevia={oracion[0]}
+            vistaPrevia={contenido.vistaPrevia}
           >
             <p className="mt-2 text-sm text-[var(--text-secondary)]">
               Escritas para cómo llegas hoy, cada día, con tu racha y tu fondo
@@ -279,7 +296,7 @@ export default function Orar() {
                   "linear-gradient(180deg, color-mix(in oklab, var(--accent-2) 8%, var(--surface)), var(--surface)) padding-box, linear-gradient(160deg, var(--accent-soft), color-mix(in oklab, var(--accent-soft) 15%, transparent) 70%) border-box",
               }}
             >
-              {oracion.map((p) => (
+              {contenido.oracion.map((p) => (
                 <p
                   key={p}
                   className="text-lg leading-relaxed [font-family:var(--font-display)] [&+p]:mt-3"
@@ -298,7 +315,7 @@ export default function Orar() {
           >
             <Encabezado n={3} hecho={hecha} texto="Tu reflexión · 1 min" />
             <p className="rounded-[var(--radius-card)] bg-[var(--surface)] p-5 text-base font-medium leading-relaxed shadow-[var(--shadow-1)]">
-              {REFLEXIONES[pausa.animo]}
+              {contenido.reflexion}
             </p>
           </motion.section>
         </>

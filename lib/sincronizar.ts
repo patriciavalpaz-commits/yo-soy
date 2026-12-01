@@ -24,7 +24,7 @@ interface FilaPausa {
   completada: boolean;
 }
 
-const CLAVE_ACCESO = "yosoy:acceso";
+const CLAVE_ACCESO_VIEJA = "yosoy:acceso";
 
 async function sincronizarPerfil(supabase: SupabaseClient, userId: string): Promise<void> {
   const { data, error } = await supabase.from("perfiles").select("nombre, animo, animo_otro, pesos, experiencia, momento, dias, fondo").maybeSingle<FilaPerfil>();
@@ -83,23 +83,11 @@ async function sincronizarPausas(supabase: SupabaseClient, userId: string): Prom
   reemplazarPausas([...fusion.values()]);
 }
 
-async function sincronizarAcceso(supabase: SupabaseClient): Promise<void> {
-  const { data, error } = await supabase.from("suscripciones").select("estado, vence").maybeSingle<{ estado: string; vence: string | null }>();
-  if (error) throw error;
-  // prueba/activa: acceso completo; atrasada (gracia) y cancelada: acceso hasta que vence lo ya pagado.
-  // cortesia: acceso regalado a mano por la dueña desde el panel (no es venta), hasta su vencimiento.
-  const conAcceso = ["prueba", "activa", "atrasada", "cancelada", "cortesia"];
-  const vigente = data && conAcceso.includes(data.estado) && (!data.vence || new Date(data.vence) > new Date());
-  // Solo presentación: el contenido de pago real se valida en el servidor (09/25).
-  if (vigente) localStorage.setItem(CLAVE_ACCESO, "completo");
-  else localStorage.removeItem(CLAVE_ACCESO);
-}
-
 /** Primera sincronización al abrir la app con sesión. */
 export async function sincronizarTodo(supabase: SupabaseClient, userId: string): Promise<void> {
   await sincronizarPerfil(supabase, userId);
   await sincronizarPausas(supabase, userId);
-  await sincronizarAcceso(supabase);
+  localStorage.removeItem(CLAVE_ACCESO_VIEJA); // restos de la versión anterior: ya no da acceso a nada
   window.dispatchEvent(new Event("yosoy:progreso"));
 }
 

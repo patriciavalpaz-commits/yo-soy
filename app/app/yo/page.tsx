@@ -15,7 +15,7 @@ import { ANIMO_CORTO } from "@/lib/contenido";
 import { MOMENTOS, leerRespuestas } from "@/lib/onboarding";
 import { animoFrecuente, calcularRacha, hoyISO } from "@/lib/progreso";
 import { useEnCliente } from "@/lib/useEnCliente";
-import { leerAcceso } from "@/lib/plan";
+import { useAcceso } from "@/lib/useAcceso";
 import { MiCuenta } from "@/components/app/MiCuenta";
 import { Logros } from "@/components/app/Logros";
 import { VersiculosGuardados } from "@/components/app/VersiculosGuardados";
@@ -30,6 +30,7 @@ export default function Yo() {
   const enCliente = useEnCliente();
   const pausas = useProgreso();
   const [confirmando, setConfirmando] = useState(false);
+  const { acceso } = useAcceso();
 
   if (!enCliente || pausas === null) {
     return (
@@ -46,7 +47,7 @@ export default function Yo() {
   const total = pausas.filter((p) => p.completada).length;
   const insight = animoFrecuente(pausas, hoy);
   const favoritos = leerFavoritos();
-  const completo = leerAcceso() === "completo";
+  const completo = acceso === "completo";
   const momento = MOMENTOS.find((m) => m.id === r?.momento);
 
   const borrar = () => {

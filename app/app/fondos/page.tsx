@@ -13,7 +13,7 @@ import { FONDOS, versiculoDelDia, type Versiculo } from "@/lib/contenido";
 import { fondoPorId, guardarFondo, leerFondo, type IdFondo } from "@/lib/preferencias";
 import { hoyISO } from "@/lib/progreso";
 import { useEnCliente } from "@/lib/useEnCliente";
-import { leerAcceso } from "@/lib/plan";
+import { useAcceso } from "@/lib/useAcceso";
 import { BloqueoPlan } from "@/components/app/BloqueoPlan";
 
 type Estado = "listo" | "creando" | "hecho" | "error";
@@ -91,6 +91,7 @@ export default function Fondos() {
   const enCliente = useEnCliente();
   const [seleccion, setSeleccion] = useState<IdFondo | null>(null);
   const [estado, setEstado] = useState<Estado>("listo");
+  const { acceso, reintentar } = useAcceso(); // decidido por el servidor, nunca por el celular
 
   if (!enCliente) {
     return (
@@ -183,7 +184,17 @@ export default function Fondos() {
       </motion.fieldset>
 
       <motion.div {...entrar(4)} className="mt-6">
-        {leerAcceso() === "gratis" ? (
+        {acceso === "cargando" ? (
+          <div className="h-14 w-full animate-pulse rounded-[var(--radius-button)] bg-[var(--surface-2)]" aria-busy="true" aria-label="Revisando tu plan" />
+        ) : acceso === "error" ? (
+          <div role="alert" className="rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">
+            <p className="font-semibold">No pudimos revisar tu plan</p>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">Revisa tu conexión a internet e inténtalo otra vez.</p>
+            <button type="button" onClick={reintentar} className="mt-3 min-h-11 rounded-[var(--radius-button)] bg-[var(--surface-2)] px-4 text-sm font-semibold active:scale-[0.97]">
+              Volver a intentar
+            </button>
+          </div>
+        ) : acceso === "gratis" ? (
           <BloqueoPlan titulo="Descarga tu fondo del día">
             <p className="mt-2 text-sm text-[var(--text-secondary)]">Un versículo nuevo cada mañana en tu pantalla de bloqueo, junto con tu oración diaria.</p>
           </BloqueoPlan>

@@ -8,12 +8,11 @@ import { motion } from "motion/react";
 import { Sparkles } from "lucide-react";
 import { rastrear } from "@/lib/analitica";
 import { checkoutConfigurado, leerIntencion, urlCheckout, type PlanPago } from "@/lib/checkout";
-import { leerAcceso } from "@/lib/plan";
+import { useAcceso } from "@/lib/useAcceso";
 import { supabaseNavegador } from "@/lib/supabase/client";
-import { useProgreso } from "@/lib/useProgreso";
 
 export function PlanPendiente() {
-  useProgreso(); // se vuelve a evaluar cuando el Sincronizador actualiza el acceso
+  const { acceso } = useAcceso(); // si ya tiene el plan completo (según el servidor), no se le ofrece pagar
   const [destino, setDestino] = useState<{ plan: PlanPago; url: string } | null>(null);
 
   useEffect(() => {
@@ -31,7 +30,7 @@ export function PlanPendiente() {
     };
   }, []);
 
-  if (!destino || leerAcceso() === "completo") return null;
+  if (!destino || acceso !== "gratis") return null;
   return (
     <motion.a
       href={destino.url}

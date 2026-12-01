@@ -12,7 +12,8 @@ import { motion, useReducedMotion } from "motion/react";
 import { Check } from "lucide-react";
 import { BotonPrincipal, Resalta } from "@/components/onboarding/piezas";
 import { completarPausa } from "@/lib/progreso";
-import { REFLEXIONES, TOTAL_PREGUNTAS, VERSICULOS, leerRespuestas, oracionBase, type RespuestasOnboarding } from "@/lib/onboarding";
+import { TOTAL_PREGUNTAS, VERSICULOS, leerRespuestas, type RespuestasOnboarding } from "@/lib/onboarding";
+import { usePausaDelDia } from "@/lib/usePausaDelDia";
 
 const EnlaceVivo = motion.create(Link);
 
@@ -23,6 +24,8 @@ export function PrimeraPausa() {
   const [amen, setAmen] = useState(false);
   const celebracionRef = useRef<HTMLDivElement>(null);
   const hayResultado = Boolean(r);
+  // La primera pausa es la MUESTRA gratis del recorrido (02B): el texto llega del servidor, no viaja en el código.
+  const { contenido, reintentar } = usePausaDelDia(r ? { animo: r.animo, peso: r.pesos[0] ?? "otra", momento: r.momento } : null, "muestra");
   useEffect(() => {
     if (hayResultado) rastrear("resultado_visto");
   }, [hayResultado]);
@@ -62,7 +65,6 @@ export function PrimeraPausa() {
   }
 
   const v = VERSICULOS[r.animo];
-  const oracion = oracionBase(r);
   const entrar = (i: number) =>
     reduce
       ? { initial: { opacity: 0 }, animate: { opacity: 1 } }
@@ -130,11 +132,28 @@ export function PrimeraPausa() {
               "linear-gradient(180deg, color-mix(in oklab, var(--accent-2) 8%, var(--surface)), var(--surface)) padding-box, linear-gradient(160deg, var(--accent-soft), color-mix(in oklab, var(--accent-soft) 15%, transparent) 70%) border-box",
           }}
         >
-          {oracion.map((parrafo) => (
-            <p key={parrafo} className="text-lg leading-relaxed [font-family:var(--font-display)] [&+p]:mt-3">
-              {parrafo}
-            </p>
-          ))}
+          {contenido.estado === "completo" ? (
+            contenido.oracion.map((parrafo) => (
+              <p key={parrafo} className="text-lg leading-relaxed [font-family:var(--font-display)] [&+p]:mt-3">
+                {parrafo}
+              </p>
+            ))
+          ) : contenido.estado === "error" ? (
+            <div role="alert">
+              <p className="font-semibold">No pudimos traer tu oración</p>
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">Revisa tu conexión a internet e inténtalo otra vez.</p>
+              <button type="button" onClick={reintentar} className="mt-3 min-h-11 rounded-[var(--radius-button)] bg-[var(--surface-2)] px-4 text-sm font-semibold active:scale-[0.97]">
+                Volver a intentar
+              </button>
+            </div>
+          ) : (
+            <div aria-busy="true" aria-label="Preparando tu oración" className="flex flex-col gap-2">
+              <span className="h-5 w-full animate-pulse rounded bg-[var(--surface-2)]" />
+              <span className="h-5 w-11/12 animate-pulse rounded bg-[var(--surface-2)]" />
+              <span className="h-5 w-4/5 animate-pulse rounded bg-[var(--surface-2)]" />
+              <span className="h-5 w-2/3 animate-pulse rounded bg-[var(--surface-2)]" />
+            </div>
+          )}
           <p className="mt-4 text-sm font-semibold text-[var(--text-secondary)]">Escrita para cómo te sientes hoy</p>
         </div>
       </motion.section>
@@ -145,7 +164,7 @@ export function PrimeraPausa() {
           <NumeroPaso n={3} hecho={amen} /> Tu reflexión · 1 min
         </p>
         <p className="rounded-[var(--radius-card)] bg-[var(--surface)] p-5 text-base font-medium leading-relaxed shadow-[var(--shadow-1)]">
-          {REFLEXIONES[r.animo]}
+          {contenido.estado === "completo" ? contenido.reflexion : <span className="block h-5 w-4/5 animate-pulse rounded bg-[var(--surface-2)]" aria-hidden="true" />}
         </p>
       </motion.section>
 
