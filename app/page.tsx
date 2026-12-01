@@ -174,7 +174,7 @@ export default function PaginaDeVentas() {
           {
             pregunta: "¿Las oraciones las escribe una inteligencia artificial?",
             respuestaMarked:
-              "Sí, y cada una parte de un versículo real de la Biblia para lo que sientes hoy. [b]La Escritura nunca se cambia[/b]: la oración solo te ayuda a hablar con Dios.",
+              "Están escritas de antemano y revisadas una por una para cada forma de llegar (ansiosa, cansada, lejos de Dios o en paz), siempre a partir de un versículo real. [b]La Escritura nunca se cambia[/b] y tus datos nunca se envían a una inteligencia artificial.",
           },
           {
             pregunta: "¿Y si la descargo y la dejo de usar?",
@@ -200,7 +200,7 @@ export default function PaginaDeVentas() {
         psMarked="PS: La Biblia es gratis para siempre. Y si eliges el anual, empiezas con [b]7 días gratis y te avisamos antes de cobrar[/b]."
       />
 
-      {/* 10. FOOTER LEGAL — páginas existentes (contenido legal final pendiente, ver ESTADO.md) */}
+      {/* 10. FOOTER LEGAL — textos finales de la auditoría legal 2026-12-01 (47) */}
       <FooterLegal
         appName="Yo Soy"
         logo={<Logo size={22} />}
@@ -210,7 +210,7 @@ export default function PaginaDeVentas() {
           { label: "Privacidad", href: "/privacidad" },
           { label: "Términos y Condiciones", href: "/terminos" },
           { label: "Reembolsos", href: "/reembolsos" },
-          { label: "Aviso de IA", href: "/aviso-ia" },
+          { label: "Cómo se escriben las oraciones", href: "/aviso-ia" },
         ]}
       />
 

@@ -13,6 +13,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Lock, MailCheck } from "lucide-react";
 import { Logo } from "@/components/app/Logo";
 import { BotonPrincipal, Resalta } from "@/components/onboarding/piezas";
+import { VERSION_LEGAL } from "@/lib/legal";
 import { correoValido, enviarEnlaceDeAcceso, verificarCodigo } from "@/lib/acceso";
 import { guardarIntencion, urlCheckout } from "@/lib/checkout";
 import { leerRespuestas } from "@/lib/onboarding";
@@ -69,6 +70,10 @@ export function Entrar() {
   const [correo, setCorreo] = useState("");
   const [estado, setEstado] = useState<Estado>("inicial");
   const [tocado, setTocado] = useState(false);
+  // Consentimiento (47 / Ley 1581 / LFPDPPP / LGPD): dos casillas separadas, nunca premarcadas.
+  const [aceptaTerminos, setAceptaTerminos] = useState(false);
+  const [aceptaDatos, setAceptaDatos] = useState(false);
+  const [faltaAceptar, setFaltaAceptar] = useState(false);
   const [codigo, setCodigo] = useState("");
   const [estadoCodigo, setEstadoCodigo] = useState<EstadoCodigo>("inicial");
   const router = useRouter();
@@ -82,6 +87,7 @@ export function Entrar() {
     setEstadoCodigo("verificando");
     const res = await verificarCodigo(correo, codigo);
     if (res.ok) {
+      await fetch("/api/consentimiento", { method: "POST" }).catch(() => undefined);
       // Si eligió un plan de pago, sigue directo a la página de pago de Hotmart con su correo.
       const pago = contexto === "anual" || contexto === "mensual" ? urlCheckout(contexto, correo.trim().toLowerCase()) : null;
       if (volver) router.push(volver);
@@ -99,10 +105,14 @@ export function Entrar() {
     e.preventDefault();
     setTocado(true);
     if (!valido || estado === "enviando") return;
+    if (!aceptaTerminos || !aceptaDatos) {
+      setFaltaAceptar(true);
+      return;
+    }
     setEstado("enviando");
     if (contexto === "anual" || contexto === "mensual") guardarIntencion(contexto);
     else if (contexto === "gratis") guardarIntencion(null);
-    const res = await enviarEnlaceDeAcceso(correo, volver);
+    const res = await enviarEnlaceDeAcceso(correo, volver, VERSION_LEGAL);
     setEstado(res.ok ? "enviado" : res.motivo === "no-configurado" ? "no-configurado" : res.motivo === "espera" ? "espera" : "error");
   };
 
@@ -217,6 +227,49 @@ export function Entrar() {
             </p>
           </motion.div>
 
+          <motion.fieldset {...entrar(4)} className="mt-2 flex flex-col gap-2">
+            <legend className="sr-only">Tu permiso para usar Yo Soy</legend>
+            {[
+              {
+                id: "acepta-terminos",
+                marcado: aceptaTerminos,
+                cambiar: setAceptaTerminos,
+                texto: (
+                  <>
+                    Tengo 18 años o más y acepto los{" "}
+                    <Link href="/terminos" className="font-semibold text-[var(--accent)] underline underline-offset-2">Términos</Link> y el{" "}
+                    <Link href="/privacidad" className="font-semibold text-[var(--accent)] underline underline-offset-2">Aviso de privacidad</Link>.
+                  </>
+                ),
+              },
+              {
+                id: "acepta-datos",
+                marcado: aceptaDatos,
+                cambiar: setAceptaDatos,
+                texto: <>Autorizo que Yo Soy guarde cómo me siento y mis pausas de oración para preparar mi pausa de cada día.</>,
+              },
+            ].map((c) => (
+              <label key={c.id} htmlFor={c.id} className="flex min-h-11 cursor-pointer items-start gap-3 text-sm leading-snug text-[var(--text-secondary)]">
+                <input
+                  id={c.id}
+                  type="checkbox"
+                  checked={c.marcado}
+                  onChange={(ev) => {
+                    c.cambiar(ev.target.checked);
+                    setFaltaAceptar(false);
+                  }}
+                  className="mt-0.5 size-5 shrink-0 accent-[var(--accent)]"
+                />
+                <span>{c.texto}</span>
+              </label>
+            ))}
+            {faltaAceptar && (
+              <p role="alert" className="text-sm text-[var(--error)]">
+                Para crear tu cuenta, marca las dos casillas. Puedes leer los textos antes tocando los enlaces.
+              </p>
+            )}
+          </motion.fieldset>
+
           {enlaceVencido && estado === "inicial" && (
             <p role="alert" className="mt-2 rounded-[var(--radius-button)] bg-[var(--surface-2)] px-4 py-3 text-sm">
               Ese enlace ya se usó o venció. Escribe tu correo y te mandamos uno nuevo.
@@ -241,7 +294,7 @@ export function Entrar() {
             </p>
           )}
 
-          <motion.div {...entrar(4)} className="mt-auto pt-8">
+          <motion.div {...entrar(5)} className="mt-auto pt-8">
             <BotonPrincipal tipo="submit" deshabilitado={estado === "enviando"}>
               {estado === "enviando" ? "Enviando tu enlace…" : "Enviarme mi enlace de acceso"}
             </BotonPrincipal>

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
 import { cerrarSesion } from "@/lib/acceso";
+import { EliminarCuenta } from "./EliminarCuenta";
 import { supabaseNavegador } from "@/lib/supabase/client";
 
 export function MiCuenta() {
@@ -61,6 +62,7 @@ export function MiCuenta() {
           {saliendo ? "Cerrando sesión…" : "Cerrar sesión"}
         </button>
       </div>
+      {correo && <EliminarCuenta />}
     </section>
   );
 }
