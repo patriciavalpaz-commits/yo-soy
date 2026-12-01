@@ -11,7 +11,7 @@ export default function Privacidad() {
       <h2>Qué nunca hacemos</h2>
       <p>No vendemos tus datos ni los compartimos con anunciantes. Tus pagos los procesa Hotmart: nosotros no vemos los datos de tu tarjeta.</p>
       <h2>Tus derechos</h2>
-      <p>Puedes pedirnos ver, corregir o borrar tus datos cuando quieras escribiendo a soporte@yosoy.app.</p>
+      <p>Puedes pedirnos ver, corregir o borrar tus datos cuando quieras escribiendo a hola@yosoycondios.com.</p>
     </PaginaTexto>
   );
 }

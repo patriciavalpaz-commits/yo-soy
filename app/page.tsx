@@ -203,7 +203,7 @@ export default function PaginaDeVentas() {
         appName="Yo Soy"
         logo={<Logo size={22} />}
         anio={2026}
-        soporteEmail="soporte@yosoy.app"
+        soporteEmail="hola@yosoycondios.com"
         enlaces={[
           { label: "Privacidad", href: "/privacidad" },
           { label: "Términos y Condiciones", href: "/terminos" },

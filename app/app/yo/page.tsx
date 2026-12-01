@@ -1,13 +1,15 @@
 "use client";
 
 // YO — su camino (racha, pausas, ánimos de la semana), su plan con transparencia total y ajustes.
-// El plan pagado se mostrará cuando exista el cobro real (Hotmart, Sesión 6): hoy nadie ha pagado, así que dice "gratis".
+// "Mi plan" lee el plan real de la cuenta (webhook de Hotmart) y lleva el botón "Cancelar mi plan" + la Garantía de Paz.
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ChevronRight, ShieldCheck } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { MiPlan } from "@/components/app/MiPlan";
+import { CORREO_SOPORTE } from "@/lib/contacto";
 import { Resalta } from "@/components/onboarding/piezas";
 import { ANIMO_CORTO } from "@/lib/contenido";
 import { MOMENTOS, leerRespuestas } from "@/lib/onboarding";
@@ -94,26 +96,9 @@ export default function Yo() {
       <Logros pausas={pausas} guardados={favoritos.length} />
       <VersiculosGuardados favoritos={favoritos} />
 
-      <motion.section {...entrar(3)} aria-labelledby="titulo-plan" className="mt-6 rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">
-        <div className="flex items-center gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--accent)_10%,transparent)]">
-            <ShieldCheck size={20} color="var(--accent)" aria-hidden="true" />
-          </span>
-          <div>
-            <h2 id="titulo-plan" className="text-base font-semibold">
-              {completo ? "Plan completo" : "Plan gratis"}
-            </h2>
-            <p className="text-sm text-[var(--text-secondary)]">
-              {completo ? "Te avisamos por correo antes de cualquier cobro." : "La Biblia completa y tu versículo del día, gratis siempre."}
-            </p>
-          </div>
-        </div>
-        {!completo && (
-          <Link href="/planes" className="mt-3 flex min-h-11 items-center justify-between rounded-[var(--radius-button)] bg-[var(--bg)] px-4 text-sm font-semibold text-[var(--accent)]">
-            Ver qué incluye el plan completo <ChevronRight size={18} aria-hidden="true" />
-          </Link>
-        )}
-      </motion.section>
+      <motion.div {...entrar(3)}>
+        <MiPlan completoLocal={completo} />
+      </motion.div>
 
       <motion.section {...entrar(4)} aria-label="Ajustes" className="mt-6">
         <h2 className="text-sm font-semibold">Tu pausa</h2>
@@ -152,7 +137,7 @@ export default function Yo() {
             </li>
           ))}
           <li>
-            <a href="mailto:soporte@yosoy.app" className="flex min-h-12 items-center justify-between px-4 text-sm">
+            <a href={`mailto:${CORREO_SOPORTE}`}className="flex min-h-12 items-center justify-between px-4 text-sm">
               Escríbenos <ChevronRight size={18} className="text-[var(--text-secondary)]" aria-hidden="true" />
             </a>
           </li>
