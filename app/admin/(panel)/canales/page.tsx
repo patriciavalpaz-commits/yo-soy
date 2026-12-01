@@ -38,7 +38,7 @@ export default async function Canales() {
           "Estos números aparecen cuando haya clientas pagando, alguna cancelación para medir cuánto duran, y gastos de anuncios anotados abajo."}
       </p>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-[1fr_360px]">
+      <div className="mt-4 grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
         <Bloque titulo="Por canal" bajada="Desde ahora cada venta guarda de dónde llegó (enlaces con ?utm_source= o el código de tu afiliada).">
           {c.filas.length === 0 ? (
             <p className="text-[var(--text-secondary)]">Sin clientas con plan todavía.</p>

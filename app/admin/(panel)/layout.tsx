@@ -41,7 +41,7 @@ export default function LayoutPanel({ children }: { children: React.ReactNode })
   return (
     <div
       className="min-h-dvh bg-[var(--bg)] text-[var(--text-primary)] [font-family:var(--font-body)]"
-      style={{ backgroundImage: "radial-gradient(ellipse 90% 40% at 50% 0%, color-mix(in oklab, var(--accent-2) 8%, transparent), transparent 70%)" }}
+      style={{ backgroundImage: "radial-gradient(ellipse 90% 40% at 50% 0%, color-mix(in oklab, var(--accent-2) 12%, transparent), transparent 70%)" }}
     >
       <Suspense fallback={<Esqueleto />}>
         <Guardia>{children}</Guardia>

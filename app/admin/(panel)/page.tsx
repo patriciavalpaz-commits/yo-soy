@@ -33,7 +33,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
             ? `Así te fue en ${nombre.split(" de ")[0]}`
             : nuncaVendio
               ? tarea
-                ? "Casi listo para vender: falta 1 paso"
+                ? "Casi listo: anota tus gastos"
                 : "Todo listo para empezar a vender"
               : g.gananciaUSD > 0
                 ? `Vas ${usd(g.gananciaUSD)} limpios este mes`
@@ -115,7 +115,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
             i={6}
             etiqueta="Pausas este mes"
             numero={u.pausasMes}
-            detalle={u.pausasMes > 0 && u.activasMes > 0 ? `${(u.pausasMes / u.activasMes).toFixed(1)} por ${nuncaVendio ? "persona" : "clienta"} activa` : "pausas de 3 minutos completadas"}
+            detalle={u.pausasMes > 0 && u.activasMes > 0 ? `${(u.pausasMes / u.activasMes).toFixed(1)} por ${nuncaVendio ? "persona" : "clienta"} activa` : "nadie hizo una pausa aún este mes"}
           />
         </div>
       ) : (

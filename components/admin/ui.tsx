@@ -60,7 +60,7 @@ export function Tarjeta({
 
 export function Bloque({ titulo, bajada, children, accion }: { titulo: string; bajada?: string; children: React.ReactNode; accion?: React.ReactNode }) {
   return (
-    <section className="rounded-[var(--radius-card)] bg-[var(--surface)] p-5 shadow-[var(--shadow-1)] md:p-6">
+    <section className="min-w-0 rounded-[var(--radius-card)] bg-[var(--surface)] p-5 shadow-[var(--shadow-1)] md:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-lg font-semibold [font-family:var(--font-display)]">{titulo}</h2>
