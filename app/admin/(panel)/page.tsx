@@ -88,7 +88,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
             i={6}
             etiqueta="Pausas este mes"
             numero={u.pausasMes}
-            detalle={u.activasMes > 0 ? `${(u.pausasMes / u.activasMes).toFixed(1)} por clienta activa` : "pausas de 3 minutos completadas"}
+            detalle={u.pausasMes > 0 && u.activasMes > 0 ? `${(u.pausasMes / u.activasMes).toFixed(1)} por clienta activa` : "pausas de 3 minutos completadas"}
           />
         </div>
       ) : (
@@ -100,7 +100,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
             i={4}
             etiqueta="Pausas completadas"
             numero={u.pausasMes}
-            detalle={u.activasMes > 0 ? `${(u.pausasMes / u.activasMes).toFixed(1)} por clienta activa` : "pausas de 3 minutos"}
+            detalle={u.pausasMes > 0 && u.activasMes > 0 ? `${(u.pausasMes / u.activasMes).toFixed(1)} por clienta activa` : "pausas de 3 minutos"}
           />
         </div>
       )}
