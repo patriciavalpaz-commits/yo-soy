@@ -1,4 +1,4 @@
-// Acceso sin contraseña (26, decisión Hotmart-first): el correo trae ENLACE + CÓDIGO de 6 dígitos.
+// Acceso sin contraseña (26, decisión Hotmart-first): el correo trae ENLACE + CÓDIGO (6-8 dígitos según Supabase; hoy llegan 8).
 // El código se escribe en el mismo navegador donde empezó (el fallo #1 del enlace solo es abrirlo en otro).
 // Errores genéricos: nunca se revela si un correo existe (anti-enumeración).
 

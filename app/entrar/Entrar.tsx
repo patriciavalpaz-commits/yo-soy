@@ -125,7 +125,7 @@ export function Entrar() {
           <h1 className="mt-6 text-3xl font-semibold [font-family:var(--font-display)]">Revisa tu correo</h1>
           <p className="mt-3 text-base text-[var(--text-secondary)]">
             Te enviamos tu acceso a <strong className="font-semibold text-[var(--text-primary)]">{correo}</strong>. Toca el enlace del correo,
-            o escribe aquí el código de 6 dígitos.
+            o escribe aquí el código que viene en él.
           </p>
           <form onSubmit={confirmar} noValidate className="mt-8 text-left">
             <label htmlFor="codigo" className="text-sm font-semibold">
