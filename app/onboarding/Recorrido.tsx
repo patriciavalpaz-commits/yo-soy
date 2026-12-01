@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { origen, rastrear } from "@/lib/analitica";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion, useSpring, useTransform } from "motion/react";
 import {
@@ -17,6 +18,7 @@ import {
   Coins,
   Cross,
   DotsThreeCircle,
+  BookOpenText,
   HandsPraying,
   Heartbeat,
   House,
@@ -32,6 +34,10 @@ import {
 } from "@phosphor-icons/react";
 import { Check } from "lucide-react";
 import { BarraProgreso, BotonPrincipal, ChipOpcion, Paso, Resalta, TituloPaso } from "@/components/onboarding/piezas";
+import { Laurel } from "@/components/onboarding/Laurel";
+import { Cifra } from "@/components/comun/Cifra";
+import { Logo } from "@/components/app/Logo";
+import fotoBienvenida from "../../public/imagenes/oracion-flores.jpg";
 import {
   ANIMOS,
   ANIMO_EN_FRASE,
@@ -178,7 +184,7 @@ export function Recorrido() {
   };
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-6">
+    <main className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-6">
       <FondoSuave />
       {etapa !== "bienvenida" && etapa !== "preparando" && (
         <BarraProgreso porcentaje={PROGRESO[etapa]} onAtras={etapa === "nombre" ? () => ir("bienvenida", -1) : atras} />
@@ -471,32 +477,121 @@ function FondoSuave() {
   );
 }
 
+/**
+ * Bienvenida (primera impresión): imagen de la dueña a sangre arriba, fundida con el crema de la app; dos datos de
+ * confianza VERDADEROS enmarcados en laurel (nunca cifras inventadas); título + promesa + un solo botón.
+ * Inspirada en el patrón de bienvenida de las apps líderes del nicho, con la identidad Amanecer de Yo Soy.
+ */
 function Bienvenida({ onEmpezar }: { onEmpezar: () => void }) {
+  const reduce = useReducedMotion();
+  const entra = (i: number) =>
+    reduce
+      ? {}
+      : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.45, delay: 0.25 + 0.06 * i, ease: [0.16, 1, 0.3, 1] as const } };
   return (
-    <div className="flex flex-1 flex-col justify-center">
-      <div className="relative mx-auto mt-8 aspect-square w-64">
-        <div
-          aria-hidden="true"
-          className="absolute inset-4 rounded-full"
-          style={{ background: "radial-gradient(circle, color-mix(in oklab, var(--accent-2) 35%, transparent), transparent 70%)" }}
+    <div className="flex flex-1 flex-col">
+      {/* Respaldo cálido ESTÁTICO (se ve desde el primer instante); solo la foto entra con fundido. */}
+      <div className="relative -mx-6 h-[47dvh] min-h-72 overflow-hidden bg-[var(--surface-2)] [mask-image:linear-gradient(180deg,white_62%,transparent)]">
+      <motion.div
+        className="absolute inset-0"
+        initial={reduce ? false : { opacity: 0, scale: 1.04 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <Image
+          src={fotoBienvenida}
+          placeholder="blur"
+          alt="Una mujer ora con su Biblia al amanecer mientras Jesús la acompaña"
+          fill
+          priority
+          sizes="(max-width: 448px) 100vw, 448px"
+          className="object-cover"
+          style={{ objectPosition: "50% 6%" }}
         />
-        <Image src="/imagenes/luz.png" alt="Luz, tu guía en Yo Soy" fill priority sizes="256px" className="object-contain object-bottom" />
+      </motion.div>
       </div>
-      <p className="mt-6 text-center text-xs font-bold uppercase tracking-widest text-[var(--accent)]">Hola, soy Luz</p>
-      <h1 className="mt-2 text-balance text-center text-3xl font-semibold leading-tight tracking-tight [font-family:var(--font-display)]">
-        Preparemos tu <Resalta>primera pausa</Resalta> con Dios
-      </h1>
-      <p className="mt-3 text-center text-base leading-relaxed text-[var(--text-secondary)]">
-        Son <strong className="font-semibold text-[var(--text-primary)]">{TOTAL_PREGUNTAS} preguntas cortas</strong>. Con ellas elijo tu
-        versículo y te ayudo a orar por lo que sientes hoy.
-      </p>
-      <div className="mt-8">
-        <BotonPrincipal onClick={onEmpezar}>Empezar</BotonPrincipal>
-        <p className="mt-3 flex items-center justify-center gap-1.5 text-sm text-[var(--text-secondary)]">
+      {/* Quien ya compró no debe caer en el recorrido sin salida: entra directo con su correo. */}
+      {/* La marca también hace algo: vuelve a la página de Yo Soy (nada que parezca tocable queda sin respuesta). */}
+      <Link
+        href="/"
+        aria-label="Yo Soy: volver a la página principal"
+        className="absolute left-6 top-6 z-20 inline-flex min-h-11 items-center gap-2 rounded-full bg-[color-mix(in_oklab,var(--surface)_85%,transparent)] pl-2 pr-3 text-xs font-semibold text-[var(--text-primary)] shadow-[var(--shadow-1)] active:scale-[0.97]"
+      >
+        <Logo size={28} /> Yo Soy
+      </Link>
+      <Link
+        href="/entrar"
+        className="absolute right-6 top-6 z-20 inline-flex min-h-11 items-center rounded-full bg-[color-mix(in_oklab,var(--surface)_85%,transparent)] px-4 text-xs font-semibold text-[var(--text-primary)] shadow-[var(--shadow-1)] active:scale-[0.97]"
+      >
+        Ya tengo cuenta
+      </Link>
+
+      {/* Datos VERDADEROS (nunca calificaciones o cifras inventadas) sobre una superficie hundida con borde degradé. */}
+      <motion.ul
+        {...entra(0)}
+        className="relative z-10 -mt-8 mx-auto flex items-center justify-center gap-4 rounded-[var(--radius-card)] px-4 py-3 shadow-[var(--shadow-1)]"
+        style={{
+          border: "1px solid transparent",
+          background:
+            "linear-gradient(var(--surface-2), var(--surface-2)) padding-box, linear-gradient(120deg, var(--accent-soft), color-mix(in oklab, var(--accent-soft) 20%, transparent) 50%, var(--accent-soft)) border-box",
+        }}
+        aria-label="Lo que incluye Yo Soy"
+      >
+        {[
+          { valor: <><Cifra valor={3} retraso={0.35} /> min</>, texto: "al día con Dios", retraso: 0.3 },
+          { valor: "Biblia", texto: "gratis siempre", retraso: 0.4 },
+        ].map((d) => (
+          <li key={d.texto} className="flex items-center gap-1">
+            <Laurel retraso={d.retraso} className="h-12 w-6 shrink-0" />
+            <span className="flex flex-col items-center whitespace-nowrap px-1 text-center">
+              <span className="text-xl font-semibold leading-none [font-family:var(--font-display)]">{d.valor}</span>
+              <span className="mt-1 text-xs font-semibold text-[var(--text-secondary)]">{d.texto}</span>
+            </span>
+            <Laurel espejo retraso={d.retraso} className="h-12 w-6 shrink-0" />
+          </li>
+        ))}
+      </motion.ul>
+
+      {/* Copy derivado de FICHA-AVATAR: dolor ★1 (acostarse con culpa por no orar) → deseo ★1 (dormir en paz, Dios cuida). */}
+      <motion.h1 {...entra(2)} className="mt-6 text-balance text-center text-3xl font-semibold leading-tight tracking-tight [font-family:var(--font-display)]">
+        Que hoy no termine sin <Resalta>tu momento con Dios</Resalta>
+      </motion.h1>
+      <motion.p {...entra(3)} className="mt-3 text-center text-base leading-relaxed text-[var(--text-secondary)]">
+        Si el día se te va y te acuestas con culpa por no orar, aquí tienes tu pausa para{" "}
+        <strong className="font-semibold text-[var(--text-primary)]">dormir en paz</strong>, sabiendo que Dios cuida de ti.
+      </motion.p>
+      {/* Qué trae la pausa: los 3 pasos, con su ícono (chips SVG, nunca emojis). */}
+      <motion.ul {...entra(4)} className="mt-4 flex items-center justify-center gap-3 text-xs font-semibold text-[var(--text-secondary)]" aria-label="Tu pausa de hoy trae">
+        {[
+          { texto: "Versículo", Icono: BookOpenText },
+          { texto: "Oración", Icono: HandsPraying },
+          { texto: "Reflexión", Icono: SunHorizon },
+        ].map(({ texto, Icono }) => (
+          <li key={texto} className="inline-flex items-center gap-1 [&+li]:before:mr-2 [&+li]:before:text-[var(--accent-soft)] [&+li]:before:content-['·']">
+            <Icono size={14} weight="duotone" color="var(--accent)" aria-hidden="true" /> {texto}
+          </li>
+        ))}
+      </motion.ul>
+
+      <motion.div {...entra(5)} className="mt-auto pt-6">
+        <BotonPrincipal onClick={onEmpezar}>Empezar mi pausa</BotonPrincipal>
+        <p className="mt-3 flex items-center justify-center gap-2 text-xs text-[var(--text-secondary)]">
           <Check size={14} strokeWidth={3} color="var(--accent)" aria-hidden="true" />
-          Sin registrarte · la Biblia es gratis siempre
+          Sin registrarte · {TOTAL_PREGUNTAS} preguntas cortas
         </p>
-      </div>
+        <p className="mt-3 text-center text-xs text-[var(--text-secondary)]">
+          Al continuar, aceptas la{" "}
+          {/* Área táctil de 44px sin agrandar la línea: relleno vertical compensado con margen negativo. */}
+          <a href="/privacidad" className="-my-3.5 inline-block py-3.5 font-semibold underline underline-offset-2">
+            Privacidad
+          </a>{" "}
+          y los{" "}
+          <a href="/terminos" className="-my-3.5 inline-block py-3.5 font-semibold underline underline-offset-2">
+            Términos
+          </a>
+          .
+        </p>
+      </motion.div>
     </div>
   );
 }
