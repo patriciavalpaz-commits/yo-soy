@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Logo } from "@/components/app/Logo";
 import { Navegacion, NavegacionBase } from "@/components/admin/Navegacion";
 import { requerirAdmin } from "@/lib/admin/acceso";
+import { EsqueletoPanel } from "@/components/admin/Esqueleto";
 
 export const metadata = { title: "Panel · Yo Soy", robots: { index: false, follow: false } };
 
@@ -29,14 +30,9 @@ async function Guardia({ children }: { children: React.ReactNode }) {
 
 function Esqueleto() {
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col gap-4 px-4 py-6 md:px-8 md:py-8" aria-busy="true" aria-label="Cargando el panel">
-      <div className="h-10 w-64 animate-pulse rounded-lg bg-[var(--surface-2)]" />
-      <div className="grid gap-4 md:grid-cols-3">
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="h-36 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-2)]" />
-        ))}
-      </div>
-      <div className="h-64 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-2)]" />
+    <div className="mx-auto w-full max-w-7xl px-4 py-6 md:px-8 md:py-8">
+      <div className="mb-6 h-32 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-2)] md:hidden" />
+      <EsqueletoPanel />
     </div>
   );
 }

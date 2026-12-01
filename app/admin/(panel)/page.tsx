@@ -30,9 +30,11 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
       <Encabezado
         titulo={
           !esteMes
-            ? `Así te fue en ${nombreMes(mes, true)}`
+            ? `Así te fue en ${nombre.split(" de ")[0]}`
             : nuncaVendio
-              ? "Todo listo para empezar a vender"
+              ? tarea
+                ? "Casi listo para vender: falta 1 paso"
+                : "Todo listo para empezar a vender"
               : g.gananciaUSD > 0
                 ? `Vas ${usd(g.gananciaUSD)} limpios este mes`
                 : "Tu negocio este mes"
@@ -56,7 +58,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
             className="pointer-events-none absolute -bottom-16 -right-6 size-28 rounded-full"
             style={{ background: "radial-gradient(circle, var(--sun-glow) 0%, var(--sunset-1) 45%, color-mix(in oklab, var(--sunset-1) 0%, transparent) 70%)", opacity: 0.85 }}
           />
-          <h2 className="relative z-10 text-sm font-semibold opacity-90">Tu ganancia de {nombre}</h2>
+          <h2 className="relative z-10 text-sm font-semibold opacity-90">Tu ganancia del mes</h2>
           {g.brutoUSD > 0 ? (
             <>
               <p className="relative z-10 mt-2 text-balance text-2xl font-semibold leading-snug [font-family:var(--font-display)]">
@@ -98,7 +100,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
           {/* Con 0 ventas, las cifras de cobro no se muestran: el héroe ya lo dice (sin ruido de ceros). */}
           {!nuncaVendio && <Tarjeta i={1} etiqueta="Clientas pagando" numero={v.pagando} detalle="hoy, con su plan al día" />}
           {!nuncaVendio && <Tarjeta i={2} etiqueta="Te entra cada mes" numero={v.mrrUSD} formato="usd" detalle="lo que suman cada mes los planes activos" />}
-          <Tarjeta i={3} etiqueta="Activas este mes" numero={u.activasMes} detalle="abrieron la app este mes" />
+          <Tarjeta i={3} etiqueta="Activas este mes" numero={u.activasMes} detalle="abrieron la app" />
           <Tarjeta i={4} etiqueta="Cuentas nuevas este mes" numero={u.cuentasNuevasMes} detalle="personas que crearon su cuenta" />
           {nuncaVendio && (
             <Tarjeta
@@ -120,12 +122,12 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
         <div className="mt-4 grid grid-cols-2 gap-4">
           <Tarjeta i={1} etiqueta={`Cobros en ${nombreMes(mes, true)}`} numero={v.comprasMes} detalle="ventas cobradas por Hotmart" />
           <Tarjeta i={2} etiqueta="Cuentas nuevas" numero={u.cuentasNuevasMes} detalle="personas que crearon su cuenta" />
-          <Tarjeta i={3} etiqueta="Clientas activas" numero={u.activasMes} detalle="usaron la app ese mes" />
+          <Tarjeta i={3} etiqueta={nuncaVendio ? "Personas activas" : "Clientas activas"} numero={u.activasMes} detalle="abrieron la app" />
           <Tarjeta
             i={4}
             etiqueta="Pausas completadas"
             numero={u.pausasMes}
-            detalle={u.pausasMes > 0 && u.activasMes > 0 ? `${(u.pausasMes / u.activasMes).toFixed(1)} por clienta activa` : "pausas de 3 minutos"}
+            detalle={u.pausasMes > 0 && u.activasMes > 0 ? `${(u.pausasMes / u.activasMes).toFixed(1)} por ${nuncaVendio ? "persona" : "clienta"} activa` : "pausas de 3 minutos"}
           />
         </div>
       )}

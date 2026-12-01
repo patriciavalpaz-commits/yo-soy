@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AlertTriangle, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Aviso } from "@/lib/admin/metricas";
 import { Aparece, Cifra, type Formato } from "./Movimiento";
+import { FlechaMes } from "./FlechaMes";
 
 export function Encabezado({ titulo, bajada }: { titulo: string; bajada: string }) {
   return (
@@ -157,9 +158,7 @@ export function SelectorMes({ ruta, mes, anterior, siguiente, etiqueta }: { ruta
   return (
     <div className="mb-4 inline-flex items-center gap-1 rounded-full bg-[var(--surface)] p-1 shadow-[var(--shadow-1)]" aria-label="Elegir mes">
       {anterior ? (
-        <Link href={`${ruta}?mes=${anterior}`} aria-label="Mes anterior" className={`${flecha} hover:bg-[var(--surface-2)]`}>
-          <ChevronLeft size={18} aria-hidden="true" />
-        </Link>
+        <FlechaMes href={`${ruta}?mes=${anterior}`} lado="anterior" />
       ) : (
         <span className={`${flecha} text-[var(--text-secondary)] opacity-40`} aria-hidden="true">
           <ChevronLeft size={18} />
@@ -169,9 +168,7 @@ export function SelectorMes({ ruta, mes, anterior, siguiente, etiqueta }: { ruta
         {etiqueta.charAt(0).toUpperCase() + etiqueta.slice(1)}
       </span>
       {siguiente ? (
-        <Link href={`${ruta}?mes=${siguiente}`} aria-label="Mes siguiente" className={`${flecha} hover:bg-[var(--surface-2)]`}>
-          <ChevronRight size={18} aria-hidden="true" />
-        </Link>
+        <FlechaMes href={`${ruta}?mes=${siguiente}`} lado="siguiente" />
       ) : (
         <span className={`${flecha} text-[var(--text-secondary)] opacity-40`} aria-hidden="true">
           <ChevronRight size={18} />
