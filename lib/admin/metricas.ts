@@ -65,8 +65,8 @@ export interface ResumenVentas {
   motivos: { motivo: string; veces: number }[];
 }
 
-export function ventas(d: Datos): ResumenVentas {
-  const mes = claveMes(d.ahora);
+export function ventas(d: Datos, mesElegido?: string): ResumenVentas {
+  const mes = mesElegido ?? claveMes(d.ahora);
   let bruto = 0;
   let reemb = 0;
   let compras = 0;
@@ -102,7 +102,8 @@ export function ventas(d: Datos): ResumenVentas {
   const terminaron = d.suscripciones.filter((s) => s.prueba_termina && new Date(s.prueba_termina) < d.ahora);
   const pagaron = terminaron.filter((s) => s.primer_cobro);
 
-  const historico = ultimosMeses(d.ahora, 6).map((m) => ({
+  const [ha, hm] = mes.split("-").map(Number);
+  const historico = ultimosMeses(new Date(Date.UTC(ha, hm - 1, 15)), 6).map((m) => ({
     mes: m,
     netoUSD: d.transacciones.filter((t) => esUSD(t) && claveMes(t.ocurrio) === m).reduce((s, t) => s + (t.tipo === "venta" ? montoMinor(t) : -montoMinor(t)), 0),
   }));
@@ -154,8 +155,8 @@ export interface Ganancia {
   estimado: boolean;
 }
 
-export function ganancia(d: Datos): Ganancia {
-  const mes = claveMes(d.ahora);
+export function ganancia(d: Datos, mesElegido?: string): Ganancia {
+  const mes = mesElegido ?? claveMes(d.ahora);
   const cfg = d.costos ?? { impuestos_pct: 0, hotmart_pct_estimado: 9.9, hotmart_fija_minor_estimada: 50, actualizado: "" };
   const delMes = d.transacciones.filter((t) => esUSD(t) && claveMes(t.ocurrio) === mes);
   const ventasMes = delMes.filter((t) => t.tipo === "venta");
@@ -548,6 +549,17 @@ export function avisos(v: ResumenVentas, g: Ganancia, c: ResumenCanales, s: Resu
       enlace: "/admin/ganancia",
     });
   return lista;
+}
+
+/** Mes pedido por la URL (?mes=AAAA-MM): solo meses reales, nunca futuros. */
+export function mesValido(pedido: string | undefined, ahora: Date): string {
+  const actual = claveMes(ahora);
+  return pedido && /^d{4}-(0[1-9]|1[0-2])$/.test(pedido) && pedido <= actual && pedido >= "2026-01" ? pedido : actual;
+}
+export function mesVecino(mes: string, paso: -1 | 1): string {
+  const [a, m] = mes.split("-").map(Number);
+  const f = new Date(Date.UTC(a, m - 1 + paso, 15));
+  return `${f.getUTCFullYear()}-${String(f.getUTCMonth() + 1).padStart(2, "0")}`;
 }
 
 // ─────────────────────────────────────── FORMATO ───────────────────────────────────────

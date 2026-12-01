@@ -1,8 +1,8 @@
 // GANANCIA REAL (21/40): lo cobrado menos todo lo que cuesta. Lo que no es dato de Hotmart se rotula "estimado".
 import { requerirAdmin } from "@/lib/admin/acceso";
 import { cargarDatos } from "@/lib/admin/datos";
-import { ganancia, nombreMes, claveMes, porcentaje, usd } from "@/lib/admin/metricas";
-import { Bloque, Encabezado, Insignia } from "@/components/admin/ui";
+import { ganancia, nombreMes, claveMes, mesValido, mesVecino, porcentaje, usd } from "@/lib/admin/metricas";
+import { Bloque, Encabezado, Insignia, SelectorMes } from "@/components/admin/ui";
 import { BorrarFila, FormCostoFijo, FormCostos } from "@/components/admin/Formularios";
 import { agregarCostoFijo, borrarCostoFijo, guardarCostos } from "@/lib/admin/acciones";
 
@@ -14,23 +14,25 @@ function Linea({ texto, monto, nota, signo = "−", fuerte = false }: { texto: s
         {nota && <span className="ml-2 align-middle">{nota}</span>}
       </span>
       <span className="shrink-0 tabular-nums">
-        {signo}
+        {monto === 0 ? "" : signo}
         {usd(Math.abs(monto))}
       </span>
     </li>
   );
 }
 
-export default async function GananciaReal() {
+export default async function GananciaReal({ searchParams }: { searchParams: Promise<{ mes?: string }> }) {
   await requerirAdmin();
   const d = await cargarDatos();
-  const g = ganancia(d);
-  const mes = nombreMes(claveMes(d.ahora));
+  const elegido = mesValido((await searchParams).mes, d.ahora);
+  const g = ganancia(d, elegido);
+  const mes = nombreMes(elegido);
   const cfg = d.costos;
 
   return (
     <>
       <Encabezado titulo="Ganancia real" bajada={`Lo que te queda limpio de ${mes}, después de pagar todo.`} />
+      <SelectorMes ruta="/admin/ganancia" mes={elegido} etiqueta={mes} anterior={mesVecino(elegido, -1)} siguiente={elegido === claveMes(d.ahora) ? null : mesVecino(elegido, 1)} />
 
       <section className="rounded-[var(--radius-card)] bg-[var(--surface)] p-6 shadow-[var(--shadow-2)] md:p-8">
         <div className="flex flex-wrap items-center gap-2">
