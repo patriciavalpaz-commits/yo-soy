@@ -5,6 +5,7 @@
 // Sin registro: el valor llega ANTES de pedir cuenta (regla UX 2).
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { origen, rastrear } from "@/lib/analitica";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion, useSpring, useTransform } from "motion/react";
@@ -123,6 +124,8 @@ export function Recorrido() {
 
   // Si llega desde un plan de la página de ventas (?plan=anual|mensual), se recuerda para la pantalla de planes.
   useEffect(() => {
+    origen();
+    rastrear("onboarding_iniciado");
     const plan = new URLSearchParams(window.location.search).get("plan");
     if (plan === "anual" || plan === "mensual") {
       try {
@@ -138,7 +141,10 @@ export function Recorrido() {
     setDireccion(dir);
     setEtapa(siguiente);
   };
-  const avanzar = () => ir(ORDEN[ORDEN.indexOf(etapa) + 1], 1);
+  const avanzar = () => {
+    rastrear("onboarding_paso_completado", { paso: etapa, numero: ORDEN.indexOf(etapa) + 1, total_pasos: ORDEN.length });
+    ir(ORDEN[ORDEN.indexOf(etapa) + 1], 1);
+  };
   const atras = () => ir(ORDEN[ORDEN.indexOf(etapa) - 1], -1);
 
   /** Selección única: marca, pausa 300ms con el chip visible y avanza (50 §A3). */
@@ -167,6 +173,7 @@ export function Recorrido() {
       dias,
       fondo,
     });
+    rastrear("onboarding_completado", { total_pasos: ORDEN.length });
     router.push("/tu-pausa");
   };
 

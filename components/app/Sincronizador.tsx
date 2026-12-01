@@ -4,12 +4,14 @@
 // Si algo falla, la pausa sigue en el celular y se reintenta en la próxima apertura (nada se pierde).
 
 import { useEffect } from "react";
+import { rastrearVisitaApp } from "@/lib/analitica";
 import { supabaseNavegador } from "@/lib/supabase/client";
 import { sincronizarTodo, subirPausa } from "@/lib/sincronizar";
 import type { Pausa } from "@/lib/progreso";
 
 export function Sincronizador() {
   useEffect(() => {
+    rastrearVisitaApp();
     const supabase = supabaseNavegador();
     if (!supabase) return;
     let userId: string | null = null;

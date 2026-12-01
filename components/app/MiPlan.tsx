@@ -7,7 +7,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { CalendarClock, ChevronRight, ExternalLink, HeartHandshake, ShieldCheck, TriangleAlert } from "lucide-react";
+import { CalendarClock, ChevronRight, ExternalLink, Gift, HeartHandshake, ShieldCheck, TriangleAlert } from "lucide-react";
 import { supabaseConfigurado, supabaseNavegador } from "@/lib/supabase/client";
 import {
   MOTIVOS,
@@ -237,6 +237,10 @@ export function MiPlan({ completoLocal }: { completoLocal: boolean }) {
       ? `Termina el ${fechaLarga(cobro)}. Ese día se cobra ${PRECIO_ANUAL} por un año. Te avisamos por correo antes del cobro.`
       : `Al terminar tu prueba se cobra ${PRECIO_ANUAL} por un año. Te avisamos por correo antes del cobro.`;
     icono = <CalendarClock size={20} color="var(--accent)" aria-hidden="true" />;
+  } else if (estado === "cortesia") {
+    titulo = "Plan completo de regalo";
+    detalle = s?.vence ? `Tienes todo incluido hasta el ${fechaLarga(new Date(s.vence))}. No se te cobra nada.` : "Tienes todo incluido. No se te cobra nada.";
+    icono = <Gift size={20} color="var(--accent)" aria-hidden="true" />;
   } else if (estado === "activa") {
     titulo = `Plan ${nombrePlan} activo`;
     detalle = `${precio} ${s?.plan === "mensual" ? "al mes" : "al año"}. Cancelas cuando quieras.`;

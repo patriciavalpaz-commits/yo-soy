@@ -20,6 +20,7 @@ import { HeroVisual } from "@/components/app/HeroVisual";
 import { Logo } from "@/components/app/Logo";
 import { LuzPresenta } from "@/components/app/LuzPresenta";
 import { FirmaCreadora } from "@/components/app/FirmaCreadora";
+import { Rastreo } from "@/components/app/Rastreo";
 
 const CTA_HREF = "/onboarding";
 const CTA_LABEL = "Empezar mi pausa de hoy";
@@ -27,6 +28,7 @@ const CTA_LABEL = "Empezar mi pausa de hoy";
 export default function PaginaDeVentas() {
   return (
     <div className="min-h-dvh bg-[var(--bg)] text-[var(--text-primary)] [font-family:var(--font-body)]">
+      <Rastreo evento="landing_vista" />
       {/* 1. HERO */}
       <Hero
         appName="Yo Soy"

@@ -5,10 +5,12 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { BotonPrincipal, Resalta } from "@/components/onboarding/piezas";
+import { reportarError } from "@/lib/analitica";
 
 export default function ErrorApp({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     console.error("[app] error en una sección", error);
+    reportarError(error.message || "Error sin mensaje", `app${error.digest ? ` · ${error.digest}` : ""}`);
   }, [error]);
 
   return (

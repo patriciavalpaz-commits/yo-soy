@@ -13,13 +13,16 @@ export function correoValido(correo: string): boolean {
   return CORREO_VALIDO.test(correo.trim());
 }
 
-export async function enviarEnlaceDeAcceso(correo: string): Promise<ResultadoEnvio> {
+export async function enviarEnlaceDeAcceso(correo: string, volver: "/admin" | null = null): Promise<ResultadoEnvio> {
   if (!correoValido(correo)) return { ok: false, motivo: "fallo" };
   const supabase = supabaseNavegador();
   if (!supabase) return { ok: false, motivo: "no-configurado" };
   const { error } = await supabase.auth.signInWithOtp({
     email: correo.trim().toLowerCase(),
-    options: { emailRedirectTo: `${window.location.origin}/auth/callback`, shouldCreateUser: true },
+    options: {
+      emailRedirectTo: `${window.location.origin}/auth/callback${volver ? `?next=${encodeURIComponent(volver)}` : ""}`,
+      shouldCreateUser: !volver,
+    },
   });
   if (!error) return { ok: true };
   console.warn("[acceso] no se pudo enviar el correo", error.status);

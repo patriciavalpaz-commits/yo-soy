@@ -2,6 +2,8 @@
 // Hotmart (webhook) activa el plan en esa misma cuenta — nunca una segunda (18 §RUTA DE RESCATE).
 // Los enlaces de checkout son públicos; viven en variables NEXT_PUBLIC_ para cambiarlos sin tocar código.
 
+import { origen } from "./analitica";
+
 export type PlanPago = "anual" | "mensual";
 const CLAVE_INTENCION = "yosoy:plan";
 
@@ -10,6 +12,8 @@ export function urlCheckout(plan: PlanPago, correo?: string | null): string | nu
   if (!base) return null;
   const url = new URL(base);
   if (correo) url.searchParams.set("email", correo);
+  const src = origen();
+  if (src) url.searchParams.set("src", src); // Hotmart lo devuelve en el aviso de pago → origen de la clienta (panel)
   return url.toString();
 }
 

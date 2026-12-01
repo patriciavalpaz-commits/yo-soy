@@ -3,6 +3,7 @@
 // mediante el evento "yosoy:pausa-cambiada", que escucha el Sincronizador (lib/sincronizar.ts).
 
 import type { Animo } from "./onboarding";
+import { rastrear } from "./analitica";
 
 export interface Pausa {
   /** Día local en formato AAAA-MM-DD. */
@@ -67,6 +68,7 @@ export function registrarAnimo(animo: Animo, fecha = hoyISO()): boolean {
   const nueva = { fecha, animo, completada: previa?.completada ?? false };
   const ok = guardar([...pausas, nueva].sort((a, b) => a.fecha.localeCompare(b.fecha)));
   avisarCambio(nueva);
+  rastrear("pausa_completada", { animo });
   return ok;
 }
 

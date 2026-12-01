@@ -87,7 +87,8 @@ async function sincronizarAcceso(supabase: SupabaseClient): Promise<void> {
   const { data, error } = await supabase.from("suscripciones").select("estado, vence").maybeSingle<{ estado: string; vence: string | null }>();
   if (error) throw error;
   // prueba/activa: acceso completo; atrasada (gracia) y cancelada: acceso hasta que vence lo ya pagado.
-  const conAcceso = ["prueba", "activa", "atrasada", "cancelada"];
+  // cortesia: acceso regalado a mano por la dueña desde el panel (no es venta), hasta su vencimiento.
+  const conAcceso = ["prueba", "activa", "atrasada", "cancelada", "cortesia"];
   const vigente = data && conAcceso.includes(data.estado) && (!data.vence || new Date(data.vence) > new Date());
   // Solo presentación: el contenido de pago real se valida en el servidor (09/25).
   if (vigente) localStorage.setItem(CLAVE_ACCESO, "completo");

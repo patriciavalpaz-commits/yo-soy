@@ -9,7 +9,7 @@ export const DIAS_GARANTIA = 7;
 export const PRECIO_ANUAL = "US$24.99";
 export const PRECIO_MENSUAL = "US$3.99";
 
-export type EstadoPlan = "gratis" | "prueba" | "activa" | "atrasada" | "cancelada" | "vencida" | "reembolsada" | "contracargo";
+export type EstadoPlan = "gratis" | "prueba" | "activa" | "atrasada" | "cancelada" | "vencida" | "reembolsada" | "contracargo" | "cortesia";
 export type PlanPago = "anual" | "mensual";
 
 export interface Suscripcion {

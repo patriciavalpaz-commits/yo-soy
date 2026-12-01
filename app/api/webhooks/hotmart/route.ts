@@ -5,7 +5,7 @@
 import crypto from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { correoDe, hottokValido, idDeEvento, traducirEvento, venceSegun, type PayloadHotmart, type Plan } from "@/lib/hotmart";
+import { correoDe, detalleEconomico, hottokValido, idDeEvento, traducirEvento, venceSegun, type PayloadHotmart, type Plan } from "@/lib/hotmart";
 
 
 type Resultado = "aplicado" | "duplicado" | "ilegal" | "no_autorizado" | "ajeno" | "ignorado" | "error";
@@ -104,6 +104,30 @@ export async function POST(request: NextRequest) {
   }
 
   const estado = (data as { status?: string } | null)?.status;
+  if (estado === "aplicado") {
+    // Detalle para el panel (21/40): comisiones reales y origen. No toca acceso ni estado: si falla, el acceso ya quedó
+    // bien y el panel marcará esa venta como ESTIMADA. El origen solo se escribe la primera vez (first touch).
+    const d = detalleEconomico(p);
+    const transaccion = p.data?.purchase?.transaction;
+    if (traducido.economico && transaccion) {
+      const { error: eDetalle } = await admin
+        .from("transacciones")
+        .update({
+          monto_minor: d.montoMinor,
+          comision_hotmart_minor: d.comisionHotmartMinor,
+          comision_afiliado_minor: d.comisionAfiliadoMinor,
+          neto_minor: d.netoMinor,
+          afiliado: d.afiliado,
+        })
+        .eq("transaccion", transaccion)
+        .eq("tipo", traducido.economico);
+      if (eDetalle) console.error("[hotmart] no se guardó el detalle económico", eDetalle.code);
+    }
+    if (d.origen) {
+      const { error: eOrigen } = await admin.from("suscripciones").update({ origen: d.origen }).eq("user_id", userId).is("origen", null);
+      if (eOrigen) console.error("[hotmart] no se guardó el origen", eOrigen.code);
+    }
+  }
   await registrar(estado === "duplicado" ? "duplicado" : estado === "ilegal" ? "ilegal" : "aplicado", eventoId, tipo);
   return NextResponse.json({ recibido: true, resultado: estado ?? "aplicado" });
 }

@@ -5,6 +5,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { rastrear } from "@/lib/analitica";
 import { useEnCliente } from "@/lib/useEnCliente";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -72,6 +73,8 @@ export function Entrar() {
   const [estadoCodigo, setEstadoCodigo] = useState<EstadoCodigo>("inicial");
   const router = useRouter();
   const enlaceVencido = parametros.get("enlace") === "vencido";
+  // Única vuelta permitida además de /app: el panel de la dueña (lista cerrada, nunca una URL libre).
+  const volver = parametros.get("volver") === "/admin" ? "/admin" : null;
 
   const confirmar = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,8 +84,11 @@ export function Entrar() {
     if (res.ok) {
       // Si eligió un plan de pago, sigue directo a la página de pago de Hotmart con su correo.
       const pago = contexto === "anual" || contexto === "mensual" ? urlCheckout(contexto, correo.trim().toLowerCase()) : null;
-      if (pago) window.location.href = pago;
-      else router.push("/app");
+      if (volver) router.push(volver);
+      else if (pago) {
+        rastrear("checkout_iniciado", { plan_elegido: contexto });
+        window.location.href = pago;
+      } else router.push("/app");
       return;
     }
     setEstadoCodigo(res.motivo);
@@ -96,7 +102,7 @@ export function Entrar() {
     setEstado("enviando");
     if (contexto === "anual" || contexto === "mensual") guardarIntencion(contexto);
     else if (contexto === "gratis") guardarIntencion(null);
-    const res = await enviarEnlaceDeAcceso(correo);
+    const res = await enviarEnlaceDeAcceso(correo, volver);
     setEstado(res.ok ? "enviado" : res.motivo === "no-configurado" ? "no-configurado" : res.motivo === "espera" ? "espera" : "error");
   };
 

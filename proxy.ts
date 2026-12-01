@@ -33,6 +33,13 @@ export async function proxy(request: NextRequest) {
   // Solo para revisar pantallas en la computadora de desarrollo: exige modo desarrollo Y la variable local.
   // En Vercel (preview y producción) NODE_ENV es "production", así que esto nunca aplica allí.
   const revisionLocal = process.env.NODE_ENV === "development" && process.env.YOSOY_REVISION_LOCAL === "1";
+  // El panel nunca usa el atajo de revisión local: siempre sesión real (y luego rol + segundo factor en el servidor).
+  if (!user && (ruta === "/admin" || ruta.startsWith("/admin/"))) {
+    const destino = request.nextUrl.clone();
+    destino.pathname = "/entrar";
+    destino.search = "?volver=/admin";
+    return NextResponse.redirect(destino);
+  }
   if (!user && !revisionLocal && (ruta === "/app" || ruta.startsWith("/app/"))) {
     const destino = request.nextUrl.clone();
     destino.pathname = "/entrar";

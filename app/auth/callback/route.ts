@@ -9,7 +9,9 @@ export async function GET(request: NextRequest) {
   if (codigo) {
     const supabase = await supabaseServidor();
     const { error } = await supabase.auth.exchangeCodeForSession(codigo);
-    if (!error) return NextResponse.redirect(`${origin}/app`);
+    // Lista cerrada de destinos (anti open-redirect): solo el panel de la dueña además de la app.
+    const destino = searchParams.get("next") === "/admin" ? "/admin" : "/app";
+    if (!error) return NextResponse.redirect(`${origin}${destino}`);
     console.warn("[auth] el enlace no se pudo usar", error.message);
   }
   return NextResponse.redirect(`${origin}/entrar?enlace=vencido`);

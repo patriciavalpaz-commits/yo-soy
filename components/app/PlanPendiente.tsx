@@ -6,6 +6,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Sparkles } from "lucide-react";
+import { rastrear } from "@/lib/analitica";
 import { checkoutConfigurado, leerIntencion, urlCheckout, type PlanPago } from "@/lib/checkout";
 import { leerAcceso } from "@/lib/plan";
 import { supabaseNavegador } from "@/lib/supabase/client";
@@ -34,6 +35,7 @@ export function PlanPendiente() {
   return (
     <motion.a
       href={destino.url}
+      onClick={() => rastrear("checkout_iniciado", { plan_elegido: destino.plan })}
       whileTap={{ scale: 0.97 }}
       className="mt-4 flex items-center gap-3 rounded-[var(--radius-card)] p-4 text-[var(--on-accent)] shadow-[var(--shadow-2)] [background:var(--cta-bg)]"
     >

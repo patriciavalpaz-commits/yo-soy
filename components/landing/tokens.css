@@ -36,6 +36,8 @@
   --cta-bg: linear-gradient(180deg, #a2642a, #8a5220);
   --on-accent: #fffaf2;
   --error: #b8483a;           /* semántico de la ficha: solo para errores */
+  --success: #3d7450;         /* semántico (panel de la dueña): todo en orden / ganancia — AA sobre surface y bg */
+  --warning: #94590a;         /* semántico (panel de la dueña): atención — AA sobre surface y bg */
   /* Botón sobre fondo oscuro (CTA final): el degradé original de la ficha con texto oscuro (≥7:1) */
   --cta-bg-claro: linear-gradient(180deg, #d99b55, #b97733);
 

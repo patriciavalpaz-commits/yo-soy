@@ -4,6 +4,7 @@
 // oración hecha para ella y reflexión — ANTES de ver precios o crear cuenta.
 
 import { useEffect, useRef, useState } from "react";
+import { rastrear } from "@/lib/analitica";
 import { useEnCliente } from "@/lib/useEnCliente";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,6 +22,10 @@ export function PrimeraPausa() {
   const r: RespuestasOnboarding | null | undefined = enCliente ? leerRespuestas() : undefined;
   const [amen, setAmen] = useState(false);
   const celebracionRef = useRef<HTMLDivElement>(null);
+  const hayResultado = Boolean(r);
+  useEffect(() => {
+    if (hayResultado) rastrear("resultado_visto");
+  }, [hayResultado]);
   useEffect(() => {
     if (amen) celebracionRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
   }, [amen, reduce]);

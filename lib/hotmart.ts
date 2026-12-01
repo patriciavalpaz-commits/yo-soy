@@ -27,8 +27,48 @@ export interface PayloadHotmart {
       transaction?: string;
       offer?: { code?: string };
       price?: { value?: number; currency_value?: string };
+      origin?: { src?: string; sck?: string; xcod?: string };
     };
     subscription?: { subscriber?: { code?: string }; plan?: { name?: string } };
+    affiliates?: { affiliate_code?: string; name?: string }[];
+    commissions?: { value?: number; source?: string; currency_value?: string }[];
+  };
+}
+
+const aMinor = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? Math.round(v * 100) : null);
+
+export interface DetalleEconomico {
+  montoMinor: number | null;
+  comisionHotmartMinor: number | null;
+  comisionAfiliadoMinor: number | null;
+  netoMinor: number | null;
+  afiliado: string | null;
+  origen: string | null;
+}
+
+/**
+ * Lo que Hotmart informa del dinero de UNA venta (comisiones reales por fuente) y de dónde vino la clienta.
+ * Si Hotmart no manda comisiones, quedan en null y el panel las rotula ESTIMADAS (nunca "reales").
+ */
+export function detalleEconomico(p: PayloadHotmart): DetalleEconomico {
+  const com = p.data?.commissions ?? [];
+  const suma = (fuente: string) => {
+    const filas = com.filter((c) => c.source?.toUpperCase() === fuente);
+    if (!filas.length) return null;
+    return filas.reduce((t, c) => t + (aMinor(c.value) ?? 0), 0);
+  };
+  // Lo que le queda a la productora según Hotmart (la parte de una coproductora, si existiera, no es suya).
+  const productor = suma("PRODUCER");
+  const afiliado = p.data?.affiliates?.[0];
+  const limpiar = (t?: string) => (t ? t.trim().slice(0, 64).replace(/[^\w.\-:]/g, "") || null : null);
+  const origen = limpiar(p.data?.purchase?.origin?.src) ?? limpiar(p.data?.purchase?.origin?.sck) ?? (afiliado ? "afiliados" : null);
+  return {
+    montoMinor: aMinor(p.data?.purchase?.price?.value),
+    comisionHotmartMinor: suma("MARKETPLACE"),
+    comisionAfiliadoMinor: suma("AFFILIATE"),
+    netoMinor: productor,
+    afiliado: afiliado?.affiliate_code ? afiliado.affiliate_code.slice(0, 64) : null,
+    origen,
   };
 }
 

@@ -6,6 +6,7 @@
 // checkout falso (50 §C3ter). Cuando exista el producto en Hotmart, el destino cambia a su checkout.
 
 import { useEffect, useState } from "react";
+import { rastrear } from "@/lib/analitica";
 import { useEnCliente } from "@/lib/useEnCliente";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
@@ -46,6 +47,9 @@ export function Planes() {
   const [planElegido, setPlan] = useState<Plan | null>(null);
   const [abriendo, setAbriendo] = useState(false);
   // Si vuelve atrás (página restaurada) o el destino tarda, el botón se libera: nunca queda trabado.
+  useEffect(() => {
+    rastrear("paywall_visto");
+  }, []);
   useEffect(() => {
     const liberar = () => setAbriendo(false);
     window.addEventListener("pageshow", liberar);
@@ -177,7 +181,10 @@ export function Planes() {
             aria-busy={abriendo}
             onClick={(e) => {
               if (abriendo) e.preventDefault();
-              else setAbriendo(true);
+              else {
+                setAbriendo(true);
+                rastrear("paywall_plan_elegido", { plan_elegido: plan });
+              }
             }}
             className="flex h-14 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] text-base font-semibold text-[var(--on-accent)] shadow-[0_10px_24px_-8px_color-mix(in_oklab,var(--accent)_60%,transparent)] [background:var(--cta-bg)]"
           >
