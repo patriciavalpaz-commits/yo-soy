@@ -5,11 +5,16 @@
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis } from "recharts";
 import { useReducedMotion } from "motion/react";
 
+function Vacio({ texto }: { texto: string }) {
+  return <p className="rounded-[var(--radius-button)] bg-[var(--bg)] p-4 text-sm text-[var(--text-secondary)]">{texto}</p>;
+}
+
 const dinero = (minor: number) => `$${(minor / 100).toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
 
 export function BarrasMeses({ datos }: { datos: { mes: string; etiqueta: string; netoUSD: number }[] }) {
   const reduce = useReducedMotion();
   const ultimo = datos.length - 1;
+  if (datos.every((d) => d.netoUSD === 0)) return <Vacio texto="Sin cobros todavía. Cuando Hotmart cobre la primera venta, aquí verás cómo crece mes a mes." />;
   return (
     <div className="h-56 w-full" role="img" aria-label={`Ingresos de los últimos ${datos.length} meses: ${datos.map((d) => `${d.etiqueta} ${dinero(d.netoUSD)}`).join(", ")}`}>
       <ResponsiveContainer width="100%" height="100%">
@@ -31,6 +36,7 @@ export function BarrasMeses({ datos }: { datos: { mes: string; etiqueta: string;
 export function BarrasDias({ datos }: { datos: { dia: string; pausas: number }[] }) {
   const reduce = useReducedMotion();
   const total = datos.reduce((s, d) => s + d.pausas, 0);
+  if (total === 0) return <Vacio texto="Sin pausas completadas en los últimos 30 días." />;
   return (
     <div className="h-40 w-full" role="img" aria-label={`Pausas completadas en los últimos ${datos.length} días: ${total} en total`}>
       <ResponsiveContainer width="100%" height="100%">
