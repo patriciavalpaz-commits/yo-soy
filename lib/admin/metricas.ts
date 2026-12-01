@@ -433,6 +433,8 @@ export interface ResumenSalud {
   avisos7: number;
   fallas24: number;
   fallas7: number;
+  sinClave24: number;
+  sinClave7: number;
   porResultado: { resultado: string; veces: number }[];
   errores: GrupoError[];
   errores24: number;
@@ -444,7 +446,10 @@ export function salud(d: Datos): ResumenSalud {
   const ahora = d.ahora.getTime();
   const en = (iso: string, dias: number) => ahora - Date.parse(iso) < dias * DIA;
   const w7 = d.webhooks.filter((w) => en(w.recibido, 7));
-  const malos = (w: { resultado: string }) => w.resultado === "error" || w.resultado === "no_autorizado";
+  // Falla de PAGO = un aviso auténtico que no se pudo procesar. "Sin la clave" es otra cosa: alguien (o una prueba)
+  // llamando sin la contraseña de Hotmart; se rechaza y no toca ningún pago, así que no alarma como pago fallido.
+  const malos = (w: { resultado: string }) => w.resultado === "error";
+  const sinClave = (w: { resultado: string }) => w.resultado === "no_autorizado";
   const porRes = new Map<string, number>();
   for (const w of w7) porRes.set(w.resultado, (porRes.get(w.resultado) ?? 0) + 1);
 
@@ -462,6 +467,8 @@ export function salud(d: Datos): ResumenSalud {
     avisos7: w7.length,
     fallas24: d.webhooks.filter((w) => en(w.recibido, 1) && malos(w)).length,
     fallas7: w7.filter(malos).length,
+    sinClave24: d.webhooks.filter((w) => en(w.recibido, 1) && sinClave(w)).length,
+    sinClave7: w7.filter(sinClave).length,
     porResultado: [...porRes.entries()].map(([resultado, veces]) => ({ resultado, veces })).sort((a, b) => b.veces - a.veces),
     errores: [...grupos.entries()]
       .map(([mensaje, g]) => ({ mensaje, veces: g.veces, sesiones: g.sesiones.size, ultima: g.ultima, ruta: g.ruta }))
@@ -489,6 +496,14 @@ export function avisos(v: ResumenVentas, g: Ganancia, c: ResumenCanales, s: Resu
       titulo: `Hotmart avisó ${s.fallas24} ${s.fallas24 === 1 ? "pago" : "pagos"} y tu app no ${s.fallas24 === 1 ? "lo pudo" : "los pudo"} procesar en las últimas 24 horas`,
       porque: "Alguien pudo haber pagado y no recibir su acceso (o al revés).",
       queHacer: "Revisa la sección Salud y escríbeme: lo reviso contigo.",
+      enlace: "/admin/salud",
+    });
+  if (s.sinClave24 >= 10)
+    lista.push({
+      nivel: "medio",
+      titulo: `${s.sinClave24} intentos de entrar a tus avisos de pago sin la clave de Hotmart hoy`,
+      porque: "Tu app los rechazó todos, pero tantos seguidos pueden ser alguien probando o la clave de Hotmart mal copiada.",
+      queHacer: "Si no cambiaste nada en Hotmart, avísame para revisarlo.",
       enlace: "/admin/salud",
     });
   if (g.brutoUSD > 0 && g.gananciaUSD <= 0)

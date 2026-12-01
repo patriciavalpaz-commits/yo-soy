@@ -58,7 +58,7 @@ export default async function Clientas({ searchParams }: { searchParams: Promise
             </button>
           </form>
 
-          <nav aria-label="Filtrar por plan" className="mt-4 flex gap-2 overflow-x-auto pb-1">
+          <nav aria-label="Filtrar por plan" className="mt-4 flex gap-2 overflow-x-auto [scrollbar-width:none]">
             {FILTROS.map((f) => (
               <Link
                 key={f}

@@ -20,7 +20,7 @@ export function Navegacion() {
   const activa = (href: string) => (href === "/admin" ? ruta === "/admin" : ruta.startsWith(href));
   return (
     <nav aria-label="Secciones del panel">
-      <ul className="flex gap-2 overflow-x-auto pb-1 md:flex-col md:overflow-visible md:pb-0">
+      <ul className="flex gap-2 overflow-x-auto [scrollbar-width:none] md:flex-col md:overflow-visible">
         {SECCIONES.map(({ href, texto, Icono }) => {
           const on = activa(href);
           return (

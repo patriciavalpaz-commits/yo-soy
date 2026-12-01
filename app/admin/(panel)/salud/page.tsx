@@ -10,7 +10,7 @@ const RESULTADO: Record<string, string> = {
   ignorado: "Avisos que no cambian nada",
   ajeno: "De otro producto (ignorados)",
   ilegal: "Bloqueados por seguridad",
-  no_autorizado: "Sin la clave correcta",
+  no_autorizado: "Rechazados por no traer la clave de Hotmart",
   error: "Fallaron",
 };
 const hora = (iso: string) => new Date(iso).toLocaleString("es", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Bogota" });
@@ -32,7 +32,12 @@ export default async function Salud() {
           detalle={s.ultimoAviso ? `Último aviso: ${hora(s.ultimoAviso)}` : "Sin avisos en 30 días (normal si no hubo ventas)"}
           destacada
         />
-        <Tarjeta etiqueta="Fallas de pago (7 días)" valor={s.fallas7} tono={s.fallas7 > 0 ? "malo" : "normal"} />
+        <Tarjeta
+          etiqueta="Fallas de pago (7 días)"
+          valor={s.fallas7}
+          tono={s.fallas7 > 0 ? "malo" : "normal"}
+          detalle={s.sinClave7 > 0 ? `+ ${s.sinClave7} ${s.sinClave7 === 1 ? "llamada rechazada" : "llamadas rechazadas"} sin la clave (no son pagos)` : undefined}
+        />
         <Tarjeta etiqueta="Errores hoy" valor={s.errores24} tono={s.errores24 > 0 ? "malo" : "normal"} detalle={`${s.sesionesConError24} ${s.sesionesConError24 === 1 ? "persona" : "personas"}`} />
         <Tarjeta etiqueta="Avisos antes del cobro enviados" valor={s.avisosPruebaEnviados} detalle="correos del día 5 de la prueba gratis" />
       </div>
