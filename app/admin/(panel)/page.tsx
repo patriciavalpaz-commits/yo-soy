@@ -35,10 +35,11 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
       <Aparece>
         <section className="relative overflow-hidden rounded-[var(--radius-card)] p-6 text-[var(--on-accent)] shadow-[var(--shadow-2)] [background:var(--cta-bg)] md:p-8">
           {/* Dispositivo de la ficha: el amanecer que sube detrás (mismo sol de la pantalla de bloqueo de la app). */}
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24" style={{ background: "linear-gradient(0deg, color-mix(in oklab, var(--sunset-3) 45%, transparent), transparent)" }} />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full opacity-40"
-            style={{ background: "radial-gradient(circle, var(--sun-glow), transparent 65%)" }}
+            className="pointer-events-none absolute -bottom-12 right-6 size-32 rounded-full"
+            style={{ background: "radial-gradient(circle, var(--sun-glow) 0%, var(--sunset-1) 45%, color-mix(in oklab, var(--sunset-1) 0%, transparent) 70%)", opacity: 0.85 }}
           />
           <h2 className="relative text-sm font-semibold opacity-90">Tu ganancia de {nombre}</h2>
           {g.brutoUSD > 0 ? (
@@ -78,12 +79,21 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
       </Aparece>
 
       {esteMes ? (
-        <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-3">
-          <Tarjeta i={1} etiqueta="Clientas pagando" numero={v.pagando} detalle="hoy, con su plan al día" />
-          <Tarjeta i={2} etiqueta="En prueba gratis" numero={v.enPrueba} detalle="hoy; pueden pagar al terminar sus 7 días" />
-          <Tarjeta i={3} etiqueta="Te entra cada mes" numero={v.mrrUSD} formato="usd" detalle="lo que suman cada mes los planes activos" />
-          <Tarjeta i={4} etiqueta="Activas esta semana" numero={u.activas7} detalle={`de ${u.cuentas} ${u.cuentas === 1 ? "cuenta" : "cuentas"}`} />
-          <Tarjeta i={5} etiqueta="Cuentas nuevas este mes" numero={u.cuentasNuevasMes} detalle="personas que crearon su cuenta" />
+        <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {/* Con 0 ventas, las cifras de cobro no se muestran: el héroe ya lo dice (sin ruido de ceros). */}
+          {!nuncaVendio && <Tarjeta i={1} etiqueta="Clientas pagando" numero={v.pagando} detalle="hoy, con su plan al día" />}
+          {!nuncaVendio && <Tarjeta i={2} etiqueta="Te entra cada mes" numero={v.mrrUSD} formato="usd" detalle="lo que suman cada mes los planes activos" />}
+          <Tarjeta i={3} etiqueta="Activas este mes" numero={u.activasMes} detalle={`de ${u.cuentas} ${u.cuentas === 1 ? "cuenta" : "cuentas"}`} />
+          <Tarjeta i={4} etiqueta="Cuentas nuevas este mes" numero={u.cuentasNuevasMes} detalle="personas que crearon su cuenta" />
+          {nuncaVendio && (
+            <Tarjeta
+              i={5}
+              etiqueta="Hicieron su primera pausa"
+              numero={u.activacion}
+              formato="pct"
+              detalle={u.cuentas > 0 ? `${u.activadas} de ${u.cuentas} cuentas` : undefined}
+            />
+          )}
           <Tarjeta
             i={6}
             etiqueta="Pausas este mes"

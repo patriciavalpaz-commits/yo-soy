@@ -564,7 +564,7 @@ export function primerMes(d: Datos): string {
 /** Mes pedido por la URL (?mes=AAAA-MM): solo meses con datos, nunca futuros. */
 export function mesValido(pedido: string | undefined, ahora: Date, desde = "2026-01"): string {
   const actual = claveMes(ahora);
-  return pedido && /^d{4}-(0[1-9]|1[0-2])$/.test(pedido) && pedido <= actual && pedido >= desde ? pedido : actual;
+  return pedido && /^\d{4}-(0[1-9]|1[0-2])$/.test(pedido) && pedido <= actual && pedido >= desde ? pedido : actual;
 }
 export function mesVecino(mes: string, paso: -1 | 1): string {
   const [a, m] = mes.split("-").map(Number);
