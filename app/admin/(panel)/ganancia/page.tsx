@@ -1,7 +1,7 @@
 // GANANCIA REAL (21/40): lo cobrado menos todo lo que cuesta. Lo que no es dato de Hotmart se rotula "estimado".
 import { requerirAdmin } from "@/lib/admin/acceso";
 import { cargarDatos } from "@/lib/admin/datos";
-import { ganancia, nombreMes, claveMes, mesValido, mesVecino, porcentaje, usd } from "@/lib/admin/metricas";
+import { ganancia, nombreMes, claveMes, mesValido, mesVecino, primerMes, porcentaje, usd } from "@/lib/admin/metricas";
 import { Bloque, Encabezado, Insignia, SelectorMes } from "@/components/admin/ui";
 import { BorrarFila, FormCostoFijo, FormCostos } from "@/components/admin/Formularios";
 import { agregarCostoFijo, borrarCostoFijo, guardarCostos } from "@/lib/admin/acciones";
@@ -24,7 +24,8 @@ function Linea({ texto, monto, nota, signo = "−", fuerte = false }: { texto: s
 export default async function GananciaReal({ searchParams }: { searchParams: Promise<{ mes?: string }> }) {
   await requerirAdmin();
   const d = await cargarDatos();
-  const elegido = mesValido((await searchParams).mes, d.ahora);
+  const desde = primerMes(d);
+  const elegido = mesValido((await searchParams).mes, d.ahora, desde);
   const g = ganancia(d, elegido);
   const mes = nombreMes(elegido);
   const cfg = d.costos;
@@ -32,7 +33,7 @@ export default async function GananciaReal({ searchParams }: { searchParams: Pro
   return (
     <>
       <Encabezado titulo="Ganancia real" bajada={`Lo que te queda limpio de ${mes}, después de pagar todo.`} />
-      <SelectorMes ruta="/admin/ganancia" mes={elegido} etiqueta={mes} anterior={mesVecino(elegido, -1)} siguiente={elegido === claveMes(d.ahora) ? null : mesVecino(elegido, 1)} />
+      <SelectorMes ruta="/admin/ganancia" mes={elegido} etiqueta={mes} anterior={elegido > desde ? mesVecino(elegido, -1) : null} siguiente={elegido === claveMes(d.ahora) ? null : mesVecino(elegido, 1)} />
 
       <section className="rounded-[var(--radius-card)] bg-[var(--surface)] p-6 shadow-[var(--shadow-2)] md:p-8">
         <div className="flex flex-wrap items-center gap-2">

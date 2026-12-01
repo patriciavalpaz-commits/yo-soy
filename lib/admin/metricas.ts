@@ -243,6 +243,8 @@ export interface ResumenUso {
   retencion: Retencion[];
   pausasPorDia: { dia: string; pausas: number }[];
   pausasMes: number;
+  activasMes: number;
+  cuentasNuevasMes: number;
   animos: { animo: string; veces: number }[];
   embudo: { paso: string; sesiones: number }[];
   pasosOnboarding: { numero: number; paso: string; sesiones: number }[];
@@ -251,7 +253,7 @@ export interface ResumenUso {
   pausasPorUsuaria: Map<string, number>;
 }
 
-export function uso(d: Datos): ResumenUso {
+export function uso(d: Datos, mesElegido?: string): ResumenUso {
   const hoy = diaLocal(d.ahora);
   const act = actividadPorUsuaria(d);
   const dentro = (dias: number) => [...act.values()].filter((s) => [...s].some((x) => diasEntre(x, hoy) < dias)).length;
@@ -281,7 +283,7 @@ export function uso(d: Datos): ResumenUso {
     const dia = diaLocal(new Date(d.ahora.getTime() - (29 - i) * DIA));
     return { dia, pausas: completadas.filter((p) => p.fecha === dia).length };
   });
-  const mes = claveMes(d.ahora);
+  const mes = mesElegido ?? claveMes(d.ahora);
   const animos = new Map<string, number>();
   for (const p of d.pausas) if (diasEntre(p.fecha, hoy) < 30) animos.set(p.animo, (animos.get(p.animo) ?? 0) + 1);
 
@@ -323,6 +325,8 @@ export function uso(d: Datos): ResumenUso {
     retencion,
     pausasPorDia,
     pausasMes: completadas.filter((p) => p.fecha.startsWith(mes)).length,
+    activasMes: [...act.values()].filter((s) => [...s].some((x) => x.startsWith(mes))).length,
+    cuentasNuevasMes: d.usuarias.filter((x) => claveMes(x.creado) === mes).length,
     animos: [...animos.entries()].map(([animo, veces]) => ({ animo, veces })).sort((a, b) => b.veces - a.veces),
     embudo,
     pasosOnboarding: [...porPaso.entries()].sort((a, b) => a[0] - b[0]).map(([numero, f]) => ({ numero, paso: f.paso, sesiones: f.sesiones.size })),
@@ -551,10 +555,16 @@ export function avisos(v: ResumenVentas, g: Ganancia, c: ResumenCanales, s: Resu
   return lista;
 }
 
-/** Mes pedido por la URL (?mes=AAAA-MM): solo meses reales, nunca futuros. */
-export function mesValido(pedido: string | undefined, ahora: Date): string {
+/** Primer mes con datos: la primera cuenta creada (antes de eso la app no existía). */
+export function primerMes(d: Datos): string {
+  const primera = d.usuarias.reduce<string | null>((min, u) => (!min || u.creado < min ? u.creado : min), null);
+  return primera ? claveMes(primera) : claveMes(d.ahora);
+}
+
+/** Mes pedido por la URL (?mes=AAAA-MM): solo meses con datos, nunca futuros. */
+export function mesValido(pedido: string | undefined, ahora: Date, desde = "2026-01"): string {
   const actual = claveMes(ahora);
-  return pedido && /^d{4}-(0[1-9]|1[0-2])$/.test(pedido) && pedido <= actual && pedido >= "2026-01" ? pedido : actual;
+  return pedido && /^d{4}-(0[1-9]|1[0-2])$/.test(pedido) && pedido <= actual && pedido >= desde ? pedido : actual;
 }
 export function mesVecino(mes: string, paso: -1 | 1): string {
   const [a, m] = mes.split("-").map(Number);

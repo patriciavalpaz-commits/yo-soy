@@ -1,7 +1,7 @@
 // VENTAS: cobros, compras, reembolsos, cancelaciones separadas (decidieron irse vs pago fallido) y prueba → pago.
 import { requerirAdmin } from "@/lib/admin/acceso";
 import { cargarDatos } from "@/lib/admin/datos";
-import { claveMes, mesValido, mesVecino, nombreMes, porcentaje, usd, ventas } from "@/lib/admin/metricas";
+import { claveMes, mesValido, mesVecino, primerMes, nombreMes, porcentaje, usd, ventas } from "@/lib/admin/metricas";
 import { BarrasHorizontales, Bloque, Encabezado, SelectorMes, Tarjeta } from "@/components/admin/ui";
 import { BarrasMeses } from "@/components/admin/Graficos";
 
@@ -16,7 +16,8 @@ const MOTIVO: Record<string, string> = {
 export default async function Ventas({ searchParams }: { searchParams: Promise<{ mes?: string }> }) {
   await requerirAdmin();
   const d = await cargarDatos();
-  const elegido = mesValido((await searchParams).mes, d.ahora);
+  const desde = primerMes(d);
+  const elegido = mesValido((await searchParams).mes, d.ahora, desde);
   const v = ventas(d, elegido);
   const mes = nombreMes(v.mes);
   const bajas = v.bajasVoluntariasMes + v.bajasInvoluntariasMes;
@@ -24,7 +25,7 @@ export default async function Ventas({ searchParams }: { searchParams: Promise<{
   return (
     <>
       <Encabezado titulo="Ventas" bajada={`Lo que cobraste y quién se quedó o se fue en ${mes}.`} />
-      <SelectorMes ruta="/admin/ventas" mes={elegido} etiqueta={mes} anterior={mesVecino(elegido, -1)} siguiente={elegido === claveMes(d.ahora) ? null : mesVecino(elegido, 1)} />
+      <SelectorMes ruta="/admin/ventas" mes={elegido} etiqueta={mes} anterior={elegido > desde ? mesVecino(elegido, -1) : null} siguiente={elegido === claveMes(d.ahora) ? null : mesVecino(elegido, 1)} />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Tarjeta etiqueta="Cobrado este mes" valor={usd(v.brutoMesUSD)} detalle={`${v.comprasMes} ${v.comprasMes === 1 ? "cobro" : "cobros"} de Hotmart`} destacada />
         <Tarjeta

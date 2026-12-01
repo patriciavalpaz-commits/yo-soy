@@ -14,7 +14,7 @@ export function Encabezado({ titulo, bajada }: { titulo: string; bajada: string 
 }
 
 export function SinDatos({ texto = "Sin datos todavía" }: { texto?: string }) {
-  return <span className="text-2xl font-semibold text-[var(--text-secondary)] [font-family:var(--font-display)]">{texto}</span>;
+  return <span className="text-xl font-semibold text-[var(--text-secondary)] [font-family:var(--font-display)]">{texto}</span>;
 }
 
 export function Tarjeta({
@@ -48,7 +48,7 @@ export function Tarjeta({
       >
         <h2 className="min-h-10 text-sm font-semibold leading-5 text-[var(--text-secondary)] md:min-h-0">{etiqueta}</h2>
         <div className="mt-1">
-          {contenido === null ? <SinDatos /> : <p className={`text-3xl font-semibold leading-tight [font-family:var(--font-display)] md:text-4xl ${color}`}>{contenido}</p>}
+          {contenido === null ? <SinDatos /> : <p className={`text-2xl font-semibold leading-tight [font-family:var(--font-display)] md:text-3xl ${color}`}>{contenido}</p>}
         </div>
         {detalle && <p className="mt-2 text-sm text-[var(--text-secondary)]">{detalle}</p>}
         {children}
@@ -158,13 +158,19 @@ export function BotonEnlace({ href, children, claro = false }: { href: string; c
 }
 
 /** Navegación entre meses (regla 13): fecha real + ← →, sin meses futuros. */
-export function SelectorMes({ ruta, mes, anterior, siguiente, etiqueta }: { ruta: string; mes: string; anterior: string; siguiente: string | null; etiqueta: string }) {
+export function SelectorMes({ ruta, mes, anterior, siguiente, etiqueta }: { ruta: string; mes: string; anterior: string | null; siguiente: string | null; etiqueta: string }) {
   const flecha = "flex size-11 items-center justify-center rounded-full transition-transform active:scale-[0.97]";
   return (
     <div className="mb-4 inline-flex items-center gap-1 rounded-full bg-[var(--surface)] p-1 shadow-[var(--shadow-1)]" aria-label="Elegir mes">
-      <Link href={`${ruta}?mes=${anterior}`} aria-label="Mes anterior" className={`${flecha} hover:bg-[var(--surface-2)]`}>
-        <ChevronLeft size={18} aria-hidden="true" />
-      </Link>
+      {anterior ? (
+        <Link href={`${ruta}?mes=${anterior}`} aria-label="Mes anterior" className={`${flecha} hover:bg-[var(--surface-2)]`}>
+          <ChevronLeft size={18} aria-hidden="true" />
+        </Link>
+      ) : (
+        <span className={`${flecha} text-[var(--text-secondary)] opacity-40`} aria-hidden="true">
+          <ChevronLeft size={18} />
+        </span>
+      )}
       <span className="min-w-36 text-center text-sm font-semibold" aria-live="polite" data-mes={mes}>
         {etiqueta.charAt(0).toUpperCase() + etiqueta.slice(1)}
       </span>
