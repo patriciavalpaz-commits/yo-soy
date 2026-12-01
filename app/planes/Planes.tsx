@@ -1,7 +1,7 @@
 "use client";
 
 // PANTALLA DE PLANES (paywall) — blueprint 50 §C + timeline del trial §C4 + verdad del puente §C4bis.
-// Precios y plazos de FICHA-MERCADO.md (anual $24.99 con 7 días gratis · mensual $3.99 · garantía 15 días).
+// Precios y plazos de FICHA-MERCADO.md (anual $24.99 con 7 días gratis · mensual $3.99 · garantía 7 días desde el primer pago).
 // Hotmart aún no está conectado (Sesión 6): el botón lleva al registro con el plan elegido — nunca un
 // checkout falso (50 §C3ter). Cuando exista el producto en Hotmart, el destino cambia a su checkout.
 
@@ -199,7 +199,7 @@ export function Planes() {
         <p className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-semibold text-[var(--text-secondary)]">
           <span className="flex items-center gap-1">
             <ShieldCheck size={16} color="var(--accent)" aria-hidden="true" />
-            Garantía de Paz: reembolso total en 15 días
+            Garantía de Paz: reembolso total hasta 7 días después de tu primer pago
           </span>
           <span className="flex items-center gap-1">
             <Lock size={16} color="var(--accent)" aria-hidden="true" />

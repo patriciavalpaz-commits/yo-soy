@@ -33,7 +33,7 @@ function correoHtml(nombre: string | null, fecha: string, sitio: string): string
 <p style="font-size:16px;line-height:1.5"><strong>Si quieres seguir</strong>, no tienes que hacer nada.</p>
 <p style="font-size:16px;line-height:1.5"><strong>Si prefieres no continuar</strong>, cancela antes de esa fecha y no se te cobra nada: entra a Hotmart con el correo de tu compra y ve a Mis compras › Yo Soy › Cancelar suscripción.</p>
 <p style="margin:24px 0"><a href="${PORTAL_HOTMART}" style="display:inline-block;background:#2B1D12;color:#F8F1E6;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:12px">Ver mi compra en Hotmart</a></p>
-<p style="font-size:14px;line-height:1.5;color:#6B5444">Y si después del cobro sientes que no es para ti, tienes la Garantía de Paz: 15 días para pedir el reembolso total, sin preguntas.</p>
+<p style="font-size:14px;line-height:1.5;color:#6B5444">Y si después del cobro sientes que no es para ti, tienes la Garantía de Paz: 7 días después del cobro para pedir el reembolso total, sin preguntas.</p>
 <p style="font-size:14px;line-height:1.5;color:#6B5444">Tu pausa de hoy te espera en <a href="${sitio}/app" style="color:#8F5822">${sitio.replace(/^https?:\/\//, "")}</a>.</p>
 <p style="font-size:14px;line-height:1.5;color:#6B5444">Con cariño,<br>Patricia · Yo Soy</p>
 </div></body></html>`;
@@ -48,7 +48,7 @@ function correoTexto(nombre: string | null, fecha: string): string {
     "Si quieres seguir, no tienes que hacer nada.",
     `Si prefieres no continuar, cancela antes de esa fecha y no se te cobra nada: ${PORTAL_HOTMART} (Mis compras › Yo Soy › Cancelar suscripción).`,
     "",
-    "Garantía de Paz: 15 días después del cobro para pedir el reembolso total, sin preguntas.",
+    "Garantía de Paz: 7 días después del cobro para pedir el reembolso total, sin preguntas.",
     "",
     "Con cariño,",
     "Patricia · Yo Soy",

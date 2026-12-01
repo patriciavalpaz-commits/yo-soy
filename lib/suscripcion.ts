@@ -5,7 +5,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const PORTAL_HOTMART = "https://consumer.hotmart.com/purchase";
-export const DIAS_GARANTIA = 15;
+export const DIAS_GARANTIA = 7;
 export const PRECIO_ANUAL = "US$24.99";
 export const PRECIO_MENSUAL = "US$3.99";
 

@@ -146,8 +146,8 @@ export default function PaginaDeVentas() {
       {/* 7. GARANTÍA */}
       <Garantia
         nombre="la Garantía de Paz"
-        condicionMarked="Si en 15 días Yo Soy no te ayuda a tener tu pausa con Dios, nos escribes y [b]te devolvemos todo[/b]. Sin preguntas."
-        pisoLegal="Respaldada por Hotmart · 15 días"
+        condicionMarked="Si en los 7 días después de tu primer pago Yo Soy no te ayuda a tener tu pausa con Dios, nos escribes y [b]te devolvemos todo[/b]. Sin preguntas."
+        pisoLegal="Respaldada por Hotmart · 7 días desde tu primer pago"
         firma={<FirmaCreadora />}
       />
 
