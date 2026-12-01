@@ -56,7 +56,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
           <div className="mt-5">
             {tarea ? (
               <BotonEnlace href={tarea.enlace} claro>
-                Anota tus impuestos y gastos fijos
+                Anotar impuestos y gastos
               </BotonEnlace>
             ) : (
               <BotonEnlace href={`/admin/ganancia${esteMes ? "" : `?mes=${mes}`}`} claro>

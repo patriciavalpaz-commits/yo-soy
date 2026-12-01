@@ -165,8 +165,8 @@ export function SelectorMes({ ruta, mes, anterior, siguiente, etiqueta }: { ruta
       <Link href={`${ruta}?mes=${anterior}`} aria-label="Mes anterior" className={`${flecha} hover:bg-[var(--surface-2)]`}>
         <ChevronLeft size={18} aria-hidden="true" />
       </Link>
-      <span className="min-w-36 text-center text-sm font-semibold capitalize" aria-live="polite" data-mes={mes}>
-        {etiqueta}
+      <span className="min-w-36 text-center text-sm font-semibold" aria-live="polite" data-mes={mes}>
+        {etiqueta.charAt(0).toUpperCase() + etiqueta.slice(1)}
       </span>
       {siguiente ? (
         <Link href={`${ruta}?mes=${siguiente}`} aria-label="Mes siguiente" className={`${flecha} hover:bg-[var(--surface-2)]`}>
