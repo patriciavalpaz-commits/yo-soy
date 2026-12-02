@@ -5,6 +5,7 @@
 import crypto from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { correoBienvenida, correoPagoFallido } from "@/lib/correo";
 import { correoDe, detalleEconomico, hottokValido, idDeEvento, traducirEvento, venceSegun, type PayloadHotmart, type Plan } from "@/lib/hotmart";
 
 
@@ -42,6 +43,24 @@ export async function POST(request: NextRequest) {
 
   const eventoId = idDeEvento(p);
   const tipo = p.event ?? "desconocido";
+  // Cambio de plan (anual ↔ mensual): no cambia el acceso, solo qué plan tiene. Si la forma no se reconoce, se
+  // registra como ignorado (nunca se adivina un plan).
+  if (tipo === "SWITCH_PLAN" && eventoId) {
+    const actual = p.data?.plans?.find((x) => x.current);
+    const clave = actual?.offer?.key ?? actual?.offer?.code ?? null;
+    const nuevo: Plan | null = clave === process.env.HOTMART_OFERTA_ANUAL ? "anual" : clave === process.env.HOTMART_OFERTA_MENSUAL ? "mensual" : null;
+    const correoCambio = correoDe(p);
+    if (!nuevo || !correoCambio || String(p.data?.subscription?.product?.id ?? p.data?.product?.id ?? producto) !== producto) {
+      await registrar("ignorado", eventoId, tipo);
+      return NextResponse.json({ recibido: true, ignorado: "cambio de plan no reconocido" });
+    }
+    const { data: dueña } = await admin.rpc("usuario_por_correo", { p_correo: correoCambio });
+    const idCambio = dueña as string | null;
+    const { error: eCambio } = idCambio ? await admin.from("suscripciones").update({ plan: nuevo, actualizado: new Date().toISOString() }).eq("user_id", idCambio) : { error: null };
+    await registrar(eCambio ? "error" : idCambio ? "aplicado" : "ignorado", eventoId, tipo);
+    return eCambio ? NextResponse.json({ error: "procesamiento" }, { status: 500 }) : NextResponse.json({ recibido: true, plan: nuevo });
+  }
+
   const traducido = traducirEvento(p);
   if (!traducido || !eventoId) {
     await registrar("ignorado", eventoId, tipo);
@@ -79,6 +98,10 @@ export async function POST(request: NextRequest) {
     }
     userId = creado.user.id;
   }
+
+  // Estado ANTERIOR: decide qué correo corresponde (bienvenida solo al empezar; aviso de pago solo al primer fallo).
+  const { data: previa } = await admin.from("suscripciones").select("estado").eq("user_id", userId).maybeSingle<{ estado: string }>();
+  const antes = previa?.estado ?? null;
 
   const precio = p.data?.purchase?.price;
   const { data, error } = await admin.rpc("aplicar_evento_hotmart", {
@@ -127,6 +150,11 @@ export async function POST(request: NextRequest) {
       const { error: eOrigen } = await admin.from("suscripciones").update({ origen: d.origen }).eq("user_id", userId).is("origen", null);
       if (eOrigen) console.error("[hotmart] no se guardó el origen", eOrigen.code);
     }
+    // Correos (18/58). Un fallo de correo no deshace el acceso ni el pago: solo queda registrado.
+    const conPlan = new Set(["prueba", "activa", "atrasada"]);
+    if (traducido.estado === "prueba" && antes !== "prueba") await correoBienvenida(correo, plan, true, eventoId);
+    else if (traducido.estado === "activa" && !conPlan.has(antes ?? "")) await correoBienvenida(correo, plan, false, eventoId);
+    else if (traducido.estado === "atrasada" && antes !== "atrasada") await correoPagoFallido(correo, eventoId);
   }
   await registrar(estado === "duplicado" ? "duplicado" : estado === "ilegal" ? "ilegal" : "aplicado", eventoId, tipo);
   return NextResponse.json({ recibido: true, resultado: estado ?? "aplicado" });

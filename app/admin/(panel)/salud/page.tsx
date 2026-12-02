@@ -1,4 +1,5 @@
 // SALUD (21): si los avisos de pago de Hotmart llegan bien y qué errores vivieron las clientas, en simple.
+import Link from "next/link";
 import { requerirAdmin } from "@/lib/admin/acceso";
 import { cargarDatos } from "@/lib/admin/datos";
 import { salud } from "@/lib/admin/metricas";
@@ -40,6 +41,33 @@ export default async function Salud() {
         />
         <Tarjeta etiqueta="Errores hoy" valor={s.errores24} tono={s.errores24 > 0 ? "malo" : "normal"} detalle={`${s.sesionesConError24} ${s.sesionesConError24 === 1 ? "persona" : "personas"}`} />
         <Tarjeta etiqueta="Avisos antes del cobro enviados" valor={s.avisosPruebaEnviados} detalle="correos del día 5 de la prueba gratis" />
+      </div>
+
+      <div className="mt-4">
+        <Bloque titulo="Hotmart y tu app coinciden" bajada="Revisa a diario que ningún aviso de pago se haya perdido.">
+          {s.diferencias.length === 0 ? (
+            <p className="flex items-center gap-2">
+              <Insignia tono="bueno">Todo coincide</Insignia> Ninguna clienta tiene un plan que no cuadre con Hotmart.
+            </p>
+          ) : (
+            <ul className="divide-y divide-[color-mix(in_oklab,var(--text-primary)_8%,transparent)] text-sm">
+              {s.diferencias.map((x) => {
+                const u = d.usuarias.find((y) => y.id === x.userId);
+                return (
+                  <li key={x.userId + x.problema} className="flex flex-wrap items-center justify-between gap-2 py-3">
+                    <span className="min-w-0">
+                      <span className="block font-semibold">{u?.email ?? "Cuenta eliminada"}</span>
+                      <span className="block text-[var(--text-secondary)]">{x.problema} · desde {hora(x.desde)}</span>
+                    </span>
+                    <Link href={`/admin/clientas/${x.userId}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)]">
+                      Ver su ficha
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </Bloque>
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">

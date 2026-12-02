@@ -1,0 +1,87 @@
+// Correos transaccionales de Yo Soy por Resend (18/58). Solo servidor. Idempotency-Key por evento: un reintento del
+// webhook o de una tarea nunca manda el mismo correo dos veces. Si el envío falla, se registra y NO rompe el flujo
+// que lo llamó (el acceso y el pago ya quedaron bien).
+import "server-only";
+import { CORREO_SOPORTE } from "@/lib/contacto";
+import { PORTAL_HOTMART, PRECIO_ANUAL, PRECIO_MENSUAL } from "@/lib/suscripcion";
+
+const REMITENTE = "Yo Soy <hola@yosoycondios.com>";
+const sitio = () => process.env.NEXT_PUBLIC_SITE_URL ?? "https://yosoycondios.com";
+
+export function escaparHtml(t: string): string {
+  return t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+}
+
+/** Plantilla común con la paleta Amanecer (en un correo no hay variables CSS: los colores van escritos). */
+function plantilla(titulo: string, parrafos: string[], boton: { texto: string; url: string } | null, pie: string): string {
+  return `<!doctype html><html lang="es"><body style="margin:0;background:#F8F1E6;font-family:Arial,Helvetica,sans-serif;color:#2B1D12">
+<div style="max-width:520px;margin:0 auto;padding:32px 24px">
+<h1 style="font-family:Georgia,serif;font-size:24px;margin:0 0 16px">${titulo}</h1>
+${parrafos.map((p) => `<p style="font-size:16px;line-height:1.5">${p}</p>`).join("\n")}
+${boton ? `<p style="margin:24px 0"><a href="${boton.url}" style="display:inline-block;background:#2B1D12;color:#F8F1E6;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:12px">${boton.texto}</a></p>` : ""}
+<p style="font-size:14px;line-height:1.5;color:#6B5444">${pie}</p>
+<p style="font-size:14px;line-height:1.5;color:#6B5444">Con cariño,<br>Patricia · Yo Soy</p>
+</div></body></html>`;
+}
+
+async function enviar(para: string, asunto: string, html: string, texto: string, claveUnica: string): Promise<boolean> {
+  const clave = process.env.RESEND_API_KEY;
+  if (!clave) {
+    console.error("[correo] falta RESEND_API_KEY");
+    return false;
+  }
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${clave}`, "Content-Type": "application/json", "Idempotency-Key": claveUnica },
+      body: JSON.stringify({ from: REMITENTE, to: [para], reply_to: CORREO_SOPORTE, subject: asunto, html, text: texto }),
+    });
+    if (!r.ok) console.error("[correo] Resend rechazó el envío", r.status);
+    return r.ok;
+  } catch (e) {
+    console.error("[correo] no se pudo enviar", e instanceof Error ? e.message : e);
+    return false;
+  }
+}
+
+/** Bienvenida al empezar la prueba gratis o al comprar el plan mensual: cómo entrar y qué sigue. */
+export function correoBienvenida(para: string, plan: "anual" | "mensual" | null, enPrueba: boolean, eventoId: string): Promise<boolean> {
+  const entrar = `${sitio()}/entrar`;
+  const queSigue = enPrueba
+    ? `Tienes 7 días gratis. Te escribiremos antes de que termine, y si decides seguir se cobrarán ${PRECIO_ANUAL} por un año. Si no, cancelas antes y no pagas nada.`
+    : `Tu plan ${plan === "anual" ? `anual (${PRECIO_ANUAL} al año)` : `mensual (${PRECIO_MENSUAL} al mes)`} ya está activo. Puedes cancelar cuando quieras desde Yo › Mi plan.`;
+  const html = plantilla(
+    "Tu pausa con Dios ya te espera",
+    [
+      "¡Qué alegría tenerte en Yo Soy!",
+      `${escaparHtml(queSigue)}`,
+      "Para entrar, toca el botón y escribe <strong>este mismo correo</strong>: te llegará un enlace y un código. No necesitas contraseña.",
+    ],
+    { texto: "Entrar a mi pausa", url: entrar },
+    "Tienes la Garantía de Paz: 7 días después de tu primer pago para pedir el reembolso total, sin preguntas. Si algo no funciona, responde a este correo.",
+  );
+  const texto = ["¡Qué alegría tenerte en Yo Soy!", "", queSigue, "", `Entra con este mismo correo en: ${entrar}`, "", "Con cariño,", "Patricia · Yo Soy"].join("\n");
+  return enviar(para, "Bienvenida a Yo Soy: así entras a tu pausa", html, texto, `bienvenida-${eventoId}`);
+}
+
+/** Pago rechazado (dunning, 58): ella SÍ quería seguir; se le da el camino directo para actualizar la tarjeta. */
+export function correoPagoFallido(para: string, eventoId: string): Promise<boolean> {
+  const html = plantilla(
+    "Tu pago no pudo procesarse",
+    [
+      "Hola, Hotmart no pudo cobrar tu plan de Yo Soy. Suele pasar cuando la tarjeta venció o el banco la bloqueó por seguridad.",
+      "<strong>Tu pausa sigue disponible unos días</strong> mientras lo resuelves. Para no perderla, actualiza tu tarjeta en Hotmart: Mis compras › Yo Soy › Actualizar forma de pago.",
+    ],
+    { texto: "Actualizar mi tarjeta", url: PORTAL_HOTMART },
+    "Si prefieres no continuar, no tienes que hacer nada. Si tienes dudas, responde a este correo y te ayudamos.",
+  );
+  const texto = [
+    "Hola, Hotmart no pudo cobrar tu plan de Yo Soy.",
+    "Tu pausa sigue disponible unos días mientras lo resuelves.",
+    `Actualiza tu tarjeta aquí: ${PORTAL_HOTMART} (Mis compras › Yo Soy › Actualizar forma de pago).`,
+    "",
+    "Con cariño,",
+    "Patricia · Yo Soy",
+  ].join("\n");
+  return enviar(para, "Tu pago de Yo Soy no pasó: actualiza tu tarjeta", html, texto, `pago-fallido-${eventoId}`);
+}

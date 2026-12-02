@@ -445,6 +445,17 @@ export interface ResumenSalud {
   errores24: number;
   sesionesConError24: number;
   avisosPruebaEnviados: number;
+  diferencias: Diferencia[];
+}
+
+/**
+ * Revisión de coherencia Hotmart ↔ app (18/61): situaciones que solo existen si un aviso de Hotmart NO llegó.
+ * No reemplaza comparar contra la API de Hotmart (necesita credenciales de la dueña), pero detecta el drift común.
+ */
+export interface Diferencia {
+  userId: string;
+  problema: string;
+  desde: string;
 }
 
 export function salud(d: Datos): ResumenSalud {
@@ -481,7 +492,22 @@ export function salud(d: Datos): ResumenSalud {
     errores24: e24.length,
     sesionesConError24: new Set(e24.map((x) => x.session_id)).size,
     avisosPruebaEnviados: d.avisosPrueba,
+    diferencias: diferencias(d),
   };
+}
+
+function diferencias(d: Datos): Diferencia[] {
+  const ahora = d.ahora.getTime();
+  const lista: Diferencia[] = [];
+  for (const s of d.suscripciones) {
+    // La prueba terminó hace más de 1 día y Hotmart no avisó ni el cobro, ni la cancelación, ni el fallo.
+    if (s.estado === "prueba" && s.prueba_termina && Date.parse(s.prueba_termina) < ahora - DIA)
+      lista.push({ userId: s.user_id, problema: "Su prueba gratis terminó y Hotmart no avisó si cobró o canceló", desde: s.prueba_termina });
+    // Plan pagado que ya venció sin que llegara la renovación ni la baja.
+    if ((s.estado === "activa" || s.estado === "atrasada") && s.vence && Date.parse(s.vence) < ahora)
+      lista.push({ userId: s.user_id, problema: "Su plan venció y Hotmart no avisó la renovación ni la baja", desde: s.vence });
+  }
+  return lista;
 }
 
 // ─────────────────────────────────────── AVISOS ───────────────────────────────────────
@@ -536,6 +562,14 @@ export function avisos(v: ResumenVentas, g: Ganancia, c: ResumenCanales, s: Resu
         queHacer: "Pausa o ajusta ese gasto hasta que traiga clientas que paguen.",
         enlace: "/admin/canales",
       });
+  if (s.diferencias.length > 0)
+    lista.push({
+      nivel: "medio",
+      titulo: `${s.diferencias.length} ${s.diferencias.length === 1 ? "clienta tiene" : "clientas tienen"} su plan distinto a lo que debería decir Hotmart`,
+      porque: "Puede que un aviso de pago no haya llegado: alguien podría tener acceso sin pagar, o pagar sin acceso.",
+      queHacer: "Revísalas en Salud y compáralas en tu panel de Hotmart.",
+      enlace: "/admin/salud",
+    });
   if (s.sesionesConError24 >= 5)
     lista.push({
       nivel: "medio",

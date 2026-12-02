@@ -29,8 +29,10 @@ export interface PayloadHotmart {
       price?: { value?: number; currency_value?: string };
       origin?: { src?: string; sck?: string; xcod?: string };
     };
-    subscription?: { subscriber?: { code?: string }; plan?: { name?: string } };
+    subscription?: { subscriber?: { code?: string }; plan?: { name?: string }; user?: { email?: string }; product?: { id?: number | string } };
     affiliates?: { affiliate_code?: string; name?: string }[];
+    // SWITCH_PLAN (cambio de plan): forma tomada de la documentación v2 de Hotmart — VERIFICAR con un evento real.
+    plans?: { name?: string; current?: boolean; offer?: { key?: string; code?: string } }[];
     commissions?: { value?: number; source?: string; currency_value?: string }[];
   };
 }
@@ -122,7 +124,7 @@ export function venceSegun(estado: EstadoSuscripcion, plan: Plan | null, ahora =
 }
 
 export function correoDe(p: PayloadHotmart): string | null {
-  const c = (p.data?.buyer?.email ?? p.data?.subscriber?.email ?? "").trim().toLowerCase();
+  const c = (p.data?.buyer?.email ?? p.data?.subscriber?.email ?? p.data?.subscription?.user?.email ?? "").trim().toLowerCase();
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c) ? c : null;
 }
 

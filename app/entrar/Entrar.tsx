@@ -29,7 +29,7 @@ const TEXTOS: Record<Contexto, { titulo: React.ReactNode; porque: string }> = {
         Activa tus <Resalta>7 días gratis</Resalta>
       </>
     ),
-    porque: "Con tu cuenta guardamos tu pausa y tu racha, y te avisamos por correo antes de cualquier cobro.",
+    porque: "Con tu cuenta guardamos tu pausa y tu racha, y te avisamos por correo antes del primer cobro.",
   },
   mensual: {
     titulo: (

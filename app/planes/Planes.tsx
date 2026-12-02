@@ -144,7 +144,7 @@ export function Planes() {
             transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
           />
           <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · tu oración, tu fondo y tu racha" detalle="Acceso completo sin pagar nada" />
-          <NodoTimeline icono={<Bell size={12} strokeWidth={2.6} color="var(--on-accent)" />} lleno titulo={`${fechas.aviso || "Día 5"} · te avisamos`} detalle="Por correo, antes de cualquier cobro" />
+          <NodoTimeline icono={<Bell size={12} strokeWidth={2.6} color="var(--on-accent)" />} lleno titulo={`${fechas.aviso || "Día 5"} · te avisamos`} detalle="Por correo, antes del primer cobro" />
           <NodoTimeline titulo={`${fechas.cobro || "Día 7"} · primer cobro de $24.99`} detalle="Cancela en Yo › Mi plan y no pagas" />
         </motion.ol>
         <motion.ol
