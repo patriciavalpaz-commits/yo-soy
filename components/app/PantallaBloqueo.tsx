@@ -20,6 +20,8 @@ interface PantallaBloqueoProps {
   fondoSrc?: string;
   /** Encuadre de la foto (object-position), p. ej. "72% 50%" para centrar la cruz. */
   fondoPosicion?: string;
+  /** Versículo en recuadro chico que no tapa la foto (Hoy, FICHA-ARTE evolución 2026-12-02). */
+  compacto?: boolean;
 }
 
 export function PantallaBloqueo({
@@ -33,6 +35,7 @@ export function PantallaBloqueo({
   sello = false,
   fondoSrc,
   fondoPosicion = "50% 50%",
+  compacto = false,
 }: PantallaBloqueoProps) {
   return (
     <div
@@ -77,7 +80,7 @@ export function PantallaBloqueo({
       )}
 
       <div
-        className={`absolute inset-x-3 ${posicionWidget === "centro" ? "top-2/5" : "bottom-4"} rounded-2xl border border-[color-mix(in_oklab,var(--on-photo)_24%,transparent)] px-3 py-2 text-[var(--on-photo)] backdrop-blur-md`}
+        className={`absolute ${compacto ? "left-3 right-14 bottom-3" : `inset-x-3 ${posicionWidget === "centro" ? "top-2/5" : "bottom-4"}`} rounded-2xl border border-[color-mix(in_oklab,var(--on-photo)_24%,transparent)] px-3 py-2 text-[var(--on-photo)] backdrop-blur-md`}
         style={{ background: "var(--glass-ink)" }}
       >
         <div className="flex items-center justify-between text-xs font-extrabold text-[var(--on-photo-accent)]">
@@ -86,7 +89,7 @@ export function PantallaBloqueo({
             <path d="M12 3v18M6 9h12" />
           </svg>
         </div>
-        <p className="mt-1 text-sm leading-snug [font-family:var(--font-display)]">{versiculo}</p>
+        <p className={`mt-1 leading-snug [font-family:var(--font-display)] text-sm`}>{versiculo}</p>
       </div>
     </div>
   );

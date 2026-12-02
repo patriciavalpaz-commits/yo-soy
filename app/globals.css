@@ -45,3 +45,18 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .barra-crece { animation: none; }
 }
+
+/* ── Relieve y bloques (FICHA-ARTE · evolución "Noche y oro", 2026-12-02): botones y cuadritos con volumen ── */
+@layer components {
+  .bloque-noche { background: var(--bloque-noche); color: var(--on-noche); }
+  .bloque-oro { background: var(--bloque-oro); color: var(--text-primary); box-shadow: inset 0 1px 0 rgb(255 244 222 / 0.7), 0 22px 36px -18px rgb(150 90 30 / 0.85); }
+  .relieve-oro { background: linear-gradient(180deg, var(--oro-alto) 0%, var(--oro-2) 60%, var(--oro-3) 100%); color: var(--text-primary); box-shadow: var(--relieve-oro); }
+  .relieve-choc { background: linear-gradient(180deg, var(--choc-alto) 0%, var(--noche-2) 100%); color: var(--on-noche); box-shadow: var(--relieve-choc); }
+  .relieve-crema { background: linear-gradient(180deg, var(--surface) 0%, var(--crema-bajo) 100%); color: var(--text-primary); box-shadow: var(--relieve-crema); }
+  .relieve-tile { background: linear-gradient(180deg, var(--oro-tile-1) 0%, var(--oro-tile-2) 100%); color: var(--text-primary); box-shadow: var(--relieve-tile); }
+  .relieve-oro, .relieve-choc, .relieve-crema, .relieve-tile { transition: transform 120ms ease-out, box-shadow 120ms ease-out; }
+  .relieve-oro:active, .relieve-choc:active, .relieve-crema:active, .relieve-tile:active { transform: translateY(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .relieve-oro, .relieve-choc, .relieve-crema, .relieve-tile { transition: none; }
+}

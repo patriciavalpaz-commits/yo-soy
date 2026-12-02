@@ -40,11 +40,11 @@ export function BarraNavBase({ ruta }: { ruta: string }) {
                   activo ? "text-[var(--accent)]" : "text-[var(--text-secondary)]"
                 }`}
               >
-                <span className="relative flex h-8 w-12 items-center justify-center">
+                <span className="relative flex h-8 w-14 items-center justify-center">
                   {activo && (
                     <motion.span
                       layoutId="nav-activo"
-                      className="absolute inset-0 rounded-full bg-[color-mix(in_oklab,var(--accent-2)_22%,transparent)]"
+                      className="relieve-tile absolute inset-0 rounded-full"
                       transition={{ type: "spring", stiffness: 400, damping: 32 }}
                     />
                   )}

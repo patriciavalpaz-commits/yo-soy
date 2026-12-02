@@ -51,9 +51,35 @@
   --on-photo-accent: #ffd9a6; /* cita bíblica sobre la foto */
   --glass-ink: rgb(28 18 12 / 0.62);
 
+  /* ── EVOLUCIÓN "Noche y oro" + relieve (FICHA-ARTE, aprobada 2026-12-02) ── */
+  --noche-1: #3a2618;
+  --noche-2: #2b1d12;
+  --noche-brillo: #e4aa63;
+  --oro-1: #e7ae68;
+  --oro-2: #c8873f;
+  --oro-3: #b07330;
+  --oro-luz: #f3c887;         /* acento sobre fondo oscuro (≥8:1 sobre noche) */
+  --oro-tile-1: #f9e6c4;
+  --oro-tile-2: #efcb94;
+  --choc-alto: #5c4030;       /* tope del degradé del botón chocolate */
+  --oro-alto: #edb878;        /* tope del degradé del botón dorado */
+  --crema-bajo: #f6ead8;      /* base del botón crema */
+  --on-noche: #fffaf2;
+  --bloque-noche: radial-gradient(80% 60% at 100% 0%, color-mix(in oklab, var(--noche-brillo) 35%, transparent), transparent 70%),
+    radial-gradient(70% 50% at 0% 100%, color-mix(in oklab, var(--sunset-3) 55%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--noche-1), var(--noche-2));
+  --bloque-oro: radial-gradient(120% 90% at 100% 0%, var(--oro-luz) 0%, transparent 55%), linear-gradient(150deg, var(--oro-1) 0%, var(--oro-2) 55%, var(--oro-3) 100%);
+  --relieve-oro: inset 0 1px 0 rgb(255 244 222 / 0.8), inset 0 -4px 0 rgb(110 60 20 / 0.32), 0 12px 22px -10px rgb(150 90 30 / 0.75);
+  --relieve-choc: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 -4px 0 rgb(0 0 0 / 0.4), 0 12px 22px -10px rgb(43 29 18 / 0.8);
+  --relieve-crema: inset 0 1px 0 rgb(255 255 255 / 1), inset 0 -3px 0 rgb(160 110 60 / 0.22), 0 8px 16px -10px rgb(120 70 30 / 0.5);
+  --relieve-tile: inset 0 1px 0 rgb(255 250 240 / 0.9), inset 0 -3px 0 rgb(160 100 40 / 0.28), 0 8px 14px -8px rgb(150 90 30 / 0.6);
+  --relieve-cta: inset 0 1px 0 rgb(255 236 210 / 0.35), inset 0 -4px 0 rgb(50 25 8 / 0.38), 0 12px 22px -10px rgb(120 70 30 / 0.8);
+
   /* ── FORMA ── */
   --radius-card: 24px;
   --radius-button: 16px;
+  --radius-bloque: 28px;      /* bloque oro y tarjetas destacadas (evolución Noche y oro) */
+  --radius-noche: 36px;       /* esquinas inferiores del bloque noche a sangre */
 
   /* ── TIPOGRAFÍA (cargadas con next/font en app/layout.tsx) ── */
   --font-display: var(--font-fraunces), Georgia, serif;

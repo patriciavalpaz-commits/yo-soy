@@ -31,6 +31,7 @@ import {
 } from "@/lib/progreso";
 import { useEnCliente } from "@/lib/useEnCliente";
 import { BloqueoPlan } from "@/components/app/BloqueoPlan";
+import { Felicitacion } from "@/components/app/Felicitacion";
 import { useProgreso } from "@/lib/useProgreso";
 
 const OPCIONES: { id: Animo; Icono: typeof Sun }[] = [
@@ -55,6 +56,7 @@ export default function Orar() {
   const pausas = useProgreso();
   const [recienHecha, setRecienHecha] = useState(false);
   const [cambiando, setCambiando] = useState(false);
+  const [festejo, setFestejo] = useState(false);
   const celebracionRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (recienHecha)
@@ -333,16 +335,11 @@ export default function Orar() {
               initial={recienHecha && !reduce ? { scale: 0.5 } : false}
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 260, damping: 18 }}
-              className="flex size-16 items-center justify-center rounded-full shadow-[0_10px_24px_-8px_color-mix(in_oklab,var(--accent)_60%,transparent)]"
-              style={{
-                background:
-                  "linear-gradient(180deg, var(--accent-soft), var(--accent))",
-              }}
+              className="relieve-oro flex size-16 items-center justify-center rounded-full"
             >
               <Check
                 size={30}
                 strokeWidth={3}
-                color="var(--on-accent)"
                 aria-hidden="true"
               />
             </motion.span>
@@ -369,12 +366,14 @@ export default function Orar() {
                 console.warn("[orar] no se pudo marcar la celebración", e);
               }
               setRecienHecha(true);
+              setFestejo(true);
             }}
           >
             Amén
           </BotonPrincipal>
         )}
       </div>
+      <Felicitacion abierta={festejo} nombre={respuestas.nombre} dias={racha.dias} onCerrar={() => setFestejo(false)} />
     </div>
   );
 }
