@@ -80,7 +80,7 @@ export default function Privacidad() {
           <strong>Hotmart</strong>: procesa tus pagos, tu suscripción, cancelaciones y reembolsos, bajo sus propias políticas.
         </li>
         <li>
-          <strong>Microsoft (Outlook)</strong>: el buzón donde la creadora lee y responde los mensajes que llegan a {CORREO_LEGAL}.
+          <strong>Google (Gmail)</strong>: el buzón donde la creadora lee y responde los mensajes que llegan a {CORREO_LEGAL}.
         </li>
       </ul>
       <p>
