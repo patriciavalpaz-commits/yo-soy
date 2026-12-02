@@ -260,7 +260,7 @@ export function MiPlan({ completoLocal }: { completoLocal: boolean }) {
   }
 
   return (
-    <section aria-labelledby="titulo-plan" className="mt-6 rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">
+    <section aria-labelledby="titulo-plan" className="relieve-crema mt-6 rounded-[var(--radius-card)] p-4">
       <div className="flex items-start gap-3">
         <Chip>{icono}</Chip>
         <div className="min-w-0">

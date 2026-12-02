@@ -15,7 +15,7 @@ import { Garantia } from "@/components/landing/Garantia";
 import { Faq } from "@/components/landing/Faq";
 import { CtaFinal } from "@/components/landing/CtaFinal";
 import { FooterLegal } from "@/components/landing/FooterLegal";
-import { StickyCtaMobile } from "@/components/landing/ui";
+import { AvisoSinConexion, StickyCtaMobile } from "@/components/landing/ui";
 import { HeroVisual } from "@/components/app/HeroVisual";
 import { Logo } from "@/components/app/Logo";
 import { LuzPresenta } from "@/components/app/LuzPresenta";
@@ -29,6 +29,7 @@ export default function PaginaDeVentas() {
   return (
     <div className="min-h-dvh bg-[var(--bg)] text-[var(--text-primary)] [font-family:var(--font-body)]">
       <Rastreo evento="landing_vista" />
+      <AvisoSinConexion />
       {/* 1. HERO */}
       <Hero
         appName="Yo Soy"
@@ -39,7 +40,7 @@ export default function PaginaDeVentas() {
         subtitleMarked="La Pausa Yo Soy, para lo que sientes hoy. [b]La Biblia, gratis siempre[/b]."
         ctaLabel={CTA_LABEL}
         ctaHref={CTA_HREF}
-        socialProof={<span>Sin tarjeta para empezar · Biblia Reina-Valera 1909 gratis para siempre</span>}
+        socialProof={<span>Sin tarjeta para empezar · Te avisamos antes del primer cobro</span>}
         visual={<HeroVisual />}
       />
 
@@ -71,7 +72,7 @@ export default function PaginaDeVentas() {
       {/* 4. SOLUCIÓN — el mecanismo bautizado */}
       <Solucion
         tituloMarked="Tu fe, de vuelta en [acento]3 minutos[/acento]"
-        mecanismo="la Pausa Yo Soy"
+        mecanismo="La Pausa Yo Soy"
         bigIdeaMarked="No necesitas una hora ni un plan de un año. Necesitas [b]3 pasos cortos, hechos para lo que sientes hoy[/b]."
         pasos={[
           { titulo: "Tu versículo", detalle: "Una palabra para hoy, también en tu pantalla de bloqueo." },
@@ -147,7 +148,7 @@ export default function PaginaDeVentas() {
 
       {/* 7. GARANTÍA */}
       <Garantia
-        nombre="la Garantía de Paz"
+        nombre="Garantía de Paz"
         condicionMarked="Si en los 7 días después de tu primer pago Yo Soy no te ayuda a tener tu pausa con Dios, nos escribes y [b]te devolvemos todo[/b]. Sin preguntas."
         pisoLegal="Respaldada por Hotmart · 7 días desde tu primer pago"
         firma={<FirmaCreadora />}
@@ -196,7 +197,7 @@ export default function PaginaDeVentas() {
         futurePacingMarked="Imagina acostarte hoy sabiendo que hablaste con Dios, y despertar con su palabra en tu pantalla."
         ctaLabel={CTA_LABEL}
         ctaHref={CTA_HREF}
-        recap="7 días gratis en el plan anual · La Biblia, gratis siempre"
+        recap="Garantía de Paz: 7 días después de tu primer pago, te devolvemos todo"
         psMarked="PS: La Biblia es gratis para siempre. Y si eliges el anual, empiezas con [b]7 días gratis y te avisamos antes de cobrar[/b]."
       />
 

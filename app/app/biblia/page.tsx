@@ -14,11 +14,13 @@ import { useEnCliente } from "@/lib/useEnCliente";
 export default function Biblia() {
   const enCliente = useEnCliente();
   return (
-    <div className="pt-8">
+    <div>
+      <header className="bloque-noche -mx-5 rounded-b-[var(--radius-noche)] px-5 pb-8 pt-8 [--accent:var(--oro-luz)] [--text-primary:var(--on-noche)] [--text-secondary:color-mix(in_oklab,var(--on-noche)_78%,transparent)]">
       <h1 className="text-3xl font-semibold leading-tight [font-family:var(--font-display)]">
         La Biblia, <Resalta>gratis</Resalta> para siempre
       </h1>
       <p className="mt-2 text-base text-[var(--text-secondary)]">Reina-Valera 1909 · los 66 libros, sin anuncios.</p>
+      </header>
       {enCliente ? (
         <Suspense fallback={<Esqueleto />}>
           <Indice />
@@ -120,7 +122,7 @@ function Indice() {
             <li key={l.codigo}>
               <Link
                 href={`/app/biblia/${l.codigo}`}
-                className="flex min-h-14 flex-col justify-center rounded-[var(--radius-button)] bg-[var(--surface)] px-4 py-2 shadow-[var(--shadow-1)]"
+                className="relieve-crema flex min-h-14 flex-col justify-center rounded-[var(--radius-button)] px-4 py-2"
               >
                 <span className="text-sm font-semibold leading-tight">{l.nombre}</span>
                 <span className="text-xs text-[var(--text-secondary)]">

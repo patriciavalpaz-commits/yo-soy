@@ -19,6 +19,7 @@ import {
   Cross,
   DotsThreeCircle,
   BookOpenText,
+  Compass,
   HandsPraying,
   Heartbeat,
   House,
@@ -90,7 +91,7 @@ const PROGRESO: Record<Etapa, number> = {
 const ICONOS_ANIMO: Record<Animo, React.ReactNode> = {
   ansiosa: <CloudRain size={24} weight="duotone" />,
   cansada: <BatteryLow size={24} weight="duotone" />,
-  lejos: <HandsPraying size={24} weight="duotone" />,
+  lejos: <Compass size={24} weight="duotone" />,
   "en-paz": <Sun size={24} weight="duotone" />,
   otra: <PencilSimple size={24} weight="duotone" />,
 };
@@ -529,11 +530,11 @@ function Bienvenida({ onEmpezar }: { onEmpezar: () => void }) {
       {/* Datos VERDADEROS (nunca calificaciones o cifras inventadas) sobre una superficie hundida con borde degradé. */}
       <motion.ul
         {...entra(0)}
-        className="relative z-10 -mt-8 mx-auto flex items-center justify-center gap-4 rounded-[var(--radius-card)] px-4 py-3 shadow-[var(--shadow-1)]"
+        className="relative z-10 -mt-8 mx-auto flex items-center justify-center gap-4 rounded-[var(--radius-bloque)] px-4 py-2 text-[var(--on-noche)] shadow-[0_10px_18px_-12px_rgb(43_29_18/0.6)] [--accent:var(--oro-luz)] [--text-secondary:color-mix(in_oklab,var(--on-noche)_78%,transparent)]"
         style={{
           border: "1px solid transparent",
           background:
-            "linear-gradient(var(--surface-2), var(--surface-2)) padding-box, linear-gradient(120deg, var(--accent-soft), color-mix(in oklab, var(--accent-soft) 20%, transparent) 50%, var(--accent-soft)) border-box",
+            "var(--bloque-noche) padding-box, linear-gradient(120deg, var(--oro-luz), color-mix(in oklab, var(--oro-luz) 20%, transparent) 50%, var(--oro-luz)) border-box",
         }}
         aria-label="Lo que incluye Yo Soy"
       >
@@ -561,13 +562,13 @@ function Bienvenida({ onEmpezar }: { onEmpezar: () => void }) {
         <strong className="font-semibold text-[var(--text-primary)]">dormir en paz</strong>, sabiendo que Dios cuida de ti.
       </motion.p>
       {/* Qué trae la pausa: los 3 pasos, con su ícono (chips SVG, nunca emojis). */}
-      <motion.ul {...entra(4)} className="mt-4 flex items-center justify-center gap-3 text-xs font-semibold text-[var(--text-secondary)]" aria-label="Tu pausa de hoy trae">
+      <motion.ul {...entra(4)} className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold" aria-label="Tu pausa de hoy trae">
         {[
           { texto: "Versículo", Icono: BookOpenText },
           { texto: "Oración", Icono: HandsPraying },
           { texto: "Reflexión", Icono: SunHorizon },
         ].map(({ texto, Icono }) => (
-          <li key={texto} className="inline-flex items-center gap-1 [&+li]:before:mr-2 [&+li]:before:text-[var(--accent-soft)] [&+li]:before:content-['·']">
+          <li key={texto} className="inline-flex items-center gap-1 rounded-full bg-[var(--chip-bg)] px-3 py-1">
             <Icono size={14} weight="duotone" color="var(--accent)" aria-hidden="true" /> {texto}
           </li>
         ))}

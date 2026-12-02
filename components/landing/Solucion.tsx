@@ -9,7 +9,7 @@
 
 import type { ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { Accent, Hairline, Kicker, SectionShell, useReveal, VIEWPORT_ONCE } from './ui';
+import { Accent, Kicker, SectionShell, useReveal, VIEWPORT_ONCE } from './ui';
 import { MarkedCopy, warnCopy } from './MarkedCopy';
 
 export interface PasoMecanismo {
@@ -76,14 +76,10 @@ export function Solucion({
           </h2>
         </motion.div>
 
-        {/* El chip del mecanismo bautizado — hairline + <Accent> (55 §4) */}
-        <motion.div variants={item} className="mt-4">
-          <Hairline surface="bg" className="w-fit">
-            <span className="block px-4 py-2 text-[15px] font-semibold">
-              <Accent>{mecanismo}</Accent>
-            </span>
-          </Hairline>
-        </motion.div>
+        {/* El nombre del mecanismo bautizado: texto en acento, sin forma de botón (no se toca). */}
+        <motion.p variants={item} className="mt-3 text-[18px] font-semibold [font-family:var(--font-display)]">
+          <Accent>{mecanismo}</Accent>
+        </motion.p>
 
         <motion.p variants={item} className="mt-5 max-w-[620px] text-[17px] leading-relaxed text-[var(--text-secondary)] md:text-[18px]">
           <MarkedCopy text={bigIdeaMarked} />
@@ -101,7 +97,7 @@ export function Solucion({
             <motion.li key={i} variants={item} className="flex items-start gap-4 md:flex-col">
               <span
                 aria-hidden="true"
-                className="flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-button)] border border-[color-mix(in_oklab,var(--accent)_22%,transparent)] bg-[var(--chip-bg)] text-[17px] font-bold tabular-nums text-[var(--accent)]"
+                className="relieve-choc flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-button)] text-[17px] font-bold tabular-nums text-[var(--oro-luz)]"
               >
                 {String(i + 1).padStart(2, '0')}
               </span>

@@ -36,8 +36,8 @@ export function IconChip({ icon: Icono, tone = 'accent' }: { icon: LucideIcon; t
       aria-hidden="true"
       className={`inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-button)] border ${
         acento
-          ? 'border-[color-mix(in_oklab,var(--accent)_22%,transparent)] bg-[var(--chip-bg)]'
-          : 'border-[color-mix(in_oklab,var(--text-tertiary)_35%,transparent)] bg-[color-mix(in_oklab,var(--text-tertiary)_12%,transparent)]'
+          ? 'relieve-tile border-transparent'
+          : 'relieve-crema border-transparent'
       }`}
     >
       <Icono size={22} strokeWidth={2} color={acento ? 'var(--accent)' : 'var(--text-secondary)'} aria-hidden="true" />
@@ -141,27 +141,74 @@ export const VIEWPORT_ONCE = { once: true, amount: 0.2 } as const;
 
 /* ── useEnvio — estado de espera al navegar (extensión Yo Soy, h1): el toque da señal inmediata
    y bloquea el doble toque; se libera al volver atrás (pageshow) o a los 8s. Anclas (#) no esperan. ── */
-export function useEnvio(href: string): { pendiente: boolean; alTocar: (e: React.MouseEvent) => void } {
+export function useEnvio(href: string): { pendiente: boolean; fallo: boolean; alTocar: (e: React.MouseEvent) => void } {
   const [pendiente, setPendiente] = useState(false);
+  // Si no hay internet o el destino no abrió en 8 s, se dice qué pasó y qué hacer (nunca en silencio).
+  const [fallo, setFallo] = useState(false);
   useEffect(() => {
     const liberar = () => setPendiente(false);
+    const volvioLaSenal = () => setFallo(false);
     window.addEventListener('pageshow', liberar);
+    window.addEventListener('online', volvioLaSenal);
     return () => {
       window.removeEventListener('pageshow', liberar);
+      window.removeEventListener('online', volvioLaSenal);
       liberar();
     };
   }, []);
   useEffect(() => {
     if (!pendiente) return;
-    const t = setTimeout(() => setPendiente(false), 8000);
+    const t = setTimeout(() => {
+      setPendiente(false);
+      setFallo(true);
+    }, 8000);
     return () => clearTimeout(t);
   }, [pendiente]);
   const alTocar = (e: React.MouseEvent) => {
     if (href.startsWith('#')) return;
-    if (pendiente) e.preventDefault();
-    else setPendiente(true);
+    if (pendiente) {
+      e.preventDefault();
+      return;
+    }
+    if (!navigator.onLine) {
+      e.preventDefault();
+      setFallo(true);
+      return;
+    }
+    setFallo(false);
+    setPendiente(true);
   };
-  return { pendiente, alTocar };
+  return { pendiente, fallo, alTocar };
+}
+
+/** Aviso bajo un botón cuando abrir el destino falló (sin internet o tardó demasiado). */
+export function AvisoEnvio({ visible }: { visible: boolean }) {
+  return (
+    <p aria-live="polite" className={visible ? 'mt-2 text-center text-[13px] font-semibold text-[var(--text-primary)]' : 'sr-only'}>
+      {visible ? 'No pudimos abrir tu pausa. Revisa tu conexión y toca de nuevo.' : ''}
+    </p>
+  );
+}
+
+/** Aviso discreto cuando el celular pierde la señal mientras lee la página. */
+export function AvisoSinConexion() {
+  const [sinConexion, setSinConexion] = useState(false);
+  useEffect(() => {
+    const actualizar = () => setSinConexion(!navigator.onLine);
+    actualizar();
+    window.addEventListener('online', actualizar);
+    window.addEventListener('offline', actualizar);
+    return () => {
+      window.removeEventListener('online', actualizar);
+      window.removeEventListener('offline', actualizar);
+    };
+  }, []);
+  if (!sinConexion) return null;
+  return (
+    <p role="status" className="fixed inset-x-4 bottom-24 z-50 mx-auto max-w-[420px] rounded-[var(--radius-button)] border border-[color-mix(in_oklab,var(--oro-luz)_35%,transparent)] bg-[var(--noche-2)] px-4 py-3 text-center text-[14px] font-semibold text-[var(--on-noche)] shadow-[var(--shadow-2)] md:bottom-6">
+      Sin conexión. Cuando vuelva la señal, toca el botón de nuevo.
+    </p>
+  );
 }
 
 export function Esperando() {
@@ -182,20 +229,24 @@ export function CtaButton({
   alto?: 52 | 56;
   fullMobile?: boolean;
 }) {
-  const { pendiente, alTocar } = useEnvio(href);
+  const { pendiente, fallo, alTocar } = useEnvio(href);
   return (
+    <>
     <motion.a
       whileTap={{ scale: 0.97 }}
       href={href}
       onClick={alTocar}
       aria-busy={pendiente}
-      className={`inline-flex items-center justify-center rounded-[var(--radius-button)] [background:var(--cta-bg)] px-8 text-[17px] font-semibold text-[var(--on-accent)] shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_10px_24px_-8px_color-mix(in_oklab,var(--accent)_60%,transparent)] transition-[filter] duration-150 hover:brightness-105 [touch-action:manipulation] ${
+      data-cta=""
+      className={`inline-flex items-center justify-center rounded-[var(--radius-button)] [background:var(--cta-bg)] px-8 text-[17px] font-semibold text-[var(--on-accent)] shadow-[var(--relieve-cta)] transition-[filter,transform] duration-150 hover:brightness-105 active:translate-y-0.5 [touch-action:manipulation] ${
         alto === 56 ? 'h-14' : 'h-[52px]'
       } ${fullMobile ? 'w-full sm:w-auto' : ''}`}
     >
       {pendiente && <Esperando />}
       {children}
     </motion.a>
+    <AvisoEnvio visible={fallo} />
+    </>
   );
 }
 
@@ -224,6 +275,8 @@ export function StickyCtaMobile({
   const [ofertaVisible, setOfertaVisible] = useState(false);
   const [ofertaVista, setOfertaVista] = useState(false);
   const [finalVisible, setFinalVisible] = useState(false);
+  // Cualquier botón propio de una sección (data-cta) a la vista: la barra fija se esconde para no duplicarlo.
+  const [ctaPropioVisible, setCtaPropioVisible] = useState(false);
 
   useEffect(() => {
     const observar = (id: string, onChange: (visible: boolean) => void): IntersectionObserver | null => {
@@ -245,14 +298,24 @@ export function StickyCtaMobile({
       if (v) setOfertaVista(true);
     });
     const c = observar(ctaFinalId, setFinalVisible);
+    const aLaVista = new Set<Element>();
+    const d = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) aLaVista.add(e.target);
+        else aLaVista.delete(e.target);
+      }
+      setCtaPropioVisible(aLaVista.size > 0);
+    });
+    document.querySelectorAll("[data-cta]").forEach((el) => d.observe(el));
     return () => {
       a?.disconnect();
       b?.disconnect();
       c?.disconnect();
+      d.disconnect();
     };
   }, [heroId, ofertaId, ctaFinalId]);
 
-  const visible = !heroVisible && !ofertaVisible && !finalVisible;
+  const visible = !heroVisible && !ofertaVisible && !finalVisible && !ctaPropioVisible;
   const destino = ofertaVista ? href : `#${ofertaId}`;
   const { pendiente, alTocar } = useEnvio(destino);
 
@@ -271,7 +334,7 @@ export function StickyCtaMobile({
             href={destino}
             onClick={alTocar}
             aria-busy={pendiente}
-            className="flex h-12 w-full items-center justify-center rounded-[var(--radius-button)] [background:var(--cta-bg)] text-[16px] font-semibold text-[var(--on-accent)] [touch-action:manipulation]"
+            className="flex h-12 w-full items-center justify-center rounded-[var(--radius-button)] [background:var(--cta-bg)] text-[16px] font-semibold text-[var(--on-accent)] shadow-[var(--relieve-cta)] [touch-action:manipulation] active:translate-y-0.5"
           >
             {pendiente && <Esperando />}
             {ofertaVista ? labelComercial : labelPre}

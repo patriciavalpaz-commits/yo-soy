@@ -22,6 +22,8 @@ interface PantallaBloqueoProps {
   fondoPosicion?: string;
   /** Versículo en recuadro chico que no tapa la foto (Hoy, FICHA-ARTE evolución 2026-12-02). */
   compacto?: boolean;
+  /** Firma de movimiento de la FICHA-ARTE: el versículo aparece con un fundido cálido. */
+  aparecer?: boolean;
 }
 
 export function PantallaBloqueo({
@@ -36,6 +38,7 @@ export function PantallaBloqueo({
   fondoSrc,
   fondoPosicion = "50% 50%",
   compacto = false,
+  aparecer = false,
 }: PantallaBloqueoProps) {
   return (
     <div
@@ -80,7 +83,7 @@ export function PantallaBloqueo({
       )}
 
       <div
-        className={`absolute ${compacto ? "left-3 right-14 bottom-3" : `inset-x-3 ${posicionWidget === "centro" ? "top-2/5" : "bottom-4"}`} rounded-2xl border border-[color-mix(in_oklab,var(--on-photo)_24%,transparent)] px-3 py-2 text-[var(--on-photo)] backdrop-blur-md`}
+        className={`absolute ${compacto ? "left-3 right-14 bottom-3" : `inset-x-3 ${posicionWidget === "centro" ? "top-2/5" : "bottom-4"}`} rounded-2xl border border-[color-mix(in_oklab,var(--on-photo)_24%,transparent)] px-3 py-2 text-[var(--on-photo)] backdrop-blur-md ${aparecer ? "verso-aparece" : ""}`}
         style={{ background: "var(--glass-ink)" }}
       >
         <div className="flex items-center justify-between text-xs font-extrabold text-[var(--on-photo-accent)]">

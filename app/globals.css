@@ -55,8 +55,19 @@ body {
   .relieve-crema { background: linear-gradient(180deg, var(--surface) 0%, var(--crema-bajo) 100%); color: var(--text-primary); box-shadow: var(--relieve-crema); }
   .relieve-tile { background: linear-gradient(180deg, var(--oro-tile-1) 0%, var(--oro-tile-2) 100%); color: var(--text-primary); box-shadow: var(--relieve-tile); }
   .relieve-oro, .relieve-choc, .relieve-crema, .relieve-tile { transition: transform 120ms ease-out, box-shadow 120ms ease-out; }
-  .relieve-oro:active, .relieve-choc:active, .relieve-crema:active, .relieve-tile:active { transform: translateY(2px); }
+  /* Solo lo que se toca se hunde: tarjetas y etiquetas con relieve no reaccionan (nada se ve tocable sin serlo). */
+  :is(button, a, [role="button"]):is(.relieve-oro, .relieve-choc, .relieve-crema, .relieve-tile):active { transform: translateY(2px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .relieve-oro, .relieve-choc, .relieve-crema, .relieve-tile { transition: none; }
+}
+
+/* Firma de movimiento (FICHA-ARTE): el versículo de la pantalla de bloqueo aparece con un fundido cálido. */
+@keyframes verso-aparece {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.verso-aparece { animation: verso-aparece 280ms ease-out 400ms both; }
+@media (prefers-reduced-motion: reduce) {
+  .verso-aparece { animation: none; }
 }

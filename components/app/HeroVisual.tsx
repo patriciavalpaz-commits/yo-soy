@@ -5,7 +5,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { Check } from "lucide-react";
+
 import { PantallaBloqueo } from "./PantallaBloqueo";
 
 const PASOS = [
@@ -44,6 +44,7 @@ export function HeroVisual() {
         className="relative z-10 aspect-[9/17] w-52 rounded-4xl border-4 border-[var(--text-primary)] shadow-[var(--shadow-2)] sm:mt-0 sm:w-60"
       >
         <PantallaBloqueo
+          aparecer
           className="h-full w-full rounded-3xl"
           fecha="jueves, 26 de noviembre"
           hora="6:30"
@@ -103,7 +104,10 @@ export function HeroVisual() {
                   className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
                   style={{ background: "linear-gradient(180deg, var(--accent-soft), var(--accent))" }}
                 >
-                  <Check size={11} strokeWidth={3.4} color="var(--surface)" aria-hidden="true" />
+                  {/* El check del paso hecho se dibuja después del fundido del versículo (trazos que se dibujan, FICHA-ARTE). */}
+                  <svg viewBox="0 0 24 24" className="size-3" fill="none" stroke="var(--surface)" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: 0.8, ease: "easeOut" }} />
+                  </svg>
                 </span>
               ) : (
                 <span

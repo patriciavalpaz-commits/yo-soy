@@ -27,7 +27,7 @@ export function VersiculosGuardados({ favoritos }: { favoritos: Favorito[] }) {
         <ul className="mt-2 flex flex-col gap-2">
           {favoritos.slice(0, 5).map((f) => (
             <li key={f.id}>
-              <Link href={`/app/biblia/${f.codigo}/${f.capitulo}`} className="block rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">
+              <Link href={`/app/biblia/${f.codigo}/${f.capitulo}`} className="relieve-crema block rounded-[var(--radius-card)] p-4">
                 <span className="line-clamp-2 text-base leading-relaxed [font-family:var(--font-display)]">«{f.texto}»</span>
                 <span className="mt-1 block text-xs font-bold uppercase tracking-wider text-[var(--accent)]">{f.cita}</span>
               </Link>

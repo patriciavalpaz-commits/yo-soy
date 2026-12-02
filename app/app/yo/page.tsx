@@ -67,18 +67,20 @@ export default function Yo() {
       : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.4, delay: 0.07 * i, ease: [0.16, 1, 0.3, 1] as const } };
 
   return (
-    <div className="pt-8">
+    <div>
+      <header className="bloque-noche -mx-5 rounded-b-[var(--radius-noche)] px-5 pb-16 pt-8 [--accent:var(--oro-luz)] [--text-primary:var(--on-noche)] [--text-secondary:color-mix(in_oklab,var(--on-noche)_78%,transparent)]">
       <motion.h1 {...entrar(0)} className="text-3xl font-semibold leading-tight [font-family:var(--font-display)]">
         {r?.nombre ? `${r.nombre}, tu` : "Tu"} <Resalta>camino</Resalta> con Dios
       </motion.h1>
+      </header>
 
-      <motion.section {...entrar(1)} aria-label="Tus números" className="mt-6 grid grid-cols-2 gap-3">
-        <div className="rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-2)]">
-          <p className="text-4xl font-semibold tabular-nums [font-family:var(--font-display)]">{racha.dias}</p>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">{racha.dias === 1 ? "día seguido" : "días seguidos"}</p>
+      <motion.section {...entrar(1)} aria-label="Tus números" className="relative z-10 -mt-12 grid grid-cols-2 gap-3">
+        <div className="bloque-oro rounded-[var(--radius-card)] p-4">
+          <p className="text-4xl font-bold tabular-nums [font-family:var(--font-display)]">{racha.dias}</p>
+          <p className="mt-1 text-sm font-semibold">{racha.dias === 1 ? "día seguido" : "días seguidos"}</p>
         </div>
-        <div className="rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">
-          <p className="text-4xl font-semibold tabular-nums [font-family:var(--font-display)]">{total}</p>
+        <div className="relieve-crema rounded-[var(--radius-card)] p-4">
+          <p className="text-4xl font-bold tabular-nums [font-family:var(--font-display)]">{total}</p>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">{total === 1 ? "pausa hecha" : "pausas hechas"}</p>
         </div>
         <p className="col-span-2 text-sm text-[var(--text-secondary)]">
@@ -89,7 +91,7 @@ export default function Yo() {
       </motion.section>
 
       {insight && (
-        <motion.p {...entrar(2)} className="mt-4 rounded-[var(--radius-card)] bg-[var(--surface)] p-4 text-base leading-relaxed shadow-[var(--shadow-1)]">
+        <motion.p {...entrar(2)} className="mt-4 relieve-tile rounded-[var(--radius-card)] p-4 text-base leading-relaxed">
           <span className="block text-xs font-bold uppercase tracking-widest text-[var(--accent)]">Tus últimos días</span>
           Llegaste <strong className="font-semibold">{ANIMO_CORTO[insight.animo].toLowerCase()}</strong> {insight.veces} de tus últimos {insight.dias} días.
         </motion.p>
@@ -104,7 +106,7 @@ export default function Yo() {
 
       <motion.section {...entrar(4)} aria-label="Ajustes" className="mt-6">
         <h2 className="text-sm font-semibold">Tu pausa</h2>
-        <ul className="mt-2 divide-y divide-[color-mix(in_oklab,var(--text-primary)_8%,transparent)] rounded-[var(--radius-card)] bg-[var(--surface)] shadow-[var(--shadow-1)]">
+        <ul className="mt-2 divide-y divide-[color-mix(in_oklab,var(--text-primary)_8%,transparent)] relieve-crema rounded-[var(--radius-card)]">
           <li className="flex min-h-12 items-center justify-between px-4 text-sm">
             <span>Momento del día</span>
             <span className="font-semibold">{momento?.titulo ?? "Sin elegir"}</span>
@@ -126,7 +128,7 @@ export default function Yo() {
 
       <motion.section {...entrar(5)} aria-label="Ayuda y legal" className="mt-6">
         <h2 className="text-sm font-semibold">Ayuda</h2>
-        <ul className="mt-2 divide-y divide-[color-mix(in_oklab,var(--text-primary)_8%,transparent)] rounded-[var(--radius-card)] bg-[var(--surface)] shadow-[var(--shadow-1)]">
+        <ul className="mt-2 divide-y divide-[color-mix(in_oklab,var(--text-primary)_8%,transparent)] relieve-crema rounded-[var(--radius-card)]">
           {[
             { href: "/reembolsos", t: "Garantía y reembolsos" },
             { href: "/privacidad", t: "Privacidad" },

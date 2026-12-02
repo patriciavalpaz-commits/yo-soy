@@ -57,7 +57,7 @@
   --noche-brillo: #e4aa63;
   --oro-1: #e7ae68;
   --oro-2: #c8873f;
-  --oro-3: #b07330;
+  --oro-3: #ba7c38;           /* aclarado: el texto chocolate pasa AA (≥4.5:1) en todo el degradé */
   --oro-luz: #f3c887;         /* acento sobre fondo oscuro (≥8:1 sobre noche) */
   --oro-tile-1: #f9e6c4;
   --oro-tile-2: #efcb94;
@@ -130,4 +130,16 @@ body {
   background: var(--bg);
   color: var(--text-primary);
   font-family: var(--font-body);
+}
+
+/* Tinta clara de nuevo DENTRO de un bloque noche (p. ej. la tarjeta blanca de la vista de la app en la parte de
+   arriba de la página de ventas): devuelve los valores de :root que el bloque oscuro cambió. */
+.tinta-original {
+  --text-primary: #2b1d12;
+  --text-secondary: #6e5c4a;
+  --text-tertiary: #6e5c4a;
+  --accent: #8f5822;
+  --cta-bg: linear-gradient(180deg, #a2642a, #8a5220);
+  --on-accent: #fffaf2;
+  color: var(--text-primary);
 }

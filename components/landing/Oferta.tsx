@@ -11,7 +11,7 @@
 import type { ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { Star } from 'lucide-react';
-import { CheckCustom, CtaButton, Esperando, Hairline, Kicker, SectionShell, useEnvio, useReveal, VIEWPORT_ONCE } from './ui';
+import { CheckCustom, CtaButton, AvisoEnvio, Esperando, Hairline, Kicker, SectionShell, useEnvio, useReveal, VIEWPORT_ONCE } from './ui';
 import { MarkedCopy, warnCopy, warnRango } from './MarkedCopy';
 import { CifraAnimada } from './CifraAnimada';
 
@@ -59,7 +59,7 @@ export interface OfertaProps {
 
 function TrialBadge({ dias }: { dias: number }) {
   return (
-    <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[color-mix(in_oklab,var(--accent)_13%,transparent)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--accent)]">
+    <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--noche-2)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--oro-luz)]">
       <Star size={12} strokeWidth={2.5} aria-hidden="true" />
       {dias} días gratis
     </span>
@@ -155,12 +155,12 @@ export function Oferta({
           {/* ── ANUAL (recomendado): hairline 2px + fondo acento sutil + sombra tintada ── */}
           <motion.div variants={item} className="relative md:-translate-y-2">
             {anual.badge && (
-              <span className="absolute -top-[10px] left-1/2 z-10 -translate-x-1/2 rounded-full border border-[color-mix(in_oklab,var(--accent)_25%,transparent)] bg-[var(--accent)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--bg)]">
+              <span className="absolute -top-[10px] left-1/2 z-10 -translate-x-1/2 rounded-full border border-[color-mix(in_oklab,var(--oro-luz)_35%,transparent)] bg-[var(--noche-2)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--oro-luz)]">
                 {anual.badge}
               </span>
             )}
             <Hairline emphasis surface="surface" className="shadow-[0_12px_36px_color-mix(in_oklab,var(--accent)_16%,transparent)]">
-              <div className="rounded-[var(--radius-card)] bg-[color-mix(in_oklab,var(--accent)_5%,transparent)] p-6 md:p-7">
+              <div className="bloque-oro rounded-[calc(var(--radius-card)-2px)] p-6 [--accent:var(--noche-2)] [--text-secondary:var(--text-primary)] md:p-7">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-[18px] font-semibold text-[var(--text-primary)]">{anual.nombre}</h3>
                   {trialDias !== undefined && <TrialBadge dias={trialDias} />}
@@ -172,10 +172,12 @@ export function Oferta({
                   <p className="mt-2 text-[15px] font-semibold text-[var(--accent)]">{anual.ahorro}</p>
                 </div>
                 <Features items={anual.features} origen="Oferta → anual" />
-                <div className="mt-6">
+                {/* Dentro del oro el botón va en chocolate con relieve: contrasta con su tarjeta (≥3:1) y sigue siendo la acción. */}
+                <div className="mt-6 [--cta-bg:linear-gradient(180deg,var(--choc-alto),var(--noche-2))] [--on-accent:var(--on-noche)]">
                   <CtaButton href={anual.ctaHref} fullMobile>
                     {anual.ctaLabel}
                   </CtaButton>
+                  <p className="mt-3 text-center text-[13px] font-semibold text-[var(--text-primary)]">Garantía de Paz: 7 días después de tu primer pago, te devolvemos todo</p>
                 </div>
               </div>
             </Hairline>
@@ -184,7 +186,7 @@ export function Oferta({
           {/* ── MENSUAL: card base, CTA outline — menos peso visual ── */}
           <motion.div
             variants={item}
-            className="rounded-[var(--radius-card)] border border-[color-mix(in_oklab,var(--text-tertiary)_28%,transparent)] bg-[var(--surface)] p-6 shadow-[var(--shadow-1)] md:p-7"
+            className="relieve-crema rounded-[var(--radius-card)] p-6 md:p-7"
           >
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-[18px] font-semibold text-[var(--text-primary)]">{mensual.nombre}</h3>
@@ -210,17 +212,20 @@ export function Oferta({
 
 /** Botón secundario del mensual con estado de espera al navegar (extensión Yo Soy). */
 function BotonMensual({ href, label }: { href: string; label: string }) {
-  const { pendiente, alTocar } = useEnvio(href);
+  const { pendiente, fallo, alTocar } = useEnvio(href);
   return (
+    <>
     <motion.a
       whileTap={{ scale: 0.97 }}
       href={href}
       onClick={alTocar}
       aria-busy={pendiente}
-      className="mt-6 flex h-12 w-full items-center justify-center rounded-[var(--radius-button)] border border-[color-mix(in_oklab,var(--accent)_45%,transparent)] text-[16px] font-semibold text-[var(--accent)] transition-colors duration-150 hover:bg-[var(--chip-bg)] [touch-action:manipulation]"
+      className="relieve-crema mt-6 flex h-12 w-full items-center justify-center rounded-[var(--radius-button)] text-[16px] font-semibold text-[var(--accent)] [touch-action:manipulation]"
     >
       {pendiente && <Esperando />}
       {label}
     </motion.a>
+    <AvisoEnvio visible={fallo} />
+    </>
   );
 }

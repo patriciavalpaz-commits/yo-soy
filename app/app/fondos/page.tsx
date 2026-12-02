@@ -134,13 +134,15 @@ export default function Fondos() {
       : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.4, delay: 0.07 * i, ease: [0.16, 1, 0.3, 1] as const } };
 
   return (
-    <div className="pt-8">
+    <div>
+      <header className="bloque-noche -mx-5 rounded-b-[var(--radius-noche)] px-5 pb-8 pt-8 [--accent:var(--oro-luz)] [--text-primary:var(--on-noche)] [--text-secondary:color-mix(in_oklab,var(--on-noche)_78%,transparent)]">
       <motion.h1 {...entrar(0)} className="text-3xl font-semibold leading-tight [font-family:var(--font-display)]">
         Tu versículo, <Resalta>cada vez</Resalta> que miras el celular
       </motion.h1>
       <motion.p {...entrar(1)} className="mt-2 text-base text-[var(--text-secondary)]">
         Elige una foto, descárgala y ponla como fondo de tu pantalla de bloqueo.
       </motion.p>
+      </header>
 
       <motion.div {...entrar(2)} className="mt-6 flex justify-center">
         <div className="w-56 rounded-[36px] border-[6px] border-[var(--text-primary)] bg-[var(--text-primary)] shadow-[var(--shadow-2)]">
@@ -219,7 +221,7 @@ export default function Fondos() {
         )}
       </motion.div>
 
-      <motion.section {...entrar(5)} aria-label="Cómo ponerlo de fondo" className="mt-4 rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">
+      <motion.section {...entrar(5)} aria-label="Cómo ponerlo de fondo" className="relieve-crema mt-4 rounded-[var(--radius-card)] p-4">
         <h2 className="text-sm font-semibold">Cómo ponerlo de fondo</h2>
         <ol className="mt-2 flex flex-col gap-2 text-sm text-[var(--text-secondary)]">
           <li><strong className="font-semibold text-[var(--text-primary)]">iPhone:</strong> Fotos → la imagen → compartir → Usar como fondo.</li>

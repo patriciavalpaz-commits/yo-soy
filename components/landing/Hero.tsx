@@ -55,17 +55,15 @@ export function Hero({
   const subtitulo = truncarMarcado(subtitleMarked, 14);
 
   return (
-    <section id={id} className="relative isolate overflow-hidden">
+    <section id={id} className="relative isolate overflow-hidden rounded-b-[var(--radius-noche)] [--accent:var(--oro-luz)] [--text-primary:var(--on-noche)] [--text-secondary:color-mix(in_oklab,var(--on-noche)_80%,transparent)] [--text-tertiary:color-mix(in_oklab,var(--on-noche)_72%,transparent)] [--cta-bg:var(--cta-bg-claro)] [--on-accent:var(--noche-2)]">
       {/* Fondo con profundidad: el mismo brillo de amanecer que la app por dentro (pedido de la dueña, 2026-11-26).
           `isolate` evita que el -z-10 quede detrás del fondo de la página. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
-          background:
-            'radial-gradient(90% 520px at 100% 0%, color-mix(in oklab, var(--accent-2) 34%, transparent) 0%, transparent 70%), ' +
-            'radial-gradient(80% 460px at 0% 0%, color-mix(in oklab, var(--sunset-1) 18%, transparent) 0%, transparent 70%), ' +
-            'linear-gradient(180deg, color-mix(in oklab, var(--accent-2) 14%, var(--bg)) 0%, var(--bg) 720px)',
+          // Bloque NOCHE (evolución "Noche y oro", FICHA-ARTE 2026-12-02): el mismo de Hoy y planes.
+          background: 'var(--bloque-noche)',
         }}
       />
 
@@ -91,7 +89,7 @@ export function Hero({
           className="mx-auto flex max-w-[820px] flex-col items-center pt-10 text-center md:pt-16"
         >
           {/* H1: bold completo por defecto; el acento lo pone el [acento] del copy */}
-          <h1 className="text-balance text-[40px] font-semibold leading-[1.08] tracking-[-0.01em] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[60px]">
+          <h1 className="text-balance text-[40px] font-bold leading-[1.08] tracking-[-0.01em] text-[var(--text-primary)] [font-family:var(--font-display)] md:text-[60px]">
             <MarkedCopy text={h1Marked} />
           </h1>
 
@@ -111,7 +109,7 @@ export function Hero({
           {/* Visual del producto: asoma en el primer viewport e invita al scroll */}
           <div className="mt-10 w-full max-w-[720px]">
             {visual ? (
-              <div className="overflow-hidden rounded-[var(--radius-card)] border border-[color-mix(in_oklab,var(--accent)_18%,transparent)] shadow-[var(--shadow-2)]">
+              <div className="tinta-original overflow-hidden rounded-[var(--radius-card)] border border-[color-mix(in_oklab,var(--oro-luz)_30%,transparent)] shadow-[0_24px_40px_-20px_rgb(0_0_0/0.7)]">
                 {visual}
               </div>
             ) : (

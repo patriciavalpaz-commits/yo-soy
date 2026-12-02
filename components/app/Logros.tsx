@@ -65,7 +65,7 @@ export function Logros({ pausas, guardados }: { pausas: Pausa[]; guardados: numb
             transition={{ duration: 0.3, delay: 0.04 * i }}
             aria-label={`${nombre}: ${logrado ? "logrado" : `pendiente, ${como.toLowerCase()}`}`}
             className={`flex flex-col items-center gap-1 rounded-[var(--radius-card)] p-3 text-center ${
-              logrado ? "bg-[var(--surface)] shadow-[var(--shadow-1)]" : "bg-[var(--surface-2)]"
+              logrado ? "relieve-tile" : "bg-[var(--surface-2)]"
             }`}
           >
             <span

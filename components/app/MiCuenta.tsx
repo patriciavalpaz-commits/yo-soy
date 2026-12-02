@@ -39,7 +39,7 @@ export function MiCuenta() {
   return (
     <section aria-label="Tu cuenta" className="mt-6">
       <h2 className="text-sm font-semibold">Tu cuenta</h2>
-      <div className="mt-2 rounded-[var(--radius-card)] bg-[var(--surface)] shadow-[var(--shadow-1)]">
+      <div className="relieve-crema mt-2 rounded-[var(--radius-card)]">
         <p className="min-h-12 truncate px-4 pt-3 text-sm text-[var(--text-secondary)]">
           {correo ? (
             <>

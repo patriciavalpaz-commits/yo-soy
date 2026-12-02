@@ -10,7 +10,7 @@ import { Check } from "lucide-react";
 import {
   BatteryLow,
   CloudRain,
-  HandsPraying,
+  Compass,
   Sun,
 } from "@phosphor-icons/react";
 import { BotonPrincipal, Resalta } from "@/components/onboarding/piezas";
@@ -37,7 +37,7 @@ import { useProgreso } from "@/lib/useProgreso";
 const OPCIONES: { id: Animo; Icono: typeof Sun }[] = [
   { id: "ansiosa", Icono: CloudRain },
   { id: "cansada", Icono: BatteryLow },
-  { id: "lejos", Icono: HandsPraying },
+  { id: "lejos", Icono: Compass },
   { id: "en-paz", Icono: Sun },
 ];
 
@@ -116,7 +116,8 @@ export default function Orar() {
   // Sin ánimo de hoy: primero 1 tap (la pausa se arma con eso).
   if (!pausa || (cambiando && !pausa.completada)) {
     return (
-      <div className="pt-8">
+      <div>
+        <div className="bloque-noche -mx-5 rounded-b-[var(--radius-noche)] px-5 pb-8 pt-8 [--accent:var(--oro-luz)] [--text-primary:var(--on-noche)] [--text-secondary:color-mix(in_oklab,var(--on-noche)_78%,transparent)]">
         <motion.p
           {...entrar(0)}
           className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]"
@@ -135,6 +136,7 @@ export default function Orar() {
         >
           Con eso elijo tu versículo y escribo tu oración.
         </motion.p>
+        </div>
         <motion.div
           {...entrar(3)}
           role="group"
@@ -151,9 +153,9 @@ export default function Orar() {
                 registrarAnimo(id, hoy);
                 setCambiando(false);
               }}
-              className="flex min-h-14 items-center gap-3 rounded-[var(--radius-button)] border border-[color-mix(in_oklab,var(--text-primary)_12%,transparent)] bg-[var(--surface)] px-4 text-left text-base font-semibold shadow-[var(--shadow-1)]"
+              className="relieve-crema flex min-h-16 items-center gap-3 rounded-[var(--radius-button)] px-4 text-left text-base font-semibold"
             >
-              <span className="flex size-10 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--accent)_10%,transparent)]">
+              <span className="relieve-tile flex size-10 items-center justify-center rounded-xl">
                 <Icono
                   size={22}
                   weight="duotone"
@@ -170,11 +172,7 @@ export default function Orar() {
         <motion.section
           {...entrar(4)}
           aria-label="Lo que trae tu pausa"
-          className="mt-8 rounded-[var(--radius-card)] p-4"
-          style={{
-            background:
-              "linear-gradient(180deg, color-mix(in oklab, var(--accent-2) 10%, var(--surface)), var(--surface))",
-          }}
+          className="relieve-tile mt-8 rounded-[var(--radius-card)] p-4"
         >
           <h2 className="text-sm font-semibold">Lo que trae tu pausa</h2>
           <ol className="mt-3 flex flex-col gap-3">
@@ -184,7 +182,7 @@ export default function Orar() {
               ["Una reflexión", "corta, para llevar en el día"],
             ].map(([t, d], i) => (
               <li key={t} className="flex items-center gap-3">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-[var(--accent)] text-sm font-bold text-[var(--accent)]">
+                <span className="relieve-choc flex size-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold text-[var(--oro-luz)]">
                   {i + 1}
                 </span>
                 <p className="text-sm">
@@ -209,7 +207,8 @@ export default function Orar() {
   const bloqueada = contenido.estado !== "completo";
 
   return (
-    <div className="pt-8">
+    <div>
+      <div className="bloque-noche -mx-5 rounded-b-[var(--radius-noche)] px-5 pb-8 pt-8 [--accent:var(--oro-luz)] [--text-primary:var(--on-noche)] [--text-secondary:color-mix(in_oklab,var(--on-noche)_78%,transparent)]">
       <motion.header {...entrar(0)}>
         <div className="flex items-center gap-2">
           <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
@@ -234,7 +233,7 @@ export default function Orar() {
       <motion.section {...entrar(1)} aria-label="Tu versículo" id="versiculo" className="mt-6 scroll-mt-6">
         <Encabezado n={1} hecho texto="Tu versículo · 1 min" />
         <blockquote
-          className="rounded-[var(--radius-card)] p-5 text-[var(--on-photo)] shadow-[var(--shadow-2)]"
+          className="rounded-[var(--radius-card)] border border-[color-mix(in_oklab,var(--oro-luz)_35%,transparent)] p-5 text-[var(--on-photo)] shadow-[0_20px_34px_-16px_rgb(0_0_0/0.7)]"
           style={{
             background:
               "linear-gradient(160deg, var(--sunset-3), var(--sunset-4))",
@@ -248,6 +247,7 @@ export default function Orar() {
           </cite>
         </blockquote>
       </motion.section>
+      </div>
 
       {contenido.estado === "cargando" ? (
         <div className="mt-6 flex flex-col gap-4" aria-busy="true" aria-label="Preparando tu oración">
@@ -316,7 +316,7 @@ export default function Orar() {
             className="mt-6 scroll-mt-6"
           >
             <Encabezado n={3} hecho={hecha} texto="Tu reflexión · 1 min" />
-            <p className="rounded-[var(--radius-card)] bg-[var(--surface)] p-5 text-base font-medium leading-relaxed shadow-[var(--shadow-1)]">
+            <p className="relieve-crema rounded-[var(--radius-card)] p-5 text-base font-medium leading-relaxed">
               {contenido.reflexion}
             </p>
           </motion.section>
@@ -405,7 +405,7 @@ function Encabezado({
           />
         </span>
       ) : (
-        <span className="flex size-6 items-center justify-center rounded-full border-2 border-[var(--accent)] text-xs font-bold text-[var(--accent)]">
+        <span className="relieve-tile flex size-6 items-center justify-center rounded-md text-xs font-bold">
           {n}
         </span>
       )}

@@ -7,7 +7,7 @@ export function FirmaCreadora() {
     <figure className="mx-auto mt-8 max-w-[540px] border-t border-[color-mix(in_oklab,var(--text-primary)_10%,transparent)] py-8 text-center">
       <span
         aria-hidden="true"
-        className="mx-auto flex size-12 items-center justify-center rounded-full border border-[color-mix(in_oklab,var(--accent)_30%,transparent)] bg-[color-mix(in_oklab,var(--accent)_8%,transparent)]"
+        className="relieve-tile mx-auto flex size-12 items-center justify-center rounded-full"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
           <path d="M12 3v18M7 8.5h10" />

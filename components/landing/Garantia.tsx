@@ -45,7 +45,7 @@ export function Garantia({ nombre, condicionMarked, pisoLegal, icon: Icono = Shi
             <div className="flex flex-col items-center gap-4 px-6 py-10 text-center">
               <span
                 aria-hidden="true"
-                className="flex size-15 items-center justify-center rounded-[var(--radius-button)] border border-[color-mix(in_oklab,var(--accent)_22%,transparent)] bg-[var(--chip-bg)]"
+                className="relieve-tile flex size-15 items-center justify-center rounded-[var(--radius-button)]"
               >
                 <Icono size={32} strokeWidth={1.8} color="var(--accent)" aria-hidden="true" />
               </span>
