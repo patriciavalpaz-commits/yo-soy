@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ExternalLink, LoaderCircle, Trash2 } from "lucide-react";
 import { PORTAL_HOTMART } from "@/lib/suscripcion";
+import { borrarCopiasSinConexion } from "@/components/comun/RegistrarSW";
 
 const CLAVES_LOCALES = ["yosoy:onboarding", "yosoy:plan", "yosoy:pausas", "yosoy:fondo", "yosoy:biblia", "yosoy:acceso", "yosoy:lectura", "yosoy:favoritos"];
 
@@ -29,6 +30,7 @@ export function EliminarCuenta() {
         setPaso("error");
         return;
       }
+      borrarCopiasSinConexion();
       try {
         for (const c of CLAVES_LOCALES) localStorage.removeItem(c);
       } catch {

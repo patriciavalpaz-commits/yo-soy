@@ -6,7 +6,8 @@
 import { useEffect } from "react";
 import { rastrearVisitaApp } from "@/lib/analitica";
 import { supabaseNavegador } from "@/lib/supabase/client";
-import { sincronizarTodo, subirPausa } from "@/lib/sincronizar";
+import { sincronizarTodo, subirFavorito, subirPausa, subirPreferencias } from "@/lib/sincronizar";
+import type { CambioFavorito, PreferenciasLectura } from "@/lib/lectura";
 import type { Pausa } from "@/lib/progreso";
 
 export function Sincronizador() {
@@ -28,10 +29,24 @@ export function Sincronizador() {
       if (!userId || !p) return;
       subirPausa(supabase, userId, p).catch((err: unknown) => console.warn("[sincronizar] la pausa quedó en el celular; se reintenta al volver", err));
     };
+    const alFavorito = (e: Event) => {
+      const c = (e as CustomEvent<CambioFavorito>).detail;
+      if (!userId || !c) return;
+      subirFavorito(supabase, userId, c.favorito, c.guardado).catch((err: unknown) => console.warn("[sincronizar] el versículo quedó en el celular; se sube al volver", err));
+    };
+    const alLectura = (e: Event) => {
+      const p = (e as CustomEvent<PreferenciasLectura>).detail;
+      if (!userId || !p) return;
+      subirPreferencias(supabase, userId, p).catch((err: unknown) => console.warn("[sincronizar] la preferencia quedó en el celular", err));
+    };
     window.addEventListener("yosoy:pausa-cambiada", alCambiar);
+    window.addEventListener("yosoy:favorito-cambiado", alFavorito);
+    window.addEventListener("yosoy:lectura-cambiada", alLectura);
     return () => {
       activo = false;
       window.removeEventListener("yosoy:pausa-cambiada", alCambiar);
+      window.removeEventListener("yosoy:favorito-cambiado", alFavorito);
+      window.removeEventListener("yosoy:lectura-cambiada", alLectura);
     };
   }, []);
 

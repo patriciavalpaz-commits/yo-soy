@@ -1,0 +1,23 @@
+# Revisión automática en cada cambio (06/31): si algo de esto falla, GitHub lo marca en rojo antes de que llegue a la clienta.
+name: Revisión
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://yosoycondios.com

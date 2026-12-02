@@ -3,6 +3,7 @@
 // Errores genéricos: nunca se revela si un correo existe (anti-enumeración).
 
 import { supabaseNavegador } from "./supabase/client";
+import { borrarCopiasSinConexion } from "@/components/comun/RegistrarSW";
 
 export type ResultadoEnvio = { ok: true } | { ok: false; motivo: "no-configurado" | "fallo" | "espera" };
 export type ResultadoCodigo = { ok: true } | { ok: false; motivo: "invalido" | "fallo" };
@@ -43,4 +44,5 @@ export async function verificarCodigo(correo: string, codigo: string): Promise<R
 export async function cerrarSesion(): Promise<void> {
   const supabase = supabaseNavegador();
   if (supabase) await supabase.auth.signOut();
+  borrarCopiasSinConexion();
 }

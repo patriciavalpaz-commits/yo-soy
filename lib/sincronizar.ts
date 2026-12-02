@@ -6,6 +6,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { guardarRespuestas, leerRespuestas, respuestasPorSubir, respuestasSubidas, type Animo, type Experiencia, type Momento, type Peso } from "./onboarding";
 import { leerPausas, reemplazarPausas, type Pausa } from "./progreso";
+import { aplicarPreferencias, leerFavoritos, leerPreferencias, preferenciasElegidas, reemplazarFavoritos, type Favorito, type Modo, type PreferenciasLectura, type Tamano } from "./lectura";
 
 interface FilaPerfil {
   nombre: string;
@@ -91,10 +92,47 @@ async function sincronizarPausas(supabase: SupabaseClient, userId: string): Prom
   reemplazarPausas([...fusion.values()]);
 }
 
+/** Versículos guardados: se FUSIONAN (uno guardado en cualquier celular queda). Preferencias: si las eligió en este
+ *  celular, se suben; si no, se usan las de la cuenta. */
+async function sincronizarLectura(supabase: SupabaseClient, userId: string): Promise<void> {
+  const { data, error } = await supabase.from("favoritos").select("id, codigo, capitulo, versiculo, cita, texto, guardado").limit(1000);
+  if (error) throw error;
+  const servidor = new Map((data as Favorito[]).map((f) => [f.id, f]));
+  const locales = leerFavoritos();
+  const aSubir = locales.filter((f) => !servidor.has(f.id));
+  if (aSubir.length) {
+    const { error: e1 } = await supabase.from("favoritos").upsert(aSubir.map((f) => ({ user_id: userId, ...f })));
+    if (e1) throw e1;
+  }
+  reemplazarFavoritos([...servidor.values(), ...aSubir]);
+
+  const { data: perfil, error: e2 } = await supabase
+    .from("perfiles")
+    .select("lectura_tamano, lectura_modo")
+    .maybeSingle<{ lectura_tamano: Tamano | null; lectura_modo: Modo | null }>();
+  if (e2) throw e2;
+  if (!perfil) return;
+  if (preferenciasElegidas()) await subirPreferencias(supabase, userId, leerPreferencias());
+  else if (perfil.lectura_tamano && perfil.lectura_modo) aplicarPreferencias({ tamano: perfil.lectura_tamano, modo: perfil.lectura_modo });
+}
+
+export async function subirFavorito(supabase: SupabaseClient, userId: string, f: Favorito, guardado: boolean): Promise<void> {
+  const { error } = guardado
+    ? await supabase.from("favoritos").upsert({ user_id: userId, ...f })
+    : await supabase.from("favoritos").delete().eq("user_id", userId).eq("id", f.id);
+  if (error) throw error;
+}
+
+export async function subirPreferencias(supabase: SupabaseClient, userId: string, p: PreferenciasLectura): Promise<void> {
+  const { error } = await supabase.from("perfiles").update({ lectura_tamano: p.tamano, lectura_modo: p.modo }).eq("user_id", userId);
+  if (error) throw error;
+}
+
 /** Primera sincronización al abrir la app con sesión. */
 export async function sincronizarTodo(supabase: SupabaseClient, userId: string): Promise<void> {
   await sincronizarPerfil(supabase, userId);
   await sincronizarPausas(supabase, userId);
+  await sincronizarLectura(supabase, userId);
   // Zona horaria del celular: el recordatorio diario llega a SU hora, no a la del servidor.
   const zona = Intl.DateTimeFormat().resolvedOptions().timeZone;
   if (zona) await supabase.from("perfiles").update({ zona }).eq("user_id", userId);
