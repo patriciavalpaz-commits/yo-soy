@@ -23,10 +23,10 @@ export default function Privacidad() {
       <h2>Qué datos guardamos y para qué</h2>
       <ul>
         <li>
-          <strong>Tu correo</strong>: para crear tu cuenta y enviarte tu enlace de acceso, el aviso antes del primer cobro y mensajes sobre tu plan.
+          <strong>Tu correo</strong>: para crear tu cuenta y enviarte tu enlace de acceso, el aviso antes del primer cobro, mensajes sobre tu plan y, mientras lo tengas activado, un recordatorio diario a la hora de tu momento (lo apagas en un toque desde el correo o en Yo › Tu pausa).
         </li>
         <li>
-          <strong>Tu nombre</strong> (si nos lo das): para llamarte por él en tu pausa.
+          <strong>Tu nombre</strong> (si nos lo das): para llamarte por él en tu pausa. <strong>Tu zona horaria</strong>: para que el recordatorio te llegue a tu hora.
         </li>
         <li>
           <strong>Tus respuestas del recorrido de inicio y cómo llegas cada día</strong> (por ejemplo, ansiosa o en paz), lo que más te pesa y tu

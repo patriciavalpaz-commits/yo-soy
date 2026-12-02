@@ -9,6 +9,7 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ChevronRight } from "lucide-react";
 import { MiPlan } from "@/components/app/MiPlan";
+import { InterruptorRecordatorio } from "@/components/app/InterruptorRecordatorio";
 import { CORREO_SOPORTE } from "@/lib/contacto";
 import { Resalta } from "@/components/onboarding/piezas";
 import { ANIMO_CORTO } from "@/lib/contenido";
@@ -112,6 +113,7 @@ export default function Yo() {
             <span>Meta semanal</span>
             <span className="font-semibold">{r?.dias ?? 7} días</span>
           </li>
+          <InterruptorRecordatorio momento={r?.momento} />
           <li>
             <Link href="/onboarding" className="flex min-h-12 items-center justify-between px-4 text-sm font-semibold text-[var(--accent)]">
               Volver a responder mis preguntas <ChevronRight size={18} aria-hidden="true" />

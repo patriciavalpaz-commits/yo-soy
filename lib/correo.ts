@@ -24,7 +24,7 @@ ${boton ? `<p style="margin:24px 0"><a href="${boton.url}" style="display:inline
 </div></body></html>`;
 }
 
-async function enviar(para: string, asunto: string, html: string, texto: string, claveUnica: string): Promise<boolean> {
+async function enviar(para: string, asunto: string, html: string, texto: string, claveUnica: string, cabeceras?: Record<string, string>): Promise<boolean> {
   const clave = process.env.RESEND_API_KEY;
   if (!clave) {
     console.error("[correo] falta RESEND_API_KEY");
@@ -34,7 +34,7 @@ async function enviar(para: string, asunto: string, html: string, texto: string,
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${clave}`, "Content-Type": "application/json", "Idempotency-Key": claveUnica },
-      body: JSON.stringify({ from: REMITENTE, to: [para], reply_to: CORREO_SOPORTE, subject: asunto, html, text: texto }),
+      body: JSON.stringify({ from: REMITENTE, to: [para], reply_to: CORREO_SOPORTE, subject: asunto, html, text: texto, ...(cabeceras ? { headers: cabeceras } : {}) }),
     });
     if (!r.ok) console.error("[correo] Resend rechazó el envío", r.status);
     return r.ok;
@@ -84,4 +84,38 @@ export function correoPagoFallido(para: string, eventoId: string): Promise<boole
     "Patricia · Yo Soy",
   ].join("\n");
   return enviar(para, "Tu pago de Yo Soy no pasó: actualiza tu tarjeta", html, texto, `pago-fallido-${eventoId}`);
+}
+
+const SALUDO_MOMENTO: Record<string, string> = {
+  despertar: "Antes de que empiece la prisa del día",
+  descanso: "Un respiro en medio de tu día",
+  dormir: "Antes de dormir, deja todo en sus manos",
+};
+
+/** Recordatorio diario a su momento (24): versículo del día + botón a su pausa + baja en un toque (y en la cabecera). */
+export function correoRecordatorio(
+  para: string,
+  nombre: string | null,
+  momento: string,
+  v: { cita: string; texto: string },
+  userId: string,
+  firma: string,
+  dia: string,
+): Promise<boolean> {
+  const baja = `${sitio()}/api/recordatorio/baja?u=${encodeURIComponent(userId)}&f=${encodeURIComponent(firma)}`;
+  const saludo = SALUDO_MOMENTO[momento] ?? "Tu momento con Dios";
+  const html = plantilla(
+    `${nombre ? `${escaparHtml(nombre)}, tu` : "Tu"} pausa de hoy te espera`,
+    [
+      `${saludo}: 3 minutos para ti y para Dios.`,
+      `<span style="display:block;border-left:3px solid #C8873F;padding-left:12px;font-family:Georgia,serif;font-size:18px">«${escaparHtml(v.texto)}»<br><span style="font-size:13px;color:#8F5822">${escaparHtml(v.cita)} · Reina-Valera 1909</span></span>`,
+    ],
+    { texto: "Hacer mi pausa", url: `${sitio()}/app/orar` },
+    `¿Prefieres no recibir este recordatorio? <a href="${baja}" style="color:#8F5822">Desactívalo aquí</a> (también desde Yo › Tu pausa).`,
+  );
+  const texto = [`${saludo}: 3 minutos para ti y para Dios.`, "", `«${v.texto}» — ${v.cita}`, "", `Haz tu pausa: ${sitio()}/app/orar`, "", `Desactivar este recordatorio: ${baja}`].join("\n");
+  return enviar(para, `${nombre ? `${nombre}, tu` : "Tu"} pausa de hoy te espera`, html, texto, `recordatorio-${userId}-${dia}`, {
+    "List-Unsubscribe": `<${baja}>`,
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+  });
 }

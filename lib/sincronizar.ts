@@ -87,6 +87,9 @@ async function sincronizarPausas(supabase: SupabaseClient, userId: string): Prom
 export async function sincronizarTodo(supabase: SupabaseClient, userId: string): Promise<void> {
   await sincronizarPerfil(supabase, userId);
   await sincronizarPausas(supabase, userId);
+  // Zona horaria del celular: el recordatorio diario llega a SU hora, no a la del servidor.
+  const zona = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (zona) await supabase.from("perfiles").update({ zona }).eq("user_id", userId);
   localStorage.removeItem(CLAVE_ACCESO_VIEJA); // restos de la versión anterior: ya no da acceso a nada
   window.dispatchEvent(new Event("yosoy:progreso"));
 }
