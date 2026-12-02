@@ -4,7 +4,7 @@
 // Después, cada cambio local se sube al momento. El user_id lo pone RLS: la política solo acepta el propio.
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { guardarRespuestas, leerRespuestas, type Animo, type Experiencia, type Momento, type Peso } from "./onboarding";
+import { guardarRespuestas, leerRespuestas, respuestasPorSubir, respuestasSubidas, type Animo, type Experiencia, type Momento, type Peso } from "./onboarding";
 import { leerPausas, reemplazarPausas, type Pausa } from "./progreso";
 
 interface FilaPerfil {
@@ -29,7 +29,25 @@ const CLAVE_ACCESO_VIEJA = "yosoy:acceso";
 async function sincronizarPerfil(supabase: SupabaseClient, userId: string): Promise<void> {
   const { data, error } = await supabase.from("perfiles").select("nombre, animo, animo_otro, pesos, experiencia, momento, dias, fondo").maybeSingle<FilaPerfil>();
   if (error) throw error;
+  const r = leerRespuestas();
+  const fila = {
+    nombre: (r?.nombre ?? "").slice(0, 40),
+    animo: r?.animo ?? null,
+    animo_otro: r?.animoOtro?.slice(0, 80) ?? null,
+    pesos: r?.pesos ?? [],
+    experiencia: r?.experiencia ?? null,
+    momento: r?.momento ?? null,
+    dias: r?.dias ?? 7,
+    fondo: r?.fondo ?? false,
+  };
   if (data) {
+    // Lo que acaba de responder en ESTE celular (o una cuenta que aún no tenía respuestas) se sube; si no, manda la cuenta.
+    if (r?.animo && r.momento && (respuestasPorSubir() || !data.animo || !data.momento)) {
+      const { error: e1 } = await supabase.from("perfiles").update(fila).eq("user_id", userId);
+      if (e1) throw e1;
+      respuestasSubidas();
+      return;
+    }
     if (data.animo && data.momento) {
       guardarRespuestas({
         nombre: data.nombre,
@@ -44,19 +62,9 @@ async function sincronizarPerfil(supabase: SupabaseClient, userId: string): Prom
     }
     return;
   }
-  const r = leerRespuestas();
-  const { error: e2 } = await supabase.from("perfiles").insert({
-    user_id: userId,
-    nombre: (r?.nombre ?? "").slice(0, 40),
-    animo: r?.animo ?? null,
-    animo_otro: r?.animoOtro?.slice(0, 80) ?? null,
-    pesos: r?.pesos ?? [],
-    experiencia: r?.experiencia ?? null,
-    momento: r?.momento ?? null,
-    dias: r?.dias ?? 7,
-    fondo: r?.fondo ?? false,
-  });
+  const { error: e2 } = await supabase.from("perfiles").insert({ user_id: userId, ...fila });
   if (e2) throw e2;
+  respuestasSubidas();
 }
 
 async function sincronizarPausas(supabase: SupabaseClient, userId: string): Promise<void> {

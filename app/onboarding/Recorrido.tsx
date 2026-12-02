@@ -178,7 +178,7 @@ export function Recorrido() {
       momento,
       dias,
       fondo,
-    });
+    }, true);
     rastrear("onboarding_completado", { total_pasos: ORDEN.length });
     router.push("/tu-pausa");
   };

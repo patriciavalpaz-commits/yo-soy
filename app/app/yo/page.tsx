@@ -23,7 +23,7 @@ import { VersiculosGuardados } from "@/components/app/VersiculosGuardados";
 import { leerFavoritos } from "@/lib/lectura";
 import { useProgreso } from "@/lib/useProgreso";
 
-const CLAVES_LOCALES = ["yosoy:onboarding", "yosoy:plan", "yosoy:pausas", "yosoy:fondo", "yosoy:biblia", "yosoy:acceso", "yosoy:lectura", "yosoy:favoritos"];
+const CLAVES_LOCALES = ["yosoy:onboarding", "yosoy:onboarding-subir", "yosoy:plan", "yosoy:pausas", "yosoy:fondo", "yosoy:biblia", "yosoy:acceso", "yosoy:lectura", "yosoy:favoritos"];
 
 export default function Yo() {
   const reduce = useReducedMotion();

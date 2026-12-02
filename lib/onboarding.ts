@@ -85,12 +85,33 @@ const CLAVE = "yosoy:onboarding";
 /** Respaldo en memoria si el navegador bloquea el almacenamiento (p. ej. modo incógnito estricto). */
 let enMemoria: RespuestasOnboarding | null = null;
 
-export function guardarRespuestas(r: RespuestasOnboarding): void {
+const CLAVE_SUBIR = "yosoy:onboarding-subir";
+
+/** Guarda las respuestas. Con porElla=true (las acaba de responder) quedan marcadas para subirse a la cuenta:
+ *  así un recorrido repetido no lo pisa la copia vieja de la cuenta en la próxima sincronización. */
+export function guardarRespuestas(r: RespuestasOnboarding, porElla = false): void {
   enMemoria = r;
   try {
     localStorage.setItem(CLAVE, JSON.stringify(r));
+    if (porElla) localStorage.setItem(CLAVE_SUBIR, "1");
   } catch (e) {
     console.warn("[onboarding] sin almacenamiento local; se usa la memoria de la pestaña", e);
+  }
+}
+
+export function respuestasPorSubir(): boolean {
+  try {
+    return localStorage.getItem(CLAVE_SUBIR) === "1";
+  } catch {
+    return false; // sin almacenamiento no hay nada pendiente que subir
+  }
+}
+
+export function respuestasSubidas(): void {
+  try {
+    localStorage.removeItem(CLAVE_SUBIR);
+  } catch (e) {
+    console.warn("[onboarding] no se pudo limpiar la marca de subida", e);
   }
 }
 
