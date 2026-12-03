@@ -7,6 +7,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { oracionBase, REFLEXIONES } from "@/lib/pausa/contenido";
 import { ANIMO_CORTO } from "@/lib/contenido";
 import { MOMENTOS, PESO_EN_FRASE, VERSICULOS, type Animo, type Momento, type Peso } from "@/lib/onboarding";
 
@@ -19,7 +20,7 @@ const TOPE_MES = () => Number(process.env.IA_TOPE_MES ?? 20000);
 const TOPE_POR_CLIENTA_DIA = 3;
 
 const Respuesta = z.object({
-  oracion: z.array(z.string()).min(2).max(3),
+  oracion: z.array(z.string()),
   reflexion: z.string(),
 });
 
@@ -48,14 +49,32 @@ function limpio(t: string, max: number): string {
   return t.replace(/[<>{}]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
 }
 
+/** Ajusta la forma sin tocar el sentido: si "Amén." vino como párrafo suelto, se une al anterior; se quitan vacíos. */
+export function normalizarOracion(r: OracionIa): OracionIa {
+  const parrafos = r.oracion.map((p) => p.replace(/\s+/g, " ").trim()).filter(Boolean);
+  const ultimo = parrafos[parrafos.length - 1];
+  if (parrafos.length > 1 && ultimo && /^Amén[.!]?$/i.test(ultimo)) {
+    parrafos.pop();
+    parrafos[parrafos.length - 1] = `${parrafos[parrafos.length - 1].replace(/[.\s]*$/, "")}. Amén.`;
+  }
+  return { oracion: parrafos, reflexion: r.reflexion.replace(/\s+/g, " ").trim() };
+}
+
+/** Por qué una respuesta no se usa (null = se puede usar). Solo el motivo va al registro, nunca el texto. */
+export function motivoInvalida(r: OracionIa): string | null {
+  const prohibido = (t: string) => /https?:|www\.|[<>{}]/i.test(t);
+  if (r.oracion.length < 1 || r.oracion.length > 4) return `párrafos: ${r.oracion.length}`;
+  if (r.oracion.some((p) => p.length < 15 || p.length > 500)) return "largo de un párrafo";
+  if (r.oracion.join(" ").length > 1200) return "oración muy larga";
+  if (r.oracion.some(prohibido) || prohibido(r.reflexion)) return "enlace o etiqueta";
+  if (!/Amén[.!]?$/i.test(r.oracion[r.oracion.length - 1])) return "no termina en Amén";
+  if (r.reflexion.length < 15 || r.reflexion.length > 400) return `largo de la reflexión: ${r.reflexion.length}`;
+  return null;
+}
+
 /** Lo que vuelve de la IA solo se usa si pasa estas reglas (una respuesta rara nunca llega a la clienta). */
 export function oracionValida(r: OracionIa): boolean {
-  const ok = (t: string, min: number, max: number) => t.length >= min && t.length <= max && !/https?:|www\.|[<>{}]/i.test(t);
-  if (r.oracion.length < 2 || r.oracion.length > 3) return false;
-  if (!r.oracion.every((p) => ok(p, 30, 420))) return false;
-  if (r.oracion.join(" ").length > 1100) return false;
-  if (!/Amén\.?$/.test(r.oracion[r.oracion.length - 1].trim())) return false;
-  return ok(r.reflexion, 20, 320);
+  return motivoInvalida(r) === null;
 }
 
 function diaEn(zona: string | null): string {
@@ -139,12 +158,13 @@ export async function oracionDelDia(userId: string, animo: Animo, peso: Peso, mo
       console.warn("[ia] respuesta incompleta o rechazada", r.stop_reason);
       return null;
     }
-    const resultado: OracionIa = {
-      oracion: r.parsed_output.oracion.map((p) => p.trim()),
-      reflexion: r.parsed_output.reflexion.trim(),
-    };
-    if (!oracionValida(resultado)) {
-      console.warn("[ia] la oración no pasó las reglas: se usa la de siempre");
+    const resultado = normalizarOracion(r.parsed_output);
+    const motivo = motivoInvalida(resultado);
+    if (motivo) {
+      console.warn(`[ia] la oración no pasó las reglas (${motivo}): se usa la de siempre`);
+      // Anti-bucle (48): ese día y ese ánimo quedan con la oración de siempre; no se vuelve a pagar en cada apertura.
+      const respaldo = { oracion: oracionBase({ animo, pesos: [pesoFinal], momento: perfil?.momento ?? momento }), reflexion: REFLEXIONES[animo] };
+      await admin.from("oraciones_ia").upsert({ user_id: userId, fecha: dia, animo, ...respaldo, modelo: "respaldo" });
       return null;
     }
     const { error: eGuardar } = await admin.from("oraciones_ia").upsert({ user_id: userId, fecha: dia, animo, ...resultado, modelo: MODELO() });
