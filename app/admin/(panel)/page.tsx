@@ -50,7 +50,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
       <PrimeraVenta hayVentas={!nuncaVendio} />
 
       <Aparece>
-        <section className="relative z-10 overflow-hidden rounded-[var(--radius-card)] p-6 text-[var(--on-accent)] shadow-[var(--shadow-2)] [background:var(--cta-bg)] md:p-8">
+        <section className="relative z-10 overflow-hidden rounded-[var(--radius-card)] p-6 text-[var(--on-accent)] shadow-[var(--shadow-2)] [background:var(--cta-cobre)] md:p-8">
           {/* Dispositivo de la ficha: el amanecer que sube detrás (mismo sol de la pantalla de bloqueo de la app). */}
           <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24" style={{ background: "linear-gradient(0deg, color-mix(in oklab, var(--sunset-3) 45%, transparent), transparent)" }} />
           <span

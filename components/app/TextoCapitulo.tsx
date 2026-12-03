@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Copy, Heart, Share2, Type, X } from "lucide-react";
 import { alternarFavorito, guardarPreferencias, leerFavoritos, leerPreferencias, TAMANOS, type Modo, type Tamano } from "@/lib/lectura";
+import { compartirVersiculo } from "@/lib/compartir";
 
 const MODOS: Record<Modo, { etiqueta: string; caja: string; texto: string }> = {
   claro: { etiqueta: "Claro", caja: "bg-[var(--surface)]", texto: "text-[var(--text-primary)]" },
@@ -54,13 +55,9 @@ export function TextoCapitulo({ codigo, nombre, capitulo, versiculos }: { codigo
     }
   };
   const compartir = async (v: number) => {
-    if (navigator.share) {
-      try {
-        await navigator.share({ text: textoCompartir(v) });
-      } catch (e) {
-        if ((e as DOMException).name !== "AbortError") console.warn("[biblia] no se pudo compartir", e);
-      }
-    } else await copiar(v);
+    const r = await compartirVersiculo(citaDe(v), versiculos[v - 1]);
+    if (r === "copiado") setAviso("Versículo copiado");
+    else if (r === "fallo") setAviso("No pudimos compartirlo. Inténtalo otra vez.");
   };
 
   const modo = MODOS[pref.modo];

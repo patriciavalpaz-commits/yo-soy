@@ -119,7 +119,7 @@ export function ActivarCodigo() {
           type="submit"
           disabled={!alta || verificando}
           aria-busy={verificando}
-          className="mt-4 flex h-14 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] text-base font-semibold text-[var(--on-accent)] [background:var(--cta-bg)] disabled:opacity-60"
+          className="mt-4 flex h-14 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] text-base font-semibold text-[var(--on-accent)] [background:var(--cta-cobre)] disabled:opacity-60"
         >
           {verificando ? <LoaderCircle size={20} className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> : null}
           {verificando ? "Comprobando…" : "Activar y entrar al panel"}

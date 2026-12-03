@@ -31,7 +31,7 @@ export function BarraProgreso({ porcentaje, onAtras }: { porcentaje: number; onA
       >
         <motion.div
           className="h-full rounded-full"
-          style={{ background: "linear-gradient(90deg, var(--accent-soft), var(--accent))" }}
+          style={{ background: "var(--cta-bg)" }}
           initial={false}
           animate={{ width: `${porcentaje}%` }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
@@ -88,8 +88,8 @@ export function ChipOpcion({
       onClick={onClick}
       className={`flex min-h-16 w-full items-center gap-3 rounded-[var(--radius-button)] px-4 py-3 text-left transition-colors duration-150 [touch-action:manipulation] ${
         seleccionado
-          ? "border-2 border-[var(--accent)] bg-[color-mix(in_oklab,var(--accent-2)_16%,var(--surface))] shadow-[var(--relieve-crema)]"
-          : "relieve-crema border border-transparent"
+          ? "border-2 border-[var(--ambar)] bg-[var(--ambar-claro)] shadow-sm"
+          : "border border-[var(--borde-suave)] bg-[var(--surface)] shadow-[var(--shadow-1)]"
       }`}
     >
       {icono && (
@@ -104,13 +104,13 @@ export function ChipOpcion({
       <span
         aria-hidden="true"
         className={`flex size-6 shrink-0 items-center justify-center ${multiple ? "rounded-md" : "rounded-full"} ${
-          seleccionado ? "" : "border-2 border-[color-mix(in_oklab,var(--text-primary)_18%,transparent)]"
+          seleccionado ? "" : "border-2 border-[color-mix(in_oklab,var(--text-primary)_40%,transparent)]"
         }`}
-        style={seleccionado ? { background: "linear-gradient(180deg, var(--accent-soft), var(--accent))" } : undefined}
+        style={seleccionado ? { background: "var(--ambar)" } : undefined}
       >
         {seleccionado && (
           <motion.span initial={reduce ? false : { scale: 0.5 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 25 }}>
-            <Check size={14} strokeWidth={3.4} color="var(--on-accent)" />
+            <Check size={14} strokeWidth={3.4} color="var(--on-cta)" />
           </motion.span>
         )}
       </span>
@@ -135,7 +135,7 @@ export function BotonPrincipal({
       onClick={onClick}
       disabled={deshabilitado}
       whileTap={deshabilitado ? undefined : { scale: 0.97 }}
-      className="flex h-14 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] text-base font-semibold text-[var(--on-accent)] shadow-[var(--relieve-cta)] transition-[opacity,transform] duration-200 [background:var(--cta-bg)] active:translate-y-0.5 [touch-action:manipulation] disabled:opacity-60 disabled:shadow-none"
+      className="flex h-14 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] text-base font-semibold text-[var(--on-cta)] shadow-[var(--relieve-cta)] transition-[opacity,transform] duration-200 [background:var(--cta-bg)] active:translate-y-0.5 [touch-action:manipulation] disabled:opacity-60 disabled:shadow-none"
     >
       {children}
     </motion.button>

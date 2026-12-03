@@ -238,7 +238,7 @@ export function CtaButton({
       onClick={alTocar}
       aria-busy={pendiente}
       data-cta=""
-      className={`inline-flex items-center justify-center rounded-[var(--radius-button)] [background:var(--cta-bg)] px-8 text-[17px] font-semibold text-[var(--on-accent)] shadow-[var(--relieve-cta)] transition-[filter,transform] duration-150 hover:brightness-105 active:translate-y-0.5 [touch-action:manipulation] ${
+      className={`inline-flex items-center justify-center rounded-[var(--radius-button)] [background:var(--cta-bg)] px-8 text-[17px] font-semibold text-[var(--on-cta)] shadow-[var(--relieve-cta)] transition-[filter,transform] duration-150 hover:brightness-105 active:translate-y-0.5 [touch-action:manipulation] ${
         alto === 56 ? 'h-14' : 'h-[52px]'
       } ${fullMobile ? 'w-full sm:w-auto' : ''}`}
     >
@@ -334,7 +334,7 @@ export function StickyCtaMobile({
             href={destino}
             onClick={alTocar}
             aria-busy={pendiente}
-            className="flex h-12 w-full items-center justify-center rounded-[var(--radius-button)] [background:var(--cta-bg)] text-[16px] font-semibold text-[var(--on-accent)] shadow-[var(--relieve-cta)] [touch-action:manipulation] active:translate-y-0.5"
+            className="flex h-12 w-full items-center justify-center rounded-[var(--radius-button)] [background:var(--cta-bg)] text-[16px] font-semibold text-[var(--on-cta)] shadow-[var(--relieve-cta)] [touch-action:manipulation] active:translate-y-0.5"
           >
             {pendiente && <Esperando />}
             {ofertaVista ? labelComercial : labelPre}

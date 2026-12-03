@@ -456,6 +456,7 @@ export function Recorrido() {
                 fondo ? "Preparando tu fondo del día" : "Dejando lista tu Biblia, gratis siempre",
               ]}
               cita={VERSICULOS[animo ?? "otra"].cita}
+              nocturna={momento === "dormir"}
               onListo={terminar}
             />
           </Paso>
@@ -530,11 +531,12 @@ function Bienvenida({ onEmpezar }: { onEmpezar: () => void }) {
       {/* Datos VERDADEROS (nunca calificaciones o cifras inventadas) sobre una superficie hundida con borde degradé. */}
       <motion.ul
         {...entra(0)}
-        className="relative z-10 -mt-8 mx-auto flex items-center justify-center gap-4 rounded-[var(--radius-bloque)] px-4 py-2 text-[var(--on-noche)] shadow-[0_10px_18px_-12px_rgb(43_29_18/0.6)] [--accent:var(--oro-luz)] [--text-secondary:color-mix(in_oklab,var(--on-noche)_78%,transparent)]"
+        className="relative z-10 -mt-8 mx-auto flex origin-top scale-95 items-center justify-center gap-4 rounded-[var(--radius-bloque)] px-4 py-2 text-[var(--text-primary)] shadow-[var(--shadow-1)] backdrop-blur-sm"
         style={{
-          border: "1px solid transparent",
+          // Hairline degradé (ancla de conversión): ámbar → tostado de la marca → ámbar, sobre marfil al 90%.
+          border: "1.5px solid transparent",
           background:
-            "var(--bloque-noche) padding-box, linear-gradient(120deg, var(--oro-luz), color-mix(in oklab, var(--oro-luz) 20%, transparent) 50%, var(--oro-luz)) border-box",
+            "linear-gradient(color-mix(in oklab, var(--surface) 90%, transparent), color-mix(in oklab, var(--surface) 90%, transparent)) padding-box, linear-gradient(120deg, var(--ambar), var(--accent-2) 50%, var(--ambar)) border-box",
         }}
         aria-label="Lo que incluye Yo Soy"
       >
@@ -744,7 +746,7 @@ function SelectorDias({
 }
 
 /** "Preparando tu pausa" — 50 §B: anillo + líneas con las respuestas reales, ~5 s, sin spinner. */
-function Preparando({ lineas, cita, onListo }: { lineas: string[]; cita: string; onListo: () => void }) {
+function Preparando({ lineas, cita, nocturna, onListo }: { lineas: string[]; cita: string; nocturna: boolean; onListo: () => void }) {
   const reduce = useReducedMotion();
   const [hechas, setHechas] = useState(0);
   const listoRef = useRef(onListo);
@@ -753,9 +755,10 @@ function Preparando({ lineas, cita, onListo }: { lineas: string[]; cita: string;
   }, [onListo]);
 
   useEffect(() => {
-    const tiempos = [1100, 2300, 3400, 4500];
+    // Rápida (2.5 s): suficiente para ver el resumen de sus respuestas sin hacerla esperar.
+    const tiempos = [450, 1000, 1550, 2100];
     const timers = tiempos.map((t, i) => window.setTimeout(() => setHechas(i + 1), t));
-    const fin = window.setTimeout(() => listoRef.current(), 5000);
+    const fin = window.setTimeout(() => listoRef.current(), 2500);
     return () => {
       timers.forEach(window.clearTimeout);
       window.clearTimeout(fin);
@@ -781,7 +784,7 @@ function Preparando({ lineas, cita, onListo }: { lineas: string[]; cita: string;
             cy="60"
             r="52"
             fill="none"
-            stroke="var(--accent-2)"
+            stroke="var(--ambar)"
             strokeWidth="9"
             strokeLinecap="round"
             strokeDasharray={circ}
@@ -794,7 +797,9 @@ function Preparando({ lineas, cita, onListo }: { lineas: string[]; cita: string;
           <motion.span aria-label={`${porcentaje}%`}>{texto}</motion.span>
         </span>
       </div>
-      <h1 className="mt-8 text-center text-2xl font-semibold [font-family:var(--font-display)]">Preparando tu pausa…</h1>
+      <h1 className="mt-8 text-balance text-center text-2xl font-semibold [font-family:var(--font-display)]">
+        Preparando tu pausa {nocturna ? "nocturna " : ""}personalizada según cómo te sientes hoy…
+      </h1>
       <ul className="mt-8 flex w-full flex-col gap-4" aria-live="polite">
         {lineas.map((l, i) => {
           const estado = i < hechas ? "hecha" : i === hechas ? "activa" : "pendiente";

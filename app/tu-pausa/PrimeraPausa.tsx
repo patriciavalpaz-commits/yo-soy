@@ -56,7 +56,7 @@ export function PrimeraPausa() {
         </p>
         <Link
           href="/onboarding"
-          className="mt-8 flex h-14 items-center justify-center rounded-[var(--radius-button)] text-base font-semibold text-[var(--on-accent)] [background:var(--cta-bg)]"
+          className="mt-8 flex h-14 items-center justify-center rounded-[var(--radius-button)] text-base font-semibold text-[var(--on-cta)] shadow-[var(--relieve-cta)] [background:var(--cta-bg)]"
         >
           Preparar mi primera pausa
         </Link>
@@ -230,7 +230,7 @@ export function PrimeraPausa() {
             <EnlaceVivo
               href="/planes"
               whileTap={{ scale: 0.97 }}
-              className="flex h-14 items-center justify-center rounded-[var(--radius-button)] text-base font-semibold text-[var(--on-accent)] shadow-[0_10px_24px_-8px_color-mix(in_oklab,var(--accent)_60%,transparent)] [background:var(--cta-bg)]"
+              className="flex h-14 items-center justify-center rounded-[var(--radius-button)] text-base font-semibold text-[var(--on-cta)] shadow-[var(--relieve-cta)] [background:var(--cta-bg)]"
             >
               Seguir con mi pausa cada día
             </EnlaceVivo>

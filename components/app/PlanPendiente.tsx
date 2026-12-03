@@ -36,7 +36,7 @@ export function PlanPendiente() {
       href={destino.url}
       onClick={() => rastrear("checkout_iniciado", { plan_elegido: destino.plan })}
       whileTap={{ scale: 0.97 }}
-      className="mt-4 flex items-center gap-3 rounded-[var(--radius-card)] p-4 text-[var(--on-accent)] shadow-[var(--shadow-2)] [background:var(--cta-bg)]"
+      className="mt-4 flex items-center gap-3 rounded-[var(--radius-card)] p-4 text-[var(--on-cta)] shadow-[var(--shadow-2)] [background:var(--cta-bg)]"
     >
       <Sparkles size={22} className="shrink-0" aria-hidden="true" />
       <span className="flex-1 text-sm leading-snug">

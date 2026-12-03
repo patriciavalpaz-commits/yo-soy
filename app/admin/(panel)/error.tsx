@@ -13,7 +13,7 @@ export default function ErrorPanel({ error, reset }: { error: Error & { digest?:
     <div className="rounded-[var(--radius-card)] bg-[var(--surface)] p-6 shadow-[var(--shadow-1)]">
       <h1 className="text-2xl font-semibold [font-family:var(--font-display)]">No pudimos cargar tus números</h1>
       <p className="mt-2 text-[var(--text-secondary)]">Puede ser la conexión o una falla momentánea del servidor. Tus datos están a salvo.</p>
-      <button type="button" onClick={reset} className="mt-4 min-h-11 rounded-[var(--radius-button)] px-5 font-semibold text-[var(--on-accent)] [background:var(--cta-bg)]">
+      <button type="button" onClick={reset} className="mt-4 min-h-11 rounded-[var(--radius-button)] px-5 font-semibold text-[var(--on-accent)] [background:var(--cta-cobre)]">
         Volver a intentar
       </button>
     </div>

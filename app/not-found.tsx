@@ -17,7 +17,7 @@ export default function NoEncontrada() {
     >
       <Link
         href="/app"
-        className="flex h-14 w-full items-center justify-center rounded-[var(--radius-button)] text-base font-semibold text-[var(--on-accent)] shadow-[0_10px_24px_-8px_color-mix(in_oklab,var(--accent)_60%,transparent)] [background:var(--cta-bg)] active:scale-[0.97]"
+        className="flex h-14 w-full items-center justify-center rounded-[var(--radius-button)] text-base font-semibold text-[var(--on-cta)] shadow-[var(--relieve-cta)] [background:var(--cta-bg)] active:scale-[0.97]"
       >
         Ir a mi pausa de hoy
       </Link>

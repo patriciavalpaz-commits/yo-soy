@@ -91,7 +91,7 @@ function Capitulo({ codigo, n, pos }: { codigo: string; n: number; pos: number }
         {siguiente && (
           <Link
             href={`/app/biblia/${siguiente.codigo}/${siguiente.n}`}
-            className="flex min-h-14 items-center justify-end gap-2 rounded-[var(--radius-button)] px-3 text-sm font-semibold text-[var(--on-accent)] [background:var(--cta-bg)]"
+            className="flex min-h-14 items-center justify-end gap-2 rounded-[var(--radius-button)] px-3 text-sm font-semibold text-[var(--on-cta)] [background:var(--cta-bg)]"
           >
             <span className="truncate">{siguiente.nombre} {siguiente.n}</span>
             <ChevronRight size={18} className="shrink-0" aria-hidden="true" />

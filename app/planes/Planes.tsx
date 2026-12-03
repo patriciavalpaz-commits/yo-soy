@@ -10,19 +10,19 @@ import { rastrear } from "@/lib/analitica";
 import { useEnCliente } from "@/lib/useEnCliente";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CifraAnimada } from "@/components/landing/CifraAnimada";
 import { Bell, Check, LoaderCircle, Lock, Repeat, ShieldCheck, X } from "lucide-react";
 import { Resalta } from "@/components/onboarding/piezas";
 import { Logo } from "@/components/app/Logo";
 import Image from "next/image";
-import { TOTAL_PREGUNTAS, VERSICULOS, leerRespuestas, type Momento } from "@/lib/onboarding";
+import { TOTAL_PREGUNTAS, leerRespuestas, type Momento } from "@/lib/onboarding";
 
 type Plan = "anual" | "mensual";
 
 const PLANES = {
-  anual: { mes: "$2.08", total: "$24.99", cta: "Empezar mis 7 días gratis" },
-  mensual: { mes: "$3.99", total: "$3.99", cta: "Empezar con el mensual" },
+  anual: { mes: "$2.08", total: "$24.99", cta: "Comenzar mis 7 días gratis" },
+  mensual: { mes: "$3.99", total: "$3.99", cta: "Empezar mi mes por $3.99" },
 } as const;
 
 function planGuardado(): Plan | null {
@@ -75,9 +75,10 @@ export function Planes() {
   const renovacion = dia === 0 ? "Cada mes" : dia > 28 ? "El último día de cada mes" : `El ${dia} de cada mes`;
   const plan: Plan = planElegido ?? (enCliente ? planGuardado() : null) ?? "anual";
   const respuestas = enCliente ? leerRespuestas() : null;
+  // La hora de la miniatura coincide con SU momento (dormir: noche; despertar: mañana; descanso: mediodía).
+  const horaMomento = { dormir: "10:30", despertar: "6:30", descanso: "1:00" }[respuestas?.momento ?? "dormir"];
   const nombre = respuestas?.nombre ?? "";
   const titulo = TITULO_POR_MOMENTO[respuestas?.momento ?? "dormir"];
-  const cita = VERSICULOS[respuestas?.animo ?? "otra"].cita;
   const fechas = enCliente ? { aviso: fechaCorta(5), cobro: fechaCorta(7) } : { aviso: "", cobro: "" };
 
   const destino = `/entrar?plan=${plan}`;
@@ -87,18 +88,18 @@ export function Planes() {
       : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.4, delay: 0.07 * i, ease: [0.16, 1, 0.3, 1] as const } };
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-4">
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(80% 35% at 50% 0%, color-mix(in oklab, var(--accent-2) 22%, transparent), transparent 70%), var(--bg)",
+            "var(--bg)",
         }}
       />
 
       {/* BLOQUE NOCHE (evolución Noche y oro, FICHA-ARTE 2026-12-02): cierre, titular y su fondo del día */}
-      <div className="bloque-noche -mx-6 rounded-b-[var(--radius-noche)] px-6 pb-20 [--accent:var(--oro-luz)] [--text-secondary:color-mix(in_oklab,var(--on-noche)_78%,transparent)] [--text-primary:var(--on-noche)]">
+      <div className="-mx-6 rounded-b-[var(--radius-noche)] px-6 pb-16 text-[var(--on-noche)] bloque-noche [--accent:var(--oro-luz)] [--text-secondary:color-mix(in_oklab,var(--on-noche)_78%,transparent)] [--text-primary:var(--on-noche)]">
       {/* (1) Cierre visible + marca con regreso a la página de ventas */}
       <div className="flex items-center justify-between pt-2">
         <button
@@ -121,18 +122,20 @@ export function Planes() {
           {nombre ? `${nombre}, ` : ""}
           {titulo.antes} <Resalta>{titulo.resalta}</Resalta>
         </h1>
-        <p className="mt-1 text-sm text-[var(--text-secondary)]">
-          Tu Pausa Yo Soy, <strong className="font-semibold text-[var(--text-primary)]">hecha con tus {TOTAL_PREGUNTAS} respuestas</strong>
+        <p className="mt-1 text-balance text-sm text-[var(--text-secondary)]">
+          Tu pausa de 3 minutos, <strong className="font-semibold text-[var(--text-primary)]">hecha con tus {TOTAL_PREGUNTAS} respuestas</strong>
         </p>
       </motion.header>
 
       {/* Dispositivo propio: su fondo del día + qué es gratis siempre y qué deja atrás si sigue gratis */}
       <motion.div {...entrar(1)} className="mt-3 flex items-center gap-3 rounded-[var(--radius-card)] border border-[color-mix(in_oklab,var(--oro-luz)_30%,transparent)] bg-[color-mix(in_oklab,var(--on-noche)_8%,transparent)] p-2 pr-4">
-        <div className="relative h-20 w-11 shrink-0 overflow-hidden rounded-lg border-2 border-[var(--oro-luz)]">
+        <div className="relative h-20 w-12 shrink-0 -rotate-[4deg] overflow-hidden rounded-xl border-2 border-[var(--oro-luz)] shadow-[0_8px_16px_-8px_rgb(0_0_0/0.6)]">
           <Image src="/imagenes/cruz-amanecer.png" alt="Tu fondo del día" fill sizes="56px" className="object-cover" style={{ objectPosition: "71% 50%" }} />
+          {/* La hora grande hace que se lea como pantalla de bloqueo sin texto extra. */}
+          <span aria-hidden="true" className="absolute inset-x-0 top-2 text-center text-sm font-semibold tabular-nums text-[var(--on-photo)] [text-shadow:0_1px_4px_rgb(0_0_0/0.5)]">{horaMomento}</span>
         </div>
         <p className="text-pretty text-sm leading-snug text-[var(--text-secondary)]">
-          La Biblia y tu versículo del día siguen gratis. Sin plan <strong className="font-semibold text-[var(--text-primary)]">dejas atrás tu oración, tu fondo de {cita} y tu racha.</strong>
+          La Biblia y tu versículo del día siguen gratis. Sin plan <strong className="font-semibold text-[var(--text-primary)]">dejas atrás tu oración diaria y tu versículo en la pantalla de bloqueo.</strong>
         </p>
       </motion.div>
 
@@ -140,16 +143,26 @@ export function Planes() {
 
 
       {/* (4)(5) Planes: anual recomendado y pre-seleccionado */}
-      <motion.div {...entrar(2)} role="radiogroup" aria-label="Elige tu plan" className="relative z-10 -mt-16 flex flex-col gap-3">
+      <motion.div {...entrar(2)} role="radiogroup" aria-label="Elige tu plan" className="relative z-10 -mt-12 flex flex-col gap-3"
+        onKeyDown={(e) => {
+          // Grupo de opciones accesible: las flechas cambian de plan (patrón de radio del teclado).
+          if (["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+            e.preventDefault();
+            const otro = plan === "anual" ? "mensual" : "anual";
+            setPlan(otro);
+            e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=radio]")[otro === "anual" ? 0 : 1]?.focus();
+          }
+        }}>
         <TarjetaPlan
           seleccionado={plan === "anual"}
           onClick={() => setPlan("anual")}
           nombre="Anual"
           precio={PLANES.anual.mes}
           total="$24.99 al año"
-          insignia="AHORRAS $22.89 AL AÑO"
+          insignia="RECOMENDADO • AHORRA 48%"
+          destacada
         />
-        <TarjetaPlan seleccionado={plan === "mensual"} onClick={() => setPlan("mensual")} nombre="Mensual" precio={PLANES.mensual.mes} total="$47.88 al año" />
+        <TarjetaPlan seleccionado={plan === "mensual"} onClick={() => setPlan("mensual")} nombre="Mensual" precio={PLANES.mensual.mes} total="Se renueva cada mes" />
       </motion.div>
 
       {/* (3) Timeline del trial (C4) — títulos cortos con fechas reales */}
@@ -164,12 +177,12 @@ export function Planes() {
           <motion.span
             aria-hidden="true"
             className="absolute left-[11px] top-3 w-0.5 origin-top rounded-full"
-            style={{ height: "calc(100% - 28px)", background: "linear-gradient(180deg, var(--accent) 60%, color-mix(in oklab, var(--text-primary) 15%, transparent) 60%)" }}
+            style={{ height: "calc(100% - 28px)", background: "linear-gradient(180deg, var(--oliva) 60%, color-mix(in oklab, var(--text-primary) 15%, transparent) 60%)" }}
             initial={reduce ? false : { scaleY: 0 }}
             animate={{ scaleY: 1 }}
             transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
           />
-          <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · tu oración, tu fondo y tu racha" detalle="Acceso completo sin pagar nada" />
+          <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · tu oración y tu versículo de cada día" detalle="Acceso completo sin pagar nada" />
           <NodoTimeline icono={<Bell size={12} strokeWidth={2.6} color="var(--on-accent)" />} lleno titulo={`${fechas.aviso || "Día 5"} · te avisamos`} detalle="Por correo, antes del primer cobro" />
           <NodoTimeline titulo={`${fechas.cobro || "Día 7"} · primer cobro de $24.99`} detalle="Cancelas desde la app y no pagas" />
         </motion.ol>
@@ -179,8 +192,8 @@ export function Planes() {
           transition={{ duration: reduce ? 0 : 0.2 }}
           className={`relative flex flex-col gap-2 [grid-area:1/1] ${plan === "mensual" ? "" : "pointer-events-none invisible"}`}
         >
-          <span aria-hidden="true" className="absolute left-[11px] top-3 w-0.5 rounded-full" style={{ height: "calc(100% - 28px)", background: "linear-gradient(180deg, var(--accent) 50%, color-mix(in oklab, var(--text-primary) 15%, transparent) 50%)" }} />
-          <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · pagas $3.99 y entras completo" detalle="Tu oración, tu fondo y tu racha" />
+          <span aria-hidden="true" className="absolute left-[11px] top-3 w-0.5 rounded-full" style={{ height: "calc(100% - 28px)", background: "linear-gradient(180deg, var(--oliva) 50%, color-mix(in oklab, var(--text-primary) 15%, transparent) 50%)" }} />
+          <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · pagas $3.99 y entras completo" detalle="Tu oración y tu versículo de cada día" />
           <NodoTimeline icono={<Repeat size={12} strokeWidth={2.6} color="var(--on-accent)" />} lleno titulo={`${renovacion} · $3.99`} detalle="Se renueva solo cada mes" />
           <NodoTimeline titulo="Cancela cuando quieras" detalle="En Yo › Mi plan, sin preguntas" />
         </motion.ol>
@@ -205,7 +218,7 @@ export function Planes() {
                 rastrear("paywall_plan_elegido", { plan_elegido: plan });
               }
             }}
-            className="flex h-14 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] text-base font-bold text-[var(--on-accent)] shadow-[var(--relieve-cta)] [background:var(--cta-bg)] active:translate-y-0.5"
+            className="flex h-14 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] text-base font-bold text-[var(--on-cta)] shadow-[var(--relieve-cta)] [background:var(--cta-bg)] active:translate-y-0.5"
           >
             {abriendo ? (
               <>
@@ -213,7 +226,17 @@ export function Planes() {
                 Abriendo tu acceso…
               </>
             ) : (
-              PLANES[plan].cta
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={plan}
+                  initial={reduce ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={reduce ? undefined : { opacity: 0 }}
+                  transition={{ duration: 0.16 }}
+                >
+                  {PLANES[plan].cta}
+                </motion.span>
+              </AnimatePresence>
             )}
           </Link>
         </motion.span>
@@ -223,19 +246,15 @@ export function Planes() {
           </p>
         )}
         <p className="mt-2 text-center text-sm text-[var(--text-secondary)]">
-          {plan === "anual"
-            ? `Hoy no pagas nada${fechas.cobro ? ` · sin cargo hasta el ${fechas.cobro}` : ""}`
-            : "Sin permanencia · pagas $3.99 hoy"}
+          {plan === "anual" ? "Sin cobros hoy · Cancela cuando quieras" : "Sin permanencia · pagas $3.99 hoy"}
         </p>
-        <p className="mt-2 flex flex-col items-center gap-1 text-sm font-semibold text-[var(--text-secondary)]">
-          <span className="text-center text-balance">
-            <ShieldCheck size={16} color="var(--accent)" className="mr-1 inline align-[-3px]" aria-hidden="true" />
-            Garantía de Paz: reembolso total hasta 7 días después de tu primer pago
-          </span>
-          <span className="flex items-center gap-1">
-            <Lock size={16} color="var(--accent)" aria-hidden="true" />
-            Pago seguro con Hotmart
-          </span>
+        <p className="mt-1 text-balance text-center text-sm font-semibold text-[var(--text-secondary)]">
+          <ShieldCheck size={16} color="var(--oliva)" className="mr-1 inline align-[-3px]" aria-hidden="true" />
+          Garantía de Paz: reembolso total hasta 7 días tras tu primer pago
+        </p>
+        <p className="mt-1 text-center text-xs text-[var(--text-secondary)]">
+          <Lock size={12} className="mr-1 inline align-[-1px]" aria-hidden="true" />
+          Pago seguro con Hotmart
         </p>
       </motion.div>
 
@@ -265,8 +284,7 @@ function NodoTimeline({ icono, titulo, detalle, lleno = false }: { icono?: React
   return (
     <li className="relative flex gap-3">
       <span
-        className={`z-10 mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full ${lleno ? "" : "border-2 border-[var(--accent)] bg-[var(--surface)]"}`}
-        style={lleno ? { background: "linear-gradient(180deg, var(--accent-soft), var(--accent))" } : undefined}
+        className={`z-10 mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full ${lleno ? "bg-[var(--oliva)]" : "border-2 border-[var(--oliva)] bg-[var(--surface)]"}`}
       >
         {icono}
       </span>
@@ -285,6 +303,7 @@ function TarjetaPlan({
   precio,
   total,
   insignia,
+  destacada = false,
 }: {
   seleccionado: boolean;
   onClick: () => void;
@@ -292,33 +311,36 @@ function TarjetaPlan({
   precio: string;
   total: string;
   insignia?: string;
+  /** Plan recomendado: marfil con borde dorado brillante, siempre (la elección se marca con el círculo). */
+  destacada?: boolean;
 }) {
   return (
     <motion.button
       type="button"
       role="radio"
       aria-checked={seleccionado}
+      tabIndex={seleccionado ? 0 : -1}
       onClick={onClick}
       whileTap={{ scale: 0.98 }}
-      className={`relative flex w-full items-center gap-3 rounded-[var(--radius-bloque)] px-4 py-4 text-left transition-colors duration-200 ${
+      className={`relative flex w-full items-center gap-3 rounded-[var(--radius-card)] px-4 py-3 text-left transition-colors duration-200 ${
         seleccionado
-          ? "border-2 border-transparent text-[var(--text-primary)] shadow-[inset_0_1px_0_rgb(255_244_222/0.7),0_12px_20px_-14px_rgb(150_90_30/0.7)] [background:linear-gradient(150deg,var(--oro-1),var(--oro-2)_55%,var(--oro-3))_padding-box,linear-gradient(135deg,var(--noche-2),var(--oro-luz)_55%,var(--noche-2))_border-box] [--text-secondary:var(--text-primary)]"
-          : "relieve-crema border-2 border-transparent"
+          ? `border-2 bg-[var(--surface)] shadow-[0_8px_20px_-8px_rgb(245_158_11/0.35)] ${destacada ? "border-[var(--dorado-brillo)]" : "border-[var(--ambar)]"}`
+          : `border-2 bg-[var(--crema-secundaria)] ${destacada ? "border-[color-mix(in_oklab,var(--dorado-brillo)_35%,transparent)]" : "border-[var(--borde-crema)]"}`
       } ${insignia ? "mt-3" : ""}`}
     >
       {insignia && (
-        <span className="absolute -top-3 right-4 rounded-full bg-[var(--noche-2)] px-3 py-1 text-xs font-bold tracking-wide text-[var(--oro-luz)]">
+        <span className="absolute -top-3 right-4 rounded-full bg-[var(--dorado-brillo)] px-3 py-1 text-xs font-bold tracking-wide text-[var(--on-cta)]">
           {insignia}
         </span>
       )}
       <span
         aria-hidden="true"
         className={`flex size-6 shrink-0 items-center justify-center rounded-full ${seleccionado ? "" : "border-2 border-[color-mix(in_oklab,var(--text-primary)_20%,transparent)]"}`}
-        style={seleccionado ? { background: "var(--noche-2)" } : undefined}
+        style={seleccionado ? { background: "var(--ambar)" } : undefined}
       >
         {seleccionado && (
           <motion.span initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 22 }} className="flex">
-            <Check size={13} strokeWidth={3.4} color="var(--oro-luz)" />
+            <Check size={13} strokeWidth={3.4} color="var(--on-cta)" />
           </motion.span>
         )}
       </span>
@@ -327,7 +349,7 @@ function TarjetaPlan({
         <span className="block text-balance text-sm text-[var(--text-secondary)]">{total}</span>
       </span>
       <span className="text-right">
-        <span className="block text-3xl font-semibold tabular-nums [font-family:var(--font-display)]">
+        <span className="block text-2xl font-semibold tabular-nums [font-family:var(--font-display)]">
           <CifraAnimada valor={precio} duracion={0.7} />
         </span>
         <span className="block text-sm text-[var(--text-secondary)]">al mes</span>

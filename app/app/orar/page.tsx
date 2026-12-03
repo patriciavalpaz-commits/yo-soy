@@ -32,6 +32,7 @@ import {
 import { useEnCliente } from "@/lib/useEnCliente";
 import { BloqueoPlan } from "@/components/app/BloqueoPlan";
 import { Felicitacion } from "@/components/app/Felicitacion";
+import { BotonCompartir } from "@/components/app/BotonCompartir";
 import { useProgreso } from "@/lib/useProgreso";
 
 const OPCIONES: { id: Animo; Icono: typeof Sun }[] = [
@@ -246,6 +247,7 @@ export default function Orar() {
             {v.cita} · Reina-Valera 1909
           </cite>
         </blockquote>
+        <BotonCompartir cita={v.cita} texto={v.texto} />
       </motion.section>
       </div>
 

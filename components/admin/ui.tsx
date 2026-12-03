@@ -144,7 +144,7 @@ export function BotonEnlace({ href, children, claro = false }: { href: string; c
     <Link
       href={href}
       className={`flex min-h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] px-5 text-base font-semibold transition-transform duration-100 active:scale-[0.97] sm:w-auto ${
-        claro ? "bg-[var(--surface)] text-[var(--accent)]" : "text-[var(--on-accent)] [background:var(--cta-bg)]"
+        claro ? "bg-[var(--surface)] text-[var(--accent)]" : "text-[var(--on-accent)] [background:var(--cta-cobre)]"
       }`}
     >
       {children} <ArrowRight size={18} aria-hidden="true" />

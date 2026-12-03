@@ -19,12 +19,12 @@
 :root {
   /* ── SUPERFICIES (3 niveles: base / elevada / hundida) ── */
   /* Tematizado con FICHA-ARTE.md de Yo Soy — dirección "Amanecer" (aprobada 2026-11-24) */
-  --bg: #f8f1e6;              /* crema */
-  --surface: #fffaf2;         /* superficie elevada */
+  --bg: #f7f1e5;              /* fondo base cálido (ajuste 2026-12-03) */
+  --surface: #fffdf9;         /* blanco marfil elevado (ajuste 2026-12-03) */
   --surface-2: #f3e6d4;       /* hundido */
 
   /* ── TEXTO ── */
-  --text-primary: #2b1d12;
+  --text-primary: #231a14;    /* carbón cálido (ajuste 2026-12-03) */
   --text-secondary: #6e5c4a;  /* texto 2º de la ficha (#7D6A57) oscurecido para AA ≥4.5:1 en las 3 superficies */
   --text-tertiary: #6e5c4a;
 
@@ -32,8 +32,22 @@
   --accent: #8f5822;          /* tinta de acento: tostado oscurecido para texto AA (5.2:1 bg · 5.6:1 surface · 4.8:1 surface-2, medido) */
   --accent-2: #c8873f;        /* tostado claro de la ficha (degradés, anillo de racha) */
   --accent-soft: #d99b55;     /* degradés decorativos (chips, pasos hechos) */
-  /* Botón principal: degradé tostado de la ficha, oscurecido para que el texto pase AA (≥4.5:1 en todo el degradé) */
-  --cta-bg: linear-gradient(180deg, #a2642a, #8a5220);
+  /* Botón principal (2026-12-03): ámbar luminoso. El blanco sobre ámbar no llega a AA (3.2:1, medido), así que el texto
+     es carbón cálido: 8.1:1 sobre #F59E0B y 5.6:1 sobre #D97706. */
+  --ambar: #d97706;
+  --ambar-hondo: #b45309;
+  --dorado-brillo: #f59e0b;
+  --ambar-claro: #fef3c7;     /* estado elegido de las opciones */
+  --borde-suave: #e8dfd1;
+  --crema-secundaria: #f3ece0;
+  --borde-crema: #e2d6c3;
+  --oliva: #4d6b3c;           /* confianza y garantía */
+  --noche-azul: #141b29;      /* encabezado de la pantalla de planes */
+  --bloque-azul: radial-gradient(80% 60% at 100% 0%, color-mix(in oklab, var(--dorado-brillo) 22%, transparent), transparent 70%),
+    var(--noche-azul);
+  --cta-bg: linear-gradient(90deg, var(--dorado-brillo), var(--ambar));
+  --on-cta: #231a14;
+  --cta-cobre: linear-gradient(180deg, #a2642a, #8a5220); /* botón anterior: queda solo en el panel de la dueña */
   --on-accent: #fffaf2;
   --error: #b8483a;           /* semántico de la ficha: solo para errores */
   --success: #3d7450;         /* semántico (panel de la dueña): todo en orden / ganancia — AA sobre surface y bg */
@@ -73,7 +87,8 @@
   --relieve-choc: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 -4px 0 rgb(0 0 0 / 0.4), 0 12px 22px -10px rgb(43 29 18 / 0.8);
   --relieve-crema: inset 0 1px 0 rgb(255 255 255 / 1), inset 0 -3px 0 rgb(160 110 60 / 0.22), 0 8px 16px -10px rgb(120 70 30 / 0.5);
   --relieve-tile: inset 0 1px 0 rgb(255 250 240 / 0.9), inset 0 -3px 0 rgb(160 100 40 / 0.28), 0 8px 14px -8px rgb(150 90 30 / 0.6);
-  --relieve-cta: inset 0 1px 0 rgb(255 236 210 / 0.35), inset 0 -4px 0 rgb(50 25 8 / 0.38), 0 12px 22px -10px rgb(120 70 30 / 0.8);
+  /* Contorno ámbar hondo de 1.5px: el botón claro se distingue del fondo crema (≥3:1 como control). */
+  --relieve-cta: 0 0 0 1.5px #92400e, inset 0 1px 0 rgb(255 247 225 / 0.6), inset 0 -3px 0 rgb(146 64 14 / 0.3), 0 10px 22px -8px rgb(120 53 15 / 0.35);
 
   /* ── FORMA ── */
   --radius-card: 24px;
@@ -135,11 +150,12 @@ body {
 /* Tinta clara de nuevo DENTRO de un bloque noche (p. ej. la tarjeta blanca de la vista de la app en la parte de
    arriba de la página de ventas): devuelve los valores de :root que el bloque oscuro cambió. */
 .tinta-original {
-  --text-primary: #2b1d12;
+  --text-primary: #231a14;
   --text-secondary: #6e5c4a;
   --text-tertiary: #6e5c4a;
   --accent: #8f5822;
-  --cta-bg: linear-gradient(180deg, #a2642a, #8a5220);
+  --cta-bg: linear-gradient(90deg, #f59e0b, #d97706);
+  --on-cta: #231a14;
   --on-accent: #fffaf2;
   color: var(--text-primary);
 }

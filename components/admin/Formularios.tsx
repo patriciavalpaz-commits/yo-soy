@@ -32,7 +32,7 @@ export function Boton({ enviando, children, secundario = false }: { enviando: bo
       disabled={enviando}
       aria-busy={enviando}
       className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-button)] px-5 text-sm font-semibold transition-transform active:scale-[0.97] disabled:opacity-60 ${
-        secundario ? "bg-[var(--surface-2)] text-[var(--text-primary)]" : "text-[var(--on-accent)] [background:var(--cta-bg)]"
+        secundario ? "bg-[var(--surface-2)] text-[var(--text-primary)]" : "text-[var(--on-accent)] [background:var(--cta-cobre)]"
       }`}
     >
       {enviando && <LoaderCircle size={18} className="animate-spin motion-reduce:animate-none" aria-hidden="true" />}

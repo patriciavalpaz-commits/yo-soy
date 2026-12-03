@@ -173,7 +173,7 @@ export function Oferta({
                 </div>
                 <Features items={anual.features} origen="Oferta → anual" />
                 {/* Dentro del oro el botón va en chocolate con relieve: contrasta con su tarjeta (≥3:1) y sigue siendo la acción. */}
-                <div className="mt-6 [--cta-bg:linear-gradient(180deg,var(--choc-alto),var(--noche-2))] [--on-accent:var(--on-noche)]">
+                <div className="mt-6 [--cta-bg:linear-gradient(180deg,var(--choc-alto),var(--noche-2))] [--on-cta:var(--on-noche)]">
                   <CtaButton href={anual.ctaHref} fullMobile>
                     {anual.ctaLabel}
                   </CtaButton>
