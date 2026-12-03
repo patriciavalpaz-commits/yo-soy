@@ -4,8 +4,8 @@ import { FECHA_LEGAL } from "@/lib/legal";
 
 export const metadata = { title: "Cómo se escriben tus oraciones — Yo Soy" };
 
-// Verdad del producto (auditoría legal 2026-12-01): las oraciones y reflexiones son textos ESCRITOS DE ANTEMANO para cada
-// ánimo, se completan en el servidor con lo que más te pesa y tu momento del día, y NUNCA se envía nada a una IA.
+// Verdad del producto (2026-12-03): con el plan completo, la oración y la reflexión del día pueden escribirse con IA (Claude, de
+// Anthropic) a partir del versículo de su pausa; si no es posible, se usa el texto escrito de antemano para su ánimo (lib/pausa/ia.ts).
 export default function AvisoOraciones() {
   return (
     <PaginaTexto titulo="Cómo se escriben tus oraciones" actualizado={FECHA_LEGAL}>
@@ -14,10 +14,20 @@ export default function AvisoOraciones() {
         otra. Se escribieron con ayuda de herramientas de escritura, incluida la inteligencia artificial, y se revisaron una por una.
       </p>
 
-      <h2>Cómo se hace tuya</h2>
+      <h2>Tu oración única de cada día</h2>
       <p>
-        Cuando eliges cómo llegas hoy, Yo Soy toma la oración de ese ánimo y la completa con lo que más te pesa y tu momento del día. Eso pasa en
-        nuestros servidores: <strong>tus datos nunca se envían a una inteligencia artificial</strong>.
+        Con el plan completo, tu oración y tu reflexión de cada día se escriben especialmente para ti con <strong>Claude</strong>, una
+        inteligencia artificial de la empresa Anthropic. Siempre parten del versículo de tu pausa y siguen reglas firmes: hablarle a Dios con
+        sencillez, no cambiar ni inventar la Escritura y no prometer resultados.
+      </p>
+      <p>
+        Para escribirla, Claude recibe solo lo necesario: tu nombre (si nos lo diste), cómo llegas hoy, lo que más te pesa, tu momento del día y,
+        si elegiste &quot;otra cosa&quot;, las palabras que escribiste. <strong>No recibe tu correo ni tus datos de pago.</strong> Anthropic no usa
+        esa información para entrenar sus modelos.
+      </p>
+      <p>
+        Si en algún momento no es posible escribirla, recibes una oración escrita de antemano para tu forma de llegar, completada con lo que más
+        te pesa y tu momento del día. Sin plan, ves la oración escrita de antemano y nada se envía a la inteligencia artificial.
       </p>
 
       <h2>La Escritura nunca se cambia</h2>

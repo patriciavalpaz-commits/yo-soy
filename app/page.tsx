@@ -175,7 +175,7 @@ export default function PaginaDeVentas() {
           {
             pregunta: "¿Las oraciones las escribe una inteligencia artificial?",
             respuestaMarked:
-              "Están escritas de antemano y revisadas una por una para cada forma de llegar (ansiosa, cansada, lejos de Dios o en paz), siempre a partir de un versículo real. [b]La Escritura nunca se cambia[/b] y tus datos nunca se envían a una inteligencia artificial.",
+              "Con el plan, tu oración de cada día la escribe para ti Claude, una inteligencia artificial, siempre desde un versículo real. [b]La Escritura nunca se cambia[/b] y nunca recibe tu correo ni tus pagos.",
           },
           {
             pregunta: "¿Y si la descargo y la dejo de usar?",

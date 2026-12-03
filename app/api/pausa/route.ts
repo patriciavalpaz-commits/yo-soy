@@ -4,6 +4,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { accesoActual } from "@/lib/pausa/acceso";
 import { dentroDelLimite } from "@/lib/limite";
+import { oracionDelDia } from "@/lib/pausa/ia";
+import { supabaseServidor } from "@/lib/supabase/server";
 import { oracionBase, REFLEXIONES } from "@/lib/pausa/contenido";
 import type { Animo, Momento, Peso } from "@/lib/onboarding";
 
@@ -39,5 +41,11 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "no se pudo revisar" }, { status: 503, headers: SIN_CACHE });
   }
   if (acceso !== "completo") return NextResponse.json({ acceso, vistaPrevia: oracion[0] }, { headers: SIN_CACHE });
+  // Con plan: la oración ÚNICA del día escrita con IA; si no se puede, la de siempre (nunca queda sin oración).
+  const {
+    data: { user },
+  } = await (await supabaseServidor()).auth.getUser();
+  const unica = user ? await oracionDelDia(user.id, animo, peso, momento) : null;
+  if (unica) return NextResponse.json({ acceso, oracion: unica.oracion, reflexion: unica.reflexion, unica: true }, { headers: SIN_CACHE });
   return NextResponse.json({ acceso, oracion, reflexion: REFLEXIONES[animo] }, { headers: SIN_CACHE });
 }

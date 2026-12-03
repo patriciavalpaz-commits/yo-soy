@@ -77,6 +77,11 @@ export default function Privacidad() {
           <strong>Resend</strong>: envía los correos de acceso y avisos, y recibe los mensajes que nos escribes (Estados Unidos).
         </li>
         <li>
+          <strong>Anthropic</strong> (Claude): con el plan completo, escribe tu oración y tu reflexión del día. Recibe solo tu nombre, cómo
+          llegas, lo que más te pesa, tu momento del día y lo que escribiste si elegiste &quot;otra cosa&quot;; no la usa para entrenar sus
+          modelos (Estados Unidos).
+        </li>
+        <li>
           <strong>Hotmart</strong>: procesa tus pagos, tu suscripción, cancelaciones y reembolsos, bajo sus propias políticas.
         </li>
         <li>

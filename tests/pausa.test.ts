@@ -5,6 +5,9 @@ const acceso = vi.fn<() => Promise<"completo" | "gratis" | "sin_sesion">>();
 const limite = vi.fn<() => Promise<boolean>>();
 vi.mock("@/lib/pausa/acceso", () => ({ accesoActual: () => acceso() }));
 vi.mock("@/lib/limite", () => ({ dentroDelLimite: () => limite() }));
+const unica = vi.fn<() => Promise<{ oracion: string[]; reflexion: string } | null>>();
+vi.mock("@/lib/pausa/ia", () => ({ oracionDelDia: () => unica() }));
+vi.mock("@/lib/supabase/server", () => ({ supabaseServidor: async () => ({ auth: { getUser: async () => ({ data: { user: { id: "u-1" } } }) } }) }));
 
 const { GET } = await import("@/app/api/pausa/route");
 const pedir = (q: string) => GET(new NextRequest(`https://yosoycondios.com/api/pausa?${q}`));
@@ -13,6 +16,7 @@ const VALIDO = "animo=cansada&peso=trabajo&momento=dormir";
 beforeEach(() => {
   acceso.mockReset();
   limite.mockReset().mockResolvedValue(true);
+  unica.mockReset().mockResolvedValue(null);
 });
 
 describe("/api/pausa — el plan se decide en el servidor", () => {
@@ -37,6 +41,18 @@ describe("/api/pausa — el plan se decide en el servidor", () => {
     const d = await (await pedir(`${VALIDO}&modo=app`)).json();
     expect(d.oracion.length).toBeGreaterThan(1);
     expect(d.reflexion).toBeTruthy();
+  });
+  it("con plan y oración única de la IA: se entrega la única", async () => {
+    acceso.mockResolvedValue("completo");
+    unica.mockResolvedValue({ oracion: ["Señor, hoy...", "Gracias. Amén."], reflexion: "Respira." });
+    const d = await (await pedir(`${VALIDO}&modo=app`)).json();
+    expect(d.unica).toBe(true);
+    expect(d.oracion[1]).toBe("Gracias. Amén.");
+  });
+  it("sin plan nunca se pide una oración a la IA", async () => {
+    acceso.mockResolvedValue("gratis");
+    await pedir(`${VALIDO}&modo=app`);
+    expect(unica).not.toHaveBeenCalled();
   });
   it("si no se puede revisar el plan responde 503 (nunca 'no pagaste')", async () => {
     acceso.mockRejectedValue(new Error("caída"));
