@@ -39,6 +39,19 @@ export const FONDOS = [
   { id: "consuela", src: "/imagenes/jesus-consuela.jpg", nombre: "Él te consuela", posicion: "50% 50%" },
   { id: "flores", src: "/imagenes/oracion-flores.jpg", nombre: "Oración al alba", posicion: "50% 50%" },
   { id: "nudos", src: "/imagenes/jesus-desata-nudos.jpg", nombre: "Él desata tus nudos", posicion: "55% 50%" },
+  // Agregadas el 2026-12-03: hechas por la dueña con IA a partir de 12 descripciones en el estilo de la FICHA-ARTE.
+  { id: "colina", src: "/imagenes/cruz-colina.jpg", nombre: "Cruz en la colina", posicion: "50% 8%" },
+  { id: "camino", src: "/imagenes/camino-luz.jpg", nombre: "El camino de luz", posicion: "50% 25%" },
+  { id: "ventana", src: "/imagenes/biblia-ventana.jpg", nombre: "Biblia junto a la ventana", posicion: "50% 40%" },
+  { id: "contigo", src: "/imagenes/camina-contigo.jpg", nombre: "Él camina contigo", posicion: "50% 25%" },
+  { id: "pastor", src: "/imagenes/buen-pastor.jpg", nombre: "El Buen Pastor", posicion: "40% 30%" },
+  { id: "noche-oracion", src: "/imagenes/oracion-noche.jpg", nombre: "Oración de la noche", posicion: "50% 35%" },
+  { id: "quietos", src: "/imagenes/estad-quietos.jpg", nombre: "Estad quietos", posicion: "50% 40%" },
+  { id: "manos", src: "/imagenes/manos-sostienen.jpg", nombre: "Manos que sostienen", posicion: "50% 25%" },
+  { id: "faro", src: "/imagenes/faro-tormenta.jpg", nombre: "Luz en la tormenta", posicion: "50% 25%" },
+  { id: "paloma", src: "/imagenes/paloma-paz.jpg", nombre: "Paloma de paz", posicion: "50% 25%" },
+  { id: "lirios", src: "/imagenes/lirios-campo.jpg", nombre: "Los lirios del campo", posicion: "50% 55%" },
+  { id: "estrellas", src: "/imagenes/noche-manos.jpg", nombre: "Noche en sus manos", posicion: "50% 30%" },
 ] as const;
 
 /** Línea de Luz que recuerda el ánimo de ayer (la inversión de ayer cambia lo que la app dice hoy). */
