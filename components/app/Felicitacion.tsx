@@ -106,7 +106,7 @@ export function Felicitacion({ abierta, nombre, dias, onCerrar }: { abierta: boo
 
             <motion.div initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.6, ease: SUAVE }}>
               <h2 id="titulo-felicitacion" className="mt-4 text-3xl font-bold leading-tight [font-family:var(--font-display)]">
-                ¡Felicidades{nombre ? "," : ""} <span className="font-medium italic text-[var(--oro-luz)]">{nombre || "lo lograste"}</span>
+                ¡Felicidades, <span className="font-medium italic text-[var(--oro-luz)]">{nombre || "lo lograste"}</span>!
               </h2>
               <p className="mt-2 text-base leading-relaxed text-[color-mix(in_oklab,var(--on-noche)_85%,transparent)]">
                 {semana ? "Una semana más sin soltar la mano de Dios." : "Hoy le diste a Dios tus 3 minutos. Él ya estaba esperándote."}
