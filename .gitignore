@@ -42,3 +42,7 @@ next-env.d.ts
 
 # excepción: plantilla de nombres sin valores
 !.env.example
+
+# playwright
+/test-results/
+/playwright-report/

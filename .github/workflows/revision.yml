@@ -21,3 +21,8 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_SITE_URL: https://yosoycondios.com
+      # Recorrido de punta a punta, solo lectura, contra la app publicada (61 Gate 9). No crea cuentas ni compra.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e -- --project=movil
+        env:
+          E2E_BASE_URL: https://yosoycondios.com

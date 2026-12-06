@@ -185,7 +185,7 @@ export function Planes() {
           />
           <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · tu oración y tu versículo de cada día" detalle="Acceso completo sin pagar nada" />
           <NodoTimeline icono={<Bell size={12} strokeWidth={2.6} color="var(--on-accent)" />} lleno titulo={`${fechas.aviso || "Día 5"} · te avisamos`} detalle="Por correo, antes del primer cobro" />
-          <NodoTimeline titulo={`${fechas.cobro || "Día 7"} · primer cobro de $24.99`} detalle="Cancelas desde la app y no pagas" />
+          <NodoTimeline titulo={`${fechas.cobro || "Día 7"} · primer cobro de $24.99`} detalle="Cancelas antes de ese día y no pagas nada" />
         </motion.ol>
         <motion.ol
           aria-hidden={plan !== "mensual"}
@@ -196,7 +196,7 @@ export function Planes() {
           <span aria-hidden="true" className="absolute left-[11px] top-3 w-0.5 rounded-full" style={{ height: "calc(100% - 28px)", background: "linear-gradient(180deg, var(--oliva) 50%, color-mix(in oklab, var(--text-primary) 15%, transparent) 50%)" }} />
           <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · pagas $3.99 y entras completo" detalle="Tu oración y tu versículo de cada día" />
           <NodoTimeline icono={<Repeat size={12} strokeWidth={2.6} color="var(--on-accent)" />} lleno titulo={`${renovacion} · $3.99`} detalle="Se renueva solo cada mes" />
-          <NodoTimeline titulo="Cancela cuando quieras" detalle="En Yo › Mi plan, sin preguntas" />
+          <NodoTimeline titulo="Cancela cuando quieras" detalle="Te guiamos desde Yo › Mi plan, sin preguntas" />
         </motion.ol>
       </motion.section>
 

@@ -93,7 +93,7 @@ export default function Privacidad() {
         el servicio y bajo sus condiciones de seguridad.
       </p>
       <p>
-        <strong>Tus datos no se envían a ninguna inteligencia artificial.</strong> No vendemos tus datos ni los compartimos con anunciantes.
+        <strong>La única inteligencia artificial que recibe datos tuyos es Anthropic</strong>, y solo lo indicado arriba para escribir tu oración del día; no los usa para entrenar sus modelos. No vendemos tus datos ni los compartimos con anunciantes.
       </p>
 
       <h2>Cookies y almacenamiento</h2>

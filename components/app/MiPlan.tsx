@@ -76,11 +76,11 @@ function FlujoCancelar({ s, onCerrar }: { s: Suscripcion; onCerrar: () => void }
   const cobro = diaDelCobro(s);
 
   const continuar = async () => {
-    if (!motivo || guardando) return;
+    if (guardando) return;
     setGuardando(true);
     const supabase = supabaseNavegador();
     // El motivo es para aprender; si no se guarda, igual mostramos el camino para cancelar (nunca se bloquea la salida).
-    if (supabase) await guardarMotivo(supabase, motivo, detalle);
+    if (supabase && motivo) await guardarMotivo(supabase, motivo, detalle);
     setGuardando(false);
     setPaso("camino");
   };
@@ -95,7 +95,7 @@ function FlujoCancelar({ s, onCerrar }: { s: Suscripcion; onCerrar: () => void }
             <p className="text-base font-semibold">
               Antes de irte, ¿qué pasó?
             </p>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">Una sola pregunta. Nos ayuda a mejorar Yo Soy.</p>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">Opcional: si nos cuentas, nos ayuda a mejorar. Puedes seguir sin responder.</p>
             <fieldset className="mt-3">
               <legend className="sr-only">Motivo para cancelar</legend>
               <div className="flex flex-col gap-2">
@@ -138,7 +138,7 @@ function FlujoCancelar({ s, onCerrar }: { s: Suscripcion; onCerrar: () => void }
               <button
                 type="button"
                 onClick={continuar}
-                disabled={!motivo || guardando}
+                disabled={guardando}
                 aria-busy={guardando}
                 className="min-h-11 flex-1 rounded-[var(--radius-button)] bg-[var(--text-primary)] text-sm font-semibold text-[var(--bg)] disabled:opacity-50"
               >
