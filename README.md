@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yo Soy — tu pausa diaria de 3 minutos con Dios
 
-## Getting Started
+App web (Next.js App Router) que se vende por Hotmart. Producción: https://yosoycondios.com
 
-First, run the development server:
+## Arranque desde cero (clean-room)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. `npm ci`
+2. Copia `.env.example` a `.env.local` y pon los valores (nunca en el chat ni en Git).
+3. Base de datos: crea un proyecto de Supabase vacío y aplica, en orden, todos los archivos de
+   `supabase/migrations/` (`supabase db push` o el editor SQL). Incluyen tablas, RLS, funciones y el bucket privado `regalos`.
+   Después sube a mano los 4 PDF de regalo al bucket `regalos` (no viven en el repo, que es público).
+4. `npm run dev -- --port 3100`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Revisiones (las mismas que corre GitHub Actions en cada cambio)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Comando | Qué revisa |
+|---|---|
+| `npm run lint` | estilo y errores comunes |
+| `npm run typecheck` | tipos y rutas |
+| `npm test` | lógica de dinero, acceso, webhook, IA y racha (Vitest, base simulada) |
+| `npm run build` | que la app compile para producción |
+| `npm run e2e` | recorrido de punta a punta en celular y escritorio, solo lectura (Playwright) |
+| `E2E_BASE_URL=https://yosoycondios.com npm run e2e` | lo mismo contra la app publicada |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Publicación
 
-## Learn More
+GitHub `main` → Vercel (proyecto `yo-soy`) publica solo. `GET /api/version` dice qué commit está en producción.
+Preview no tiene Supabase a propósito: las vistas previas nunca tocan datos reales.
+Para volver atrás: `git revert <commit>` y `git push` (probado el 2026-12-06), o "Promote" de un deploy anterior en Vercel.
 
-To learn more about Next.js, take a look at the following resources:
+## Dónde está cada cosa
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/` pantallas y rutas (`app/api/webhooks/hotmart` crea y quita accesos; `app/api/regalos` da los PDF).
+- `lib/pausa/acceso.ts` decide en el servidor quién tiene el plan completo.
+- `lib/pausa/ia.ts` oración del día con Claude (topes de costo e interruptor `IA_ORACIONES`).
+- `docs/release/` (fuera de esta carpeta, en el proyecto) guarda la certificación de lanzamiento.
