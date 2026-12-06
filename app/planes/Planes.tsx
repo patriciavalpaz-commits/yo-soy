@@ -17,6 +17,7 @@ import { Resalta } from "@/components/onboarding/piezas";
 import { Logo } from "@/components/app/Logo";
 import Image from "next/image";
 import { TOTAL_PREGUNTAS, leerRespuestas, type Momento } from "@/lib/onboarding";
+import { REGALOS } from "@/lib/regalos";
 
 type Plan = "anual" | "mensual";
 
@@ -198,6 +199,26 @@ export function Planes() {
           <NodoTimeline titulo="Cancela cuando quieras" detalle="En Yo › Mi plan, sin preguntas" />
         </motion.ol>
       </motion.section>
+
+      {/* Regalos incluidos en ambos planes: portadas reales en abanico + qué son, en una línea. */}
+      <motion.div {...entrar(3)} className="relieve-crema mt-3 flex items-center gap-3 rounded-[var(--radius-card)] p-3">
+        <div className="flex shrink-0 pl-1" aria-hidden="true">
+          {REGALOS.map((g, i) => (
+            <Image
+              key={g.id}
+              src={g.portada}
+              alt=""
+              width={30}
+              height={39}
+              className="-ml-3 h-[39px] w-[30px] rounded-[4px] object-cover shadow-[0_2px_6px_rgba(60,35,15,.35)] ring-1 ring-[var(--surface)] first:ml-0"
+              style={{ zIndex: REGALOS.length - i }}
+            />
+          ))}
+        </div>
+        <p className="min-w-0 text-sm leading-snug">
+          <strong className="font-semibold">De regalo:</strong> tu cuaderno «30 noches en paz» y 3 PDF para orar
+        </p>
+      </motion.div>
 
       {/* (6)(7)(9) CTA + verdad del puente + garantía junto al botón */}
       <motion.div {...entrar(4)} className="mt-3">

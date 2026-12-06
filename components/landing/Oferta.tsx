@@ -10,7 +10,8 @@
 
 import type { ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { Star } from 'lucide-react';
+import Image from 'next/image';
+import { Gift, Star } from 'lucide-react';
 import { CheckCustom, CtaButton, AvisoEnvio, Esperando, Hairline, Kicker, SectionShell, useEnvio, useReveal, VIEWPORT_ONCE } from './ui';
 import { MarkedCopy, warnCopy, warnRango } from './MarkedCopy';
 import { CifraAnimada } from './CifraAnimada';
@@ -53,8 +54,38 @@ export interface OfertaProps {
     totalTachado: string;
     nota?: string;
   };
+  /** Extensión Yo Soy: PDF de regalo incluidos en el plan (se muestran con su portada real, sin valor inventado). */
+  regalos?: { titulo: string; paginas: number; portada: string }[];
   /** default 'oferta' — lo observa StickyCtaMobile. */
   id?: string;
+}
+
+function Regalos({ items }: { items: NonNullable<OfertaProps['regalos']> }) {
+  return (
+    <div className="relieve-crema mx-auto mt-8 max-w-[620px] rounded-[var(--radius-card)] p-5 md:p-6">
+      <p className="flex items-center justify-center gap-2 text-center text-[15px] font-semibold text-[var(--text-primary)]">
+        <span className="flex size-8 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--accent)_12%,transparent)]">
+          <Gift size={16} color="var(--accent)" aria-hidden="true" />
+        </span>
+        De regalo con tu plan: {items.length} PDF para imprimir
+      </p>
+      <ul className="mt-4 grid grid-cols-4 gap-3">
+        {items.map((r) => (
+          <li key={r.titulo} className="flex flex-col items-center text-center">
+            <Image
+              src={r.portada}
+              alt={`Portada de ${r.titulo}`}
+              width={132}
+              height={171}
+              className="aspect-[817/1057] w-full rounded-md object-cover shadow-[0_6px_14px_-4px_rgba(60,35,15,.45)]"
+            />
+            <span className="mt-2 text-[12px] font-semibold leading-tight text-[var(--text-primary)]">{r.titulo}</span>
+            <span className="mt-0.5 text-[11px] text-[var(--text-secondary)]">{r.paginas} págs.</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 function TrialBadge({ dias }: { dias: number }) {
@@ -106,6 +137,7 @@ export function Oferta({
   anual,
   mensual,
   stack,
+  regalos,
   id = 'oferta',
 }: OfertaProps) {
   warnCopy('Oferta → título', tituloMarked, 8);
@@ -147,6 +179,12 @@ export function Oferta({
                 <p className="mt-1 text-[16px] font-semibold text-[var(--text-primary)]">{stack.nota}</p>
               )}
             </div>
+          </motion.div>
+        )}
+
+        {regalos && regalos.length > 0 && (
+          <motion.div variants={item}>
+            <Regalos items={regalos} />
           </motion.div>
         )}
 

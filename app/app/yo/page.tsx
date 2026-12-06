@@ -9,6 +9,7 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ChevronRight } from "lucide-react";
 import { MiPlan } from "@/components/app/MiPlan";
+import { MisRegalos } from "@/components/app/MisRegalos";
 import { InterruptorRecordatorio } from "@/components/app/InterruptorRecordatorio";
 import { CORREO_SOPORTE } from "@/lib/contacto";
 import { Resalta } from "@/components/onboarding/piezas";
@@ -102,6 +103,7 @@ export default function Yo() {
 
       <motion.div {...entrar(3)}>
         <MiPlan completoLocal={completo} />
+        <MisRegalos />
       </motion.div>
 
       <motion.section {...entrar(4)} aria-label="Ajustes" className="mt-6">

@@ -1,0 +1,130 @@
+"use client";
+
+// "Mis regalos" en Yo: el cuaderno y los 3 PDF que vienen con el plan completo. La descarga la autoriza el servidor
+// (/api/regalos/[id]) con un enlace firmado de 2 minutos; sin plan se muestran como lo que trae el plan, con candado.
+
+import Link from "next/link";
+import Image from "next/image";
+import { useState } from "react";
+import { ChevronRight, Download, Gift, LoaderCircle, Lock, RotateCcw } from "lucide-react";
+import { REGALOS, type IdRegalo } from "@/lib/regalos";
+import { useAcceso } from "@/lib/useAcceso";
+
+type Descarga = { id: IdRegalo; estado: "abriendo" | "error"; mensaje?: string } | null;
+
+const MENSAJE: Record<number, string> = {
+  401: "Entra con tu correo para descargarlo.",
+  403: "Este regalo viene con el plan completo.",
+};
+
+export function MisRegalos() {
+  const { acceso, reintentar } = useAcceso();
+  const [descarga, setDescarga] = useState<Descarga>(null);
+  const completo = acceso === "completo";
+
+  const descargar = async (id: IdRegalo) => {
+    if (descarga?.estado === "abriendo") return; // evita el doble toque
+    if (!navigator.onLine) {
+      setDescarga({ id, estado: "error", mensaje: "Sin internet. Conéctate y vuelve a tocar." });
+      return;
+    }
+    setDescarga({ id, estado: "abriendo" });
+    try {
+      const r = await fetch(`/api/regalos/${id}`, { cache: "no-store" });
+      if (!r.ok) {
+        setDescarga({ id, estado: "error", mensaje: MENSAJE[r.status] ?? "No pudimos abrirlo ahora. Vuelve a tocar en un momento." });
+        return;
+      }
+      const { url } = (await r.json()) as { url: string };
+      window.location.assign(url);
+      setTimeout(() => setDescarga(null), 1500);
+    } catch {
+      setDescarga({ id, estado: "error", mensaje: "No pudimos abrirlo ahora. Revisa tu conexión y vuelve a tocar." });
+    }
+  };
+
+  if (acceso === "cargando") {
+    return <div aria-busy="true" aria-label="Cargando tus regalos" className="mt-6 h-40 animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-2)]" />;
+  }
+
+  return (
+    <section id="regalos" aria-labelledby="titulo-regalos" className="relieve-crema mt-6 scroll-mt-6 rounded-[var(--radius-card)] p-4">
+      <div className="flex items-start gap-3">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--accent)_10%,transparent)]">
+          <Gift size={20} color="var(--accent)" aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <h2 id="titulo-regalos" className="text-base font-semibold">
+            Mis regalos
+          </h2>
+          <p className="text-sm text-[var(--text-secondary)]">
+            {completo ? "Descárgalos en PDF para imprimir o llenar en tu celular." : "Tu cuaderno y 3 regalos en PDF vienen con el plan completo."}
+          </p>
+        </div>
+      </div>
+
+      {acceso === "error" && (
+        <button type="button" onClick={reintentar} className="mt-3 flex min-h-11 w-full items-center justify-between rounded-[var(--radius-button)] bg-[var(--bg)] px-4 text-sm font-semibold">
+          No pudimos revisar tu plan. Toca para reintentar <RotateCcw size={16} aria-hidden="true" />
+        </button>
+      )}
+
+      <ul className="mt-3 flex flex-col gap-2">
+        {REGALOS.map((g) => {
+          const abriendo = descarga?.id === g.id && descarga.estado === "abriendo";
+          const fallo = descarga?.id === g.id && descarga.estado === "error" ? descarga.mensaje : null;
+          const contenido = (
+            <>
+              <Image src={g.portada} alt="" width={44} height={57} className="h-[57px] w-11 shrink-0 rounded-md object-cover shadow-[0_2px_6px_rgba(60,35,15,.25)]" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold leading-snug">{g.titulo}</span>
+                <span className="block text-xs text-[var(--text-secondary)]">
+                  {g.detalle} · {g.paginas} págs.
+                </span>
+              </span>
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--bg)]">
+                {completo ? (
+                  abriendo ? (
+                    <LoaderCircle size={18} className="animate-spin motion-reduce:animate-none" color="var(--accent)" aria-hidden="true" />
+                  ) : (
+                    <Download size={18} color="var(--accent)" aria-hidden="true" />
+                  )
+                ) : (
+                  <Lock size={16} className="text-[var(--text-secondary)]" aria-hidden="true" />
+                )}
+              </span>
+            </>
+          );
+          return (
+            <li key={g.id}>
+              {completo ? (
+                <button
+                  type="button"
+                  onClick={() => descargar(g.id)}
+                  aria-busy={abriendo}
+                  aria-label={`Descargar ${g.titulo} (PDF, ${g.paginas} páginas)`}
+                  className="flex min-h-16 w-full items-center gap-3 rounded-[var(--radius-button)] bg-[var(--surface)] p-2 pr-3 text-left transition-transform active:scale-[0.98]"
+                >
+                  {contenido}
+                </button>
+              ) : (
+                <div className="flex min-h-16 items-center gap-3 rounded-[var(--radius-button)] bg-[var(--surface)] p-2 pr-3 opacity-90">{contenido}</div>
+              )}
+              {fallo && (
+                <p role="alert" className="mt-1 px-1 text-sm font-semibold text-[var(--error)]">
+                  {fallo}
+                </p>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+
+      {acceso === "gratis" && (
+        <Link href="/planes" className="mt-3 flex min-h-11 items-center justify-between rounded-[var(--radius-button)] bg-[var(--bg)] px-4 text-sm font-semibold text-[var(--accent)]">
+          Ver el plan completo <ChevronRight size={18} aria-hidden="true" />
+        </Link>
+      )}
+    </section>
+  );
+}

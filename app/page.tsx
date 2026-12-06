@@ -11,6 +11,7 @@ import { Agitacion } from "@/components/landing/Agitacion";
 import { Solucion } from "@/components/landing/Solucion";
 import { AppPorDentro } from "@/components/landing/AppPorDentro";
 import { Oferta } from "@/components/landing/Oferta";
+import { REGALOS } from "@/lib/regalos";
 import { Garantia } from "@/components/landing/Garantia";
 import { Faq } from "@/components/landing/Faq";
 import { CtaFinal } from "@/components/landing/CtaFinal";
@@ -120,6 +121,7 @@ export default function PaginaDeVentas() {
         tituloMarked="Tu paz por menos de [acento]$0.07 al día[/acento]"
         trialDias={7}
         trialSoloAnual
+        regalos={REGALOS.map((g) => ({ titulo: g.titulo, paginas: g.paginas, portada: g.portada }))}
         notaGratis={<><strong className="font-semibold text-[var(--text-primary)]">Gratis para siempre, sin plan:</strong> la Biblia Reina-Valera 1909 y tu versículo del día.</>}
         anual={{
           nombre: "Anual",
@@ -135,6 +137,7 @@ export default function PaginaDeVentas() {
             "Tu versículo del día como fondo del celular",
             "Tu pausa de 3 minutos con tu racha",
             "Te avisamos por correo antes del primer cobro",
+            "De regalo: tu cuaderno y 3 PDF para orar",
           ],
         }}
         mensual={{
@@ -142,7 +145,7 @@ export default function PaginaDeVentas() {
           precioMes: "$3.99",
           ctaLabel: "Empezar con el mensual",
           ctaHref: "/onboarding?plan=mensual",
-          features: ["Tu oración diaria, tu fondo de pantalla y tu racha", "Sin prueba gratis: pagas desde hoy", "Se renueva cada mes", "Cancelas cuando quieras, sin preguntas"],
+          features: ["Tu oración diaria, tu fondo de pantalla y tu racha", "De regalo: tu cuaderno y 3 PDF para orar", "Sin prueba gratis: pagas desde hoy", "Se renueva cada mes", "Cancelas cuando quieras, sin preguntas"],
         }}
       />
 

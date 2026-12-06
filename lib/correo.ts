@@ -4,6 +4,7 @@
 import "server-only";
 import { CORREO_SOPORTE } from "@/lib/contacto";
 import { PORTAL_HOTMART, PRECIO_ANUAL, PRECIO_MENSUAL } from "@/lib/suscripcion";
+import { REGALOS } from "@/lib/regalos";
 
 const REMITENTE = "Yo Soy <hola@yosoycondios.com>";
 const sitio = () => process.env.NEXT_PUBLIC_SITE_URL ?? "https://yosoycondios.com";
@@ -56,11 +57,25 @@ export function correoBienvenida(para: string, plan: "anual" | "mensual" | null,
       "¡Qué alegría tenerte en Yo Soy!",
       `${escaparHtml(queSigue)}`,
       "Para entrar, toca el botón y escribe <strong>este mismo correo</strong>: te llegará un enlace y un código. No necesitas contraseña.",
+      `<strong>Tus regalos te esperan dentro de la app:</strong> tu cuaderno «30 noches en paz» y 3 PDF (${REGALOS.slice(1)
+        .map((g) => `«${g.titulo}»`)
+        .join(", ")}). Los descargas en Yo › Mis regalos.`,
     ],
     { texto: "Entrar a mi pausa", url: entrar },
     "Tienes la Garantía de Paz: 7 días después de tu primer pago para pedir el reembolso total, sin preguntas. Si algo no funciona, responde a este correo.",
   );
-  const texto = ["¡Qué alegría tenerte en Yo Soy!", "", queSigue, "", `Entra con este mismo correo en: ${entrar}`, "", "Con cariño,", "Patricia · Yo Soy"].join("\n");
+  const texto = [
+    "¡Qué alegría tenerte en Yo Soy!",
+    "",
+    queSigue,
+    "",
+    `Entra con este mismo correo en: ${entrar}`,
+    "",
+    `Tus regalos (tu cuaderno «30 noches en paz» y 3 PDF) te esperan en Yo › Mis regalos: ${sitio()}/app/yo#regalos`,
+    "",
+    "Con cariño,",
+    "Patricia · Yo Soy",
+  ].join("\n");
   return enviar(para, "Bienvenida a Yo Soy: así entras a tu pausa", html, texto, `bienvenida-${eventoId}`);
 }
 
