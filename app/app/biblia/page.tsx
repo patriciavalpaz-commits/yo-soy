@@ -8,6 +8,8 @@ import { motion, useReducedMotion } from "motion/react";
 import { ChevronRight, Search } from "lucide-react";
 import { BookOpenText } from "@phosphor-icons/react";
 import { Resalta } from "@/components/onboarding/piezas";
+import { TemasHoy } from "@/components/app/TemasHoy";
+import { leerUltimoTema } from "@/lib/temas";
 import { cargarIndice, leerUltimaLectura } from "@/lib/biblia";
 import { useEnCliente } from "@/lib/useEnCliente";
 
@@ -21,6 +23,7 @@ export default function Biblia() {
       </h1>
       <p className="mt-2 text-base text-[var(--text-secondary)]">Reina-Valera 1909 · los 66 libros, sin anuncios.</p>
       </header>
+      <TemasHoy />
       {enCliente ? (
         <Suspense fallback={<Esqueleto />}>
           <Indice />
@@ -57,6 +60,8 @@ function Indice() {
 
   return (
     <>
+      {/* Con un tema reciente y sin lectura previa, "Volver a…" ya es el punto de continuar: no se ofrecen dos. */}
+      {(ultima || !leerUltimoTema()) && (
       <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
         <Link
           href={`/app/biblia/${destino.codigo}/${destino.capitulo}`}
@@ -79,6 +84,7 @@ function Indice() {
           <ChevronRight size={20} className="text-[var(--text-secondary)]" aria-hidden="true" />
         </Link>
       </motion.div>
+      )}
 
       <label className="relative mt-6 block">
         <span className="sr-only">Buscar un libro</span>

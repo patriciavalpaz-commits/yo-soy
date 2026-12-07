@@ -83,7 +83,7 @@ export function PantallaBloqueo({
       )}
 
       <div
-        className={`absolute ${compacto ? "left-3 right-14 bottom-3" : `inset-x-3 ${posicionWidget === "centro" ? "top-2/5" : "bottom-4"}`} rounded-2xl border border-[color-mix(in_oklab,var(--on-photo)_24%,transparent)] px-3 py-2 text-[var(--on-photo)] backdrop-blur-md ${aparecer ? "verso-aparece" : ""}`}
+        className={`absolute ${compacto ? "left-3 right-14 bottom-3" : `${versiculo.length > 120 ? "left-3 right-8" : "inset-x-3"} ${posicionWidget === "centro" ? "top-2/5" : "bottom-4"}`} rounded-2xl border border-[color-mix(in_oklab,var(--on-photo)_24%,transparent)] px-3 py-2 text-[var(--on-photo)] backdrop-blur-md ${aparecer ? "verso-aparece" : ""}`}
         style={{ background: "var(--glass-ink)" }}
       >
         <div className="flex items-center justify-between text-xs font-extrabold text-[var(--on-photo-accent)]">
@@ -92,7 +92,8 @@ export function PantallaBloqueo({
             <path d="M12 3v18M6 9h12" />
           </svg>
         </div>
-        <p className={`mt-1 leading-snug [font-family:var(--font-display)] text-sm`}>{versiculo}</p>
+        {/* Un versículo largo baja un paso y se recorta en la vista previa: la foto nunca queda tapada. */}
+        <p className={`mt-1 leading-snug [font-family:var(--font-display)] ${versiculo.length > 120 ? "line-clamp-3 text-xs" : "text-sm"}`}>{versiculo}</p>
       </div>
     </div>
   );

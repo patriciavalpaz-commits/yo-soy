@@ -6,7 +6,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { Check, Download } from "lucide-react";
+import { Check, ChevronLeft, Download, RotateCcw } from "lucide-react";
 import { PantallaBloqueo } from "@/components/app/PantallaBloqueo";
 import { Resalta } from "@/components/onboarding/piezas";
 import { FONDOS, versiculoDelDia, type Versiculo } from "@/lib/contenido";
@@ -15,6 +15,7 @@ import { hoyISO } from "@/lib/progreso";
 import { useEnCliente } from "@/lib/useEnCliente";
 import { useAcceso } from "@/lib/useAcceso";
 import { BloqueoPlan } from "@/components/app/BloqueoPlan";
+import { buscarTema, versiculoPorId } from "@/lib/temas";
 
 type Estado = "listo" | "creando" | "hecho" | "error";
 
@@ -105,7 +106,13 @@ export default function Fondos() {
   const elegido = seleccion ?? leerFondo();
   const fondo = fondoPorId(elegido);
   const hoy = hoyISO();
-  const v = versiculoDelDia(hoy);
+  // Desde un tema de la Biblia llega ?versiculo=CODIGO-cap-vers: ese versículo reemplaza al del día.
+  const parametros = new URLSearchParams(window.location.search);
+  const desdeTema = versiculoPorId(parametros.get("versiculo") ?? "");
+  const tema = desdeTema ? buscarTema(parametros.get("tema") ?? "") : undefined;
+  // Sin plan y llegando desde un tema: lo que necesita saber (es del plan) va arriba, no debajo de la foto.
+  const bloqueoArriba = Boolean(desdeTema) && acceso === "gratis";
+  const v = desdeTema ?? versiculoDelDia(hoy);
   const ahora = new Date();
   const fecha = ahora.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" });
   const hora = ahora.toLocaleTimeString("es", { hour: "numeric", minute: "2-digit" });
@@ -140,14 +147,43 @@ export default function Fondos() {
         Tu versículo, <Resalta>cada vez</Resalta> que miras el celular
       </motion.h1>
       <motion.p {...entrar(1)} className="mt-2 text-base text-[var(--text-secondary)]">
-        Elige una foto, descárgala y ponla como fondo de tu pantalla de bloqueo.
+        {bloqueoArriba
+          ? "Con el plan, este versículo se vuelve el fondo de tu pantalla de bloqueo."
+          : "Elige una foto, descárgala y ponla como fondo de tu pantalla de bloqueo."}
       </motion.p>
       </header>
 
-      <motion.div {...entrar(2)} className="mt-6 flex justify-center">
+      {desdeTema && (
+        <motion.div {...entrar(2)} className="mt-4 flex flex-wrap items-center justify-between gap-x-2 text-sm">
+          {tema ? (
+            <a href={`/app/biblia/tema/${tema.id}`} className="-ml-2 inline-flex min-h-11 items-center gap-1 px-2 font-semibold text-[var(--text-secondary)]">
+              <ChevronLeft size={18} aria-hidden="true" /> {tema.nombre}
+            </a>
+          ) : (
+            <span className="text-[var(--text-secondary)]">
+              Con <strong className="font-semibold text-[var(--text-primary)]">{desdeTema.cita}</strong>
+            </span>
+          )}
+          {/* Recarga completa a propósito: la página lee el versículo de la dirección al abrirse. */}
+          <a href="/app/fondos" className="inline-flex min-h-11 items-center gap-1 font-semibold text-[var(--accent)]">
+            <RotateCcw size={14} aria-hidden="true" /> Usar el versículo de hoy
+          </a>
+        </motion.div>
+      )}
+
+      {bloqueoArriba && (
+        <motion.div {...entrar(2)} className="mt-2">
+          <BloqueoPlan titulo={`Haz tu fondo con ${desdeTema?.cita}`}>
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">Así se vería en tu celular: míralo abajo con la foto que elijas.</p>
+          </BloqueoPlan>
+        </motion.div>
+      )}
+
+      <motion.div {...entrar(2)} className={`${desdeTema && !bloqueoArriba ? "mt-2" : "mt-6"} flex justify-center`}>
         <div className="w-56 rounded-[36px] border-[6px] border-[var(--text-primary)] bg-[var(--text-primary)] shadow-[var(--shadow-2)]">
           <PantallaBloqueo
             className="aspect-[9/17] rounded-[30px]"
+            sello
             fecha={fecha}
             hora={hora}
             cita={v.cita}
@@ -157,6 +193,13 @@ export default function Fondos() {
           />
         </div>
       </motion.div>
+
+      {desdeTema && desdeTema.texto.length > 120 && (
+        <motion.p {...entrar(3)} className="mx-auto mt-3 max-w-xs text-center text-sm text-[var(--text-secondary)] [font-family:var(--font-display)]">
+          <span className="mb-1 block text-xs font-bold uppercase tracking-widest text-[var(--accent)] [font-family:var(--font-body)]">{desdeTema.cita} completo</span>
+          «{desdeTema.texto}»
+        </motion.p>
+      )}
 
       <motion.fieldset {...entrar(3)} className="mt-6">
         <legend className="text-sm font-semibold">Elige tu foto</legend>
@@ -197,7 +240,7 @@ export default function Fondos() {
             </button>
           </div>
         ) : acceso === "gratis" ? (
-          <BloqueoPlan titulo="Descarga tu fondo del día">
+          bloqueoArriba ? null : <BloqueoPlan titulo={desdeTema ? "Haz tu fondo con este versículo" : "Descarga tu fondo del día"}>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">Un versículo nuevo cada mañana en tu pantalla de bloqueo, junto con tu oración diaria.</p>
           </BloqueoPlan>
         ) : (
@@ -211,7 +254,7 @@ export default function Fondos() {
           className="flex h-14 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] text-base font-semibold text-[var(--on-cta)] shadow-[var(--relieve-cta)] [background:var(--cta-bg)] disabled:opacity-70"
         >
           <Download size={20} aria-hidden="true" />
-          {estado === "creando" ? "Preparando tu fondo…" : "Descargar mi fondo de hoy"}
+          {estado === "creando" ? "Preparando tu fondo…" : desdeTema ? "Descargar mi fondo" : "Descargar mi fondo de hoy"}
         </motion.button>
         <p role="status" className="mt-3 min-h-5 text-center text-sm text-[var(--text-secondary)]">
           {estado === "hecho" && "Listo. Ábrelo en tus fotos y elige «Usar como fondo»."}
@@ -227,7 +270,7 @@ export default function Fondos() {
           <li><strong className="font-semibold text-[var(--text-primary)]">iPhone:</strong> Fotos → la imagen → compartir → Usar como fondo.</li>
           <li><strong className="font-semibold text-[var(--text-primary)]">Android:</strong> Galería → la imagen → menú → Establecer como fondo.</li>
         </ol>
-        <p className="mt-3 text-xs text-[var(--text-secondary)]">Mañana hay un versículo nuevo: vuelve por tu fondo del día.</p>
+        {!desdeTema && <p className="mt-3 text-xs text-[var(--text-secondary)]">Mañana hay un versículo nuevo: vuelve por tu fondo del día.</p>}
       </motion.section>
     </div>
   );
