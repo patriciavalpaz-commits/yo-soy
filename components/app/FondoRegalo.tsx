@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Download, Gift } from "lucide-react";
 import { BloqueoPlan } from "@/components/app/BloqueoPlan";
+import { PasosFondo } from "@/components/app/PasosFondo";
 
 export type EstadoPrueba = "cargando" | "disponible" | "usado" | "error";
 
@@ -47,6 +48,7 @@ export function FondoRegalo({
   crearImagen,
   guardarImagen,
   reintentar,
+  onListo,
 }: {
   prueba: EstadoPrueba;
   versiculoId: string;
@@ -54,6 +56,8 @@ export function FondoRegalo({
   crearImagen: (marca: boolean) => Promise<Blob>;
   guardarImagen: (blob: Blob) => Promise<"guardado" | "cancelado">;
   reintentar: () => void;
+  /** Avisa a la pantalla para celebrar en el celular de la vista previa. */
+  onListo?: () => void;
 }) {
   const [paso, setPaso] = useState<Paso>("listo");
   // Si cerró el menú de guardar después de reclamar, la imagen ya es suya: se ofrece guardarla otra vez.
@@ -62,6 +66,7 @@ export function FondoRegalo({
   const guardar = async (blob: Blob) => {
     const r = await guardarImagen(blob);
     setPaso(r === "guardado" ? "hecho" : "por-guardar");
+    if (r === "guardado") onListo?.();
   };
 
   const descargar = async () => {
@@ -87,7 +92,11 @@ export function FondoRegalo({
     } catch (e) {
       console.warn("[fondo-regalo] no se pudo descargar", e);
       // Si el pedido pudo llegar al servidor, se pregunta de nuevo antes de prometer que el regalo sigue guardado.
-      if (!reclamado) reintentar();
+      if (reclamado) {
+        setPaso("por-guardar"); // el regalo ya es suyo: solo falta guardarlo
+        return;
+      }
+      reintentar();
       setPaso("error");
     }
   };
@@ -133,8 +142,9 @@ export function FondoRegalo({
           className="rounded-[var(--radius-card)] bg-[color-mix(in_oklab,var(--success)_12%,var(--surface))] p-4 text-sm"
         >
           <strong className="block text-base font-semibold">Tu fondo de regalo ya se descargó</strong>
-          Búscalo en tus fotos y elige «Usar como fondo». Te lo explicamos abajo.
+          Ahora ponlo de fondo: son 3 toques.
         </motion.p>
+        <PasosFondo imagen={imagen} />
         <BloqueoPlan titulo="¿Te gustó? Uno nuevo cada mañana">
           <p className="mt-2 text-sm text-[var(--text-secondary)]">Con el plan, tu versículo cambia cada día, sin marca, y recibes tu oración diaria.</p>
         </BloqueoPlan>
@@ -176,7 +186,7 @@ export function FondoRegalo({
         className="mt-4 flex h-14 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] text-base font-semibold text-[var(--on-cta)] shadow-[var(--relieve-cta)] [background:var(--cta-bg)] disabled:opacity-70"
       >
         <Download size={20} aria-hidden="true" />
-        {paso === "creando" ? "Preparando tu fondo…" : "Descargar mi fondo de regalo"}
+        {paso === "creando" ? "Dibujando tu fondo…" : "Descargar mi fondo de regalo"}
       </motion.button>
       <p role="status" className="mt-2 min-h-5 text-center text-xs text-[var(--text-secondary)]">
         {paso === "error" ? <span className="text-[var(--error)]">No pudimos crearlo. Revisa tu conexión e inténtalo otra vez: tu regalo sigue guardado.</span> : "Uno por cuenta. Con el plan, uno nuevo cada día y sin marca."}

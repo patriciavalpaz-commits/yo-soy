@@ -33,12 +33,12 @@ export const TEMAS: Tema[] = [
   { id: "miedo", nombre: "Miedo", frase: "Cuando algo te asusta", imagen: "/imagenes/faro-tormenta.jpg", posicion: "50% 25%" },
   { id: "tristeza", nombre: "Tristeza", frase: "Cuando duele por dentro", imagen: "/imagenes/jesus-consuela.jpg", posicion: "50% 50%" },
   { id: "esperanza", nombre: "Esperanza", frase: "Para seguir creyendo", imagen: "/imagenes/camino-luz.jpg", posicion: "50% 25%" },
-  { id: "familia", nombre: "Familia", frase: "Por los tuyos", imagen: "/imagenes/jesus-puerta.png", posicion: "66% 50%" },
-  { id: "perdon", nombre: "Perdón", frase: "Para soltar la culpa", imagen: "/imagenes/manos-sostienen.jpg", posicion: "50% 25%" },
-  { id: "fe", nombre: "Fe", frase: "Cuando cuesta confiar", imagen: "/imagenes/cruz-colina.jpg", posicion: "50% 8%" },
+  { id: "familia", nombre: "Por mi familia", frase: "Por los que amas", imagen: "/imagenes/jesus-puerta.png", posicion: "66% 50%" },
+  { id: "perdon", nombre: "Necesito perdonar", frase: "Para soltar la culpa", imagen: "/imagenes/manos-sostienen.jpg", posicion: "50% 25%" },
+  { id: "fe", nombre: "Dudas de fe", frase: "Para cuando cuesta confiar", imagen: "/imagenes/cruz-colina.jpg", posicion: "50% 8%" },
   { id: "fortaleza", nombre: "Fortaleza", frase: "Cuando ya no puedes más", imagen: "/imagenes/cruz-amanecer.png", posicion: "71% 50%" },
-  { id: "gratitud", nombre: "Gratitud", frase: "Para dar gracias", imagen: "/imagenes/lirios-campo.jpg", posicion: "50% 55%" },
-  { id: "amor", nombre: "Amor", frase: "Para sentirte amada", imagen: "/imagenes/camina-contigo.jpg", posicion: "50% 25%" },
+  { id: "gratitud", nombre: "Agradecida", frase: "Para dar gracias", imagen: "/imagenes/lirios-campo.jpg", posicion: "50% 55%" },
+  { id: "amor", nombre: "Sentirme amada", frase: "Él te amó primero", imagen: "/imagenes/camina-contigo.jpg", posicion: "50% 25%" },
 ];
 
 const VERSICULOS = datos as Record<IdTema, VersiculoTema[]>;
@@ -79,4 +79,10 @@ export function guardadosPorTema(ids: Set<string>): Record<IdTema, number> {
   const r = {} as Record<IdTema, number>;
   for (const t of TEMAS) r[t.id] = VERSICULOS[t.id].filter((v) => ids.has(v.id)).length;
   return r;
+}
+
+/** Sin historial: qué tema sugerir según la hora (mañana Esperanza, tarde Paz, noche Descanso). */
+export function temaSugerido(hora: number): Tema {
+  const id: IdTema = hora >= 6 && hora < 12 ? "esperanza" : hora >= 12 && hora < 19 ? "paz" : "descanso";
+  return TEMAS.find((t) => t.id === id) as Tema;
 }
