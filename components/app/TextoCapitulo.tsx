@@ -2,12 +2,15 @@
 
 // Texto de un capítulo con lectura cómoda: tamaño de letra y modo (claro · sepia · noche), y al tocar un
 // versículo: guardarlo, copiarlo o compartirlo (patrón de lector bíblico — referencia Bible Path, a nuestra manera).
+// Las palabras antiguas van subrayadas con puntos; al tocar el versículo, su significado aparece en la barra de abajo
+// (no son botones propios: el versículo entero ya es el botón, y un botón dentro de otro confunde al lector de pantalla).
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Copy, Heart, Share2, Type, X } from "lucide-react";
 import { alternarFavorito, guardarPreferencias, leerFavoritos, leerPreferencias, TAMANOS, type Modo, type Tamano } from "@/lib/lectura";
 import { compartirVersiculo } from "@/lib/compartir";
+import { partirConGlosario } from "@/lib/glosario";
 
 const MODOS: Record<Modo, { etiqueta: string; caja: string; texto: string }> = {
   claro: { etiqueta: "Claro", caja: "bg-[var(--surface)]", texto: "text-[var(--text-primary)]" },
@@ -15,6 +18,27 @@ const MODOS: Record<Modo, { etiqueta: string; caja: string; texto: string }> = {
   noche: { etiqueta: "Noche", caja: "bg-[var(--text-primary)]", texto: "text-[var(--on-photo)]" },
 };
 const ETIQUETA_TAMANO: Record<Tamano, string> = { normal: "A", grande: "A+", "muy-grande": "A++" };
+
+/** Lo que significan hoy las palabras antiguas del versículo elegido (sin repetir), arriba de las acciones. */
+function Significados({ texto }: { texto: string }) {
+  const vistos = new Set<string>();
+  const lista = partirConGlosario(texto).filter((t) => {
+    const clave = t.texto.toLowerCase();
+    if (!t.significado || vistos.has(clave)) return false;
+    vistos.add(clave);
+    return true;
+  });
+  if (lista.length === 0) return null;
+  return (
+    <ul aria-label="Palabras antiguas de este versículo" className="mb-1 flex max-h-32 flex-col gap-1 overflow-y-auto border-b border-[color-mix(in_oklab,var(--on-photo)_18%,transparent)] px-2 pb-2 pt-1 text-sm">
+      {lista.map((t) => (
+        <li key={t.texto}>
+          <strong className="font-semibold text-[var(--on-photo-accent)]">«{t.texto}»</strong> quiere decir {t.significado}.
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function TextoCapitulo({ codigo, nombre, capitulo, versiculos }: { codigo: string; nombre: string; capitulo: number; versiculos: string[] }) {
   const reduce = useReducedMotion();
@@ -29,6 +53,17 @@ export function TextoCapitulo({ codigo, nombre, capitulo, versiculos }: { codigo
     const t = setTimeout(() => setAviso(""), 2200);
     return () => clearTimeout(t);
   }, [aviso]);
+
+  // La barra de acciones (con los significados) tapa el fondo de la pantalla: si el versículo elegido quedó
+  // debajo, se sube lo justo para que se lea completo.
+  useEffect(() => {
+    if (elegido === null) return;
+    const el = document.querySelector<HTMLElement>(`[data-versiculo="${elegido}"]`);
+    const barra = document.querySelector<HTMLElement>("[data-barra-versiculo]");
+    if (!el || !barra) return;
+    const tapado = el.getBoundingClientRect().bottom - (barra.getBoundingClientRect().top - 32);
+    if (tapado > 0) window.scrollBy({ top: tapado, behavior: reduce ? "auto" : "smooth" });
+  }, [elegido, reduce]);
 
   const cambiar = (p: Partial<typeof pref>) => {
     const nueva = { ...pref, ...p };
@@ -133,6 +168,7 @@ export function TextoCapitulo({ codigo, nombre, capitulo, versiculos }: { codigo
             return (
               <span
                 key={v}
+                data-versiculo={v}
                 role="button"
                 tabIndex={0}
                 aria-pressed={sel}
@@ -151,13 +187,22 @@ export function TextoCapitulo({ codigo, nombre, capitulo, versiculos }: { codigo
                 <sup className={`mr-1 align-super text-xs font-bold [font-family:var(--font-body)] ${pref.modo === "noche" ? "text-[var(--on-photo-accent)]" : "text-[var(--accent)]"}`}>
                   {v}
                 </sup>
-                {t}{" "}
+                {partirConGlosario(t).map((tr, j) =>
+                  tr.significado ? (
+                    <span key={j}>
+                      <span className="underline decoration-dotted decoration-2 underline-offset-[5px] [text-decoration-color:color-mix(in_oklab,currentColor_45%,transparent)]">{tr.texto}</span>
+                      {tr.cola}
+                    </span>
+                  ) : (
+                    tr.texto
+                  ),
+                )}{" "}
               </span>
             );
           })}
         </p>
         <p className={`mt-4 text-xs font-semibold ${pref.modo === "noche" ? "text-[var(--on-photo-accent)]" : "text-[var(--text-secondary)]"}`}>
-          Reina-Valera 1909 · dominio público · toca un versículo para guardarlo
+          Reina-Valera 1909 · dominio público · toca un versículo para guardarlo o para ver qué significan las palabras subrayadas
         </p>
       </div>
 
@@ -165,13 +210,16 @@ export function TextoCapitulo({ codigo, nombre, capitulo, versiculos }: { codigo
         {elegido !== null && (
           <motion.div
             role="toolbar"
+            data-barra-versiculo
             aria-label={`Acciones para ${citaDe(elegido)}`}
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 16 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-4 bottom-24 z-30 mx-auto flex max-w-md items-center gap-1 rounded-[var(--radius-card)] bg-[var(--text-primary)] p-2 text-[var(--on-photo)] shadow-[var(--shadow-2)]"
+            className="fixed inset-x-4 bottom-24 z-30 mx-auto max-w-md rounded-[var(--radius-card)] bg-[var(--text-primary)] p-2 text-[var(--on-photo)] shadow-[var(--shadow-2)]"
           >
+            <Significados texto={versiculos[elegido - 1]} />
+            <div className="flex items-center gap-1">
             <span className="min-w-0 flex-1 truncate px-2 text-sm font-semibold">{citaDe(elegido)}</span>
             <button type="button" onClick={() => guardar(elegido)} aria-label={favoritos.has(idDe(elegido)) ? "Quitar de guardados" : "Guardar versículo"} className="flex size-11 items-center justify-center">
               <Heart size={20} fill={favoritos.has(idDe(elegido)) ? "currentColor" : "none"} aria-hidden="true" />
@@ -185,6 +233,7 @@ export function TextoCapitulo({ codigo, nombre, capitulo, versiculos }: { codigo
             <button type="button" onClick={() => setElegido(null)} aria-label="Cerrar" className="flex size-11 items-center justify-center opacity-80">
               <X size={18} aria-hidden="true" />
             </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
