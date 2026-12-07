@@ -321,6 +321,8 @@ export default function Fondos() {
               {estado === "hecho" && <strong className="font-semibold text-[var(--text-primary)]">Listo, tu fondo ya está guardado.</strong>}
               {estado === "error" && <span className="text-[var(--error)]">No pude crear la imagen. Revisa tu conexión e inténtalo otra vez.</span>}
             </p>
+            {/* Recién descargado: los pasos van aquí mismo, no debajo de las fotos. */}
+            {estado === "hecho" && <PasosFondo imagen={imagen} className="mt-2" />}
           </>
         )}
       </motion.div>
@@ -372,7 +374,7 @@ export default function Fondos() {
       {/* Quien no tiene plan ve los pasos dentro de su regalo, cuando ya lo tiene. */}
       {!sinPlan && (
         <motion.div {...entrar(5)} className="mt-4">
-          <PasosFondo imagen={estado === "hecho" ? imagen : null} />
+          {estado !== "hecho" && <PasosFondo />}
           {!desdeTema && <p className="mt-3 text-center text-xs text-[var(--text-secondary)]">Mañana hay un versículo nuevo: vuelve por tu fondo del día.</p>}
         </motion.div>
       )}

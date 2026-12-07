@@ -103,7 +103,7 @@ function TarjetaContinuar() {
         {caso.icono} {caso.etiqueta}
       </p>
       <p className="relative mt-1 text-xl font-semibold leading-tight [font-family:var(--font-display)]">{caso.titulo}</p>
-      <p className="relative mt-1 text-sm">{caso.detalle}</p>
+      <p className="relative mt-1 text-sm text-balance">{caso.detalle}</p>
       <EnlaceVivo
         href={caso.href}
         whileTap={{ scale: 0.97 }}

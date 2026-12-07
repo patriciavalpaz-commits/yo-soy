@@ -14,6 +14,7 @@ import { useFondoPrueba } from "@/components/app/FondoRegalo";
 import { alternarFavorito, leerFavoritos } from "@/lib/lectura";
 import { compartirVersiculo } from "@/lib/compartir";
 import { useAcceso } from "@/lib/useAcceso";
+import { partirConGlosario } from "@/lib/glosario";
 import { buscarTema, guardadosPorTema, guardarUltimoTema, TEMAS, versiculosDeTema, type VersiculoTema } from "@/lib/temas";
 
 const EnlaceVivo = motion.create(Link);
@@ -148,7 +149,7 @@ export function VersiculosTema({ id }: { id: string }) {
         </BotonVerMas>
       )}
 
-      <section aria-labelledby="otros-temas" className="mt-8">
+      <section aria-labelledby="otros-temas" className="mt-8 rounded-[var(--radius-card)] bg-[var(--crema-bajo)] p-4 shadow-[inset_0_2px_4px_rgb(120_70_30/0.12)]">
         <h2 id="otros-temas" className="text-base font-semibold">¿Hoy sientes otra cosa?</h2>
         <ul id="otros-temas-lista" className="mt-3 flex flex-wrap gap-2">
           {chips.map((t) => (
@@ -223,6 +224,11 @@ function TarjetaVersiculo({
   const reduce = useReducedMotion();
   const destino = `/app/fondos?versiculo=${v.id}&tema=${tema}`;
   const [compartir, setCompartir] = useState<"" | "preparando" | "copiado" | "fallo">("");
+  // Palabra antigua tocada: su significado aparece debajo del versículo (otra vez la misma, se cierra).
+  const [palabra, setPalabra] = useState<{ texto: string; significado: string } | null>(null);
+  const trozos = partirConGlosario(`«${v.texto}»`);
+  const hayAntiguas = trozos.some((t) => t.significado);
+  const alternarPalabra = (texto: string, significado: string) => setPalabra((p) => (p?.texto === texto ? null : { texto, significado }));
   const { icono: Icono, largo, corto } = BOTON_FONDO[modo];
 
   const tocarCompartir = async () => {
@@ -245,7 +251,54 @@ function TarjetaVersiculo({
           : undefined
       }
     >
-      <p className={`text-lg leading-relaxed [font-family:var(--font-display)] ${destacado ? "verso-aparece" : ""}`}>«{v.texto}»</p>
+      <p className={`text-lg leading-relaxed [font-family:var(--font-display)] ${destacado ? "verso-aparece" : ""}`}>
+        {trozos.map((t, i) =>
+          t.significado ? (
+            // Un <span> con rol de botón (y no un <button>) para que una frase como "hacimiento de gracias" pueda
+            // partirse entre líneas como el resto del texto; la puntuación pegada no se separa porque no hay espacio.
+            <span key={i}>
+              <span
+                role="button"
+                tabIndex={0}
+                onClick={() => alternarPalabra(t.texto, t.significado!)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    alternarPalabra(t.texto, t.significado!);
+                  }
+                }}
+                aria-expanded={palabra?.texto === t.texto}
+                aria-label={`${t.texto}: ver qué significa`}
+                className={`cursor-pointer rounded-sm underline decoration-dotted decoration-2 underline-offset-[5px] [box-decoration-break:clone] focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${palabra?.texto === t.texto ? "bg-[color-mix(in_oklab,var(--accent)_14%,transparent)] decoration-[var(--accent)]" : "decoration-[color-mix(in_oklab,var(--accent)_55%,transparent)]"}`}
+              >
+                {t.texto}
+              </span>
+              {t.cola}
+            </span>
+          ) : (
+            <span key={i}>{t.texto}</span>
+          ),
+        )}
+      </p>
+      <AnimatePresence initial={false}>
+        {palabra && (
+          <motion.p
+            role="status"
+            initial={reduce ? false : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden"
+          >
+            <span className="mt-2 block rounded-[var(--radius-button)] bg-[color-mix(in_oklab,var(--accent)_8%,var(--surface))] px-3 py-2 text-sm">
+              <strong className="font-semibold">«{palabra.texto}»</strong> quiere decir <strong className="font-semibold text-[var(--accent)]">{palabra.significado}</strong>.
+            </span>
+          </motion.p>
+        )}
+      </AnimatePresence>
+      {destacado && hayAntiguas && !palabra && (
+        <p className="mt-2 text-xs text-[var(--text-secondary)]">Toca las palabras subrayadas y te decimos qué significan hoy.</p>
+      )}
       <p className="mt-2 text-xs font-bold uppercase tracking-widest text-[var(--accent)]">{v.cita}</p>
 
       <div className="mt-3 flex items-center gap-1 border-t border-[var(--borde-suave)] pt-2">
