@@ -34,6 +34,10 @@ test("la app pide cuenta: sin sesión /app lleva a entrar", async ({ page, baseU
 test("las puertas del servidor no se abren sin permiso", async ({ request }) => {
   expect((await request.get("/api/regalos/cuaderno")).status()).toBe(401);
   expect((await request.get("/api/regalos/no-existe")).status()).toBe(404);
+  // Fondo de regalo: sin sesión no se consulta ni se reclama; un versículo raro se rechaza antes de mirar la sesión.
+  expect((await request.get("/api/fondos/prueba")).status()).toBe(401);
+  expect((await request.post("/api/fondos/prueba", { data: { versiculo: "PHP-4-6" } })).status()).toBe(401);
+  expect((await request.post("/api/fondos/prueba", { data: { versiculo: "<script>" } })).status()).toBe(400);
   const acceso = await request.get("/api/acceso");
   expect(acceso.ok()).toBe(true);
   expect((await acceso.json()).acceso).toBe("sin_sesion");

@@ -7,11 +7,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ChevronDown, ChevronLeft, Heart, Lock, Share2, Smartphone } from "lucide-react";
+import { ChevronDown, ChevronLeft, Heart, Share2, Smartphone } from "lucide-react";
 import { alternarFavorito, leerFavoritos } from "@/lib/lectura";
 import { compartirVersiculo } from "@/lib/compartir";
 import { buscarTema, guardarUltimoTema, TEMAS, versiculosDeTema, type VersiculoTema } from "@/lib/temas";
-import { useAcceso } from "@/lib/useAcceso";
 
 const EnlaceVivo = motion.create(Link);
 
@@ -24,7 +23,6 @@ const idsGuardados = () => leerFavoritos().map((f) => f.id).join("|");
 export function VersiculosTema({ id }: { id: string }) {
   const tema = buscarTema(id);
   const reduce = useReducedMotion();
-  const { acceso } = useAcceso();
   // Los guardados viven en el celular (y en la cuenta, vía el Sincronizador): se releen cuando cambian.
   const ids = useSyncExternalStore(suscribirGuardados, idsGuardados, () => "");
   const guardados = new Set(ids.split("|"));
@@ -101,7 +99,6 @@ export function VersiculosTema({ id }: { id: string }) {
               destacado={i === 0}
               guardado={guardados.has(v.id)}
               onGuardar={() => guardar(v)}
-              conPlan={acceso === "completo"}
               tema={tema.id}
             />
           </motion.li>
@@ -153,14 +150,12 @@ function TarjetaVersiculo({
   destacado,
   guardado,
   onGuardar,
-  conPlan,
   tema,
 }: {
   v: VersiculoTema;
   destacado: boolean;
   guardado: boolean;
   onGuardar: () => void;
-  conPlan: boolean;
   tema: string;
 }) {
   const reduce = useReducedMotion();
@@ -217,10 +212,10 @@ function TarjetaVersiculo({
           <EnlaceVivo
             href={destino}
             whileTap={{ scale: 0.97 }}
-            aria-label={`Hacer mi fondo de pantalla con ${v.cita}${conPlan ? "" : " (del plan)"}`}
+            aria-label={`Hacer mi fondo de pantalla con ${v.cita}`}
             className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-[color-mix(in_oklab,var(--accent)_45%,transparent)] px-4 text-sm font-semibold text-[var(--accent)]"
           >
-            {conPlan ? <Smartphone size={16} aria-hidden="true" /> : <Lock size={14} aria-hidden="true" />}
+            <Smartphone size={16} aria-hidden="true" />
             Fondo
           </EnlaceVivo>
         )}
@@ -231,7 +226,7 @@ function TarjetaVersiculo({
           whileTap={{ scale: 0.97 }}
           className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] text-base font-semibold text-[var(--on-cta)] shadow-[var(--relieve-cta)] [background:var(--cta-bg)]"
         >
-          {conPlan ? <Smartphone size={18} aria-hidden="true" /> : <Lock size={16} aria-hidden="true" />}
+          <Smartphone size={18} aria-hidden="true" />
           Hacer mi fondo de pantalla
         </EnlaceVivo>
       )}

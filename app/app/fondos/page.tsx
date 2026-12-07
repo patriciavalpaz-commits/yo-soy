@@ -6,7 +6,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { Check, ChevronLeft, Download, RotateCcw } from "lucide-react";
+import { Check, ChevronDown, ChevronLeft, Download, RotateCcw } from "lucide-react";
 import { PantallaBloqueo } from "@/components/app/PantallaBloqueo";
 import { Resalta } from "@/components/onboarding/piezas";
 import { FONDOS, versiculoDelDia, type Versiculo } from "@/lib/contenido";
@@ -14,13 +14,14 @@ import { fondoPorId, guardarFondo, leerFondo, type IdFondo } from "@/lib/prefere
 import { hoyISO } from "@/lib/progreso";
 import { useEnCliente } from "@/lib/useEnCliente";
 import { useAcceso } from "@/lib/useAcceso";
-import { BloqueoPlan } from "@/components/app/BloqueoPlan";
 import { buscarTema, versiculoPorId } from "@/lib/temas";
+import { FondoRegalo, useFondoPrueba } from "@/components/app/FondoRegalo";
 
 type Estado = "listo" | "creando" | "hecho" | "error";
 
-/** Dibuja el fondo a 1080×1920 (tamaño de pantalla de celular) con el versículo de hoy y lo descarga. */
-async function descargarFondo(src: string, posicionX: number, v: Versiculo): Promise<void> {
+/** Dibuja el fondo a 1080×1920 (tamaño de pantalla de celular) con el versículo. Con marca: yosoycondios.com abajo
+ * (el fondo de regalo de quien no tiene plan). */
+async function crearFondo(src: string, posicionX: number, v: Versiculo, marca: boolean): Promise<Blob> {
   const W = 1080;
   const H = 1920;
   const img = new window.Image();
@@ -77,14 +78,42 @@ async function descargarFondo(src: string, posicionX: number, v: Versiculo): Pro
   ctx.fillStyle = acento;
   ctx.fillText(`${v.cita.toUpperCase()} · REINA-VALERA 1909`, W / 2, y + 24);
 
+  if (marca) {
+    ctx.font = `600 30px ${cuerpo}`;
+    ctx.globalAlpha = 0.75;
+    ctx.fillStyle = tinta;
+    ctx.fillText("yosoycondios.com", W / 2, H - 110);
+    ctx.globalAlpha = 1;
+  }
+
   const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, "image/png"));
   if (!blob) throw new Error("No se pudo crear la imagen");
+  return blob;
+}
+
+export type ResultadoGuardar = "guardado" | "cancelado";
+
+/** Guarda la imagen. En el celular abre el menú de compartir (en iPhone trae "Guardar imagen", que la deja en Fotos;
+ * una descarga normal se iría a Archivos). Si no se pueden compartir archivos, la descarga. */
+async function guardarImagen(blob: Blob, v: Versiculo): Promise<ResultadoGuardar> {
+  const nombre = `yo-soy-${v.cita.replace(/[\s:]+/g, "-").toLowerCase()}.png`;
+  const archivo = new File([blob], nombre, { type: "image/png" });
+  if (navigator.canShare?.({ files: [archivo] })) {
+    try {
+      await navigator.share({ files: [archivo] });
+      return "guardado";
+    } catch (e) {
+      if (e instanceof DOMException && e.name === "AbortError") return "cancelado";
+      console.warn("[fondos] no se pudo compartir; se descarga", e);
+    }
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `yo-soy-${v.cita.replace(/[\s:]+/g, "-").toLowerCase()}.png`;
+  a.download = nombre;
   a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 10_000); // Safari necesita el enlace vivo un momento
+  return "guardado";
 }
 
 export default function Fondos() {
@@ -92,7 +121,9 @@ export default function Fondos() {
   const enCliente = useEnCliente();
   const [seleccion, setSeleccion] = useState<IdFondo | null>(null);
   const [estado, setEstado] = useState<Estado>("listo");
+  const [todasLasFotos, setTodasLasFotos] = useState(false);
   const { acceso, reintentar } = useAcceso(); // decidido por el servidor, nunca por el celular
+  const regalo = useFondoPrueba(acceso === "gratis");
 
   if (!enCliente) {
     return (
@@ -111,7 +142,8 @@ export default function Fondos() {
   const desdeTema = versiculoPorId(parametros.get("versiculo") ?? "");
   const tema = desdeTema ? buscarTema(parametros.get("tema") ?? "") : undefined;
   // Sin plan y llegando desde un tema: lo que necesita saber (es del plan) va arriba, no debajo de la foto.
-  const bloqueoArriba = Boolean(desdeTema) && acceso === "gratis";
+  // Sin plan, el regalo (o el aviso del plan) va arriba: abajo quedaría enterrado bajo las fotos.
+  const bloqueoArriba = acceso === "gratis";
   const v = desdeTema ?? versiculoDelDia(hoy);
   const ahora = new Date();
   const fecha = ahora.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" });
@@ -127,13 +159,24 @@ export default function Fondos() {
     if (estado === "creando") return;
     setEstado("creando");
     try {
-      await descargarFondo(fondo.src, parseFloat(fondo.posicion) / 100, v);
-      setEstado("hecho");
+      const r = await guardarImagen(await crearFondo(fondo.src, parseFloat(fondo.posicion) / 100, v, false), v);
+      setEstado(r === "guardado" ? "hecho" : "listo");
     } catch (e) {
       console.warn("[fondos] no se pudo crear el fondo", e);
       setEstado("error");
     }
   };
+
+  const bloqueRegalo = (
+    <FondoRegalo
+      prueba={regalo.prueba}
+      versiculoId={desdeTema ? desdeTema.id : `dia-${hoy}`}
+      cita={v.cita}
+      crearImagen={(marca) => crearFondo(fondo.src, parseFloat(fondo.posicion) / 100, v, marca)}
+      guardarImagen={(blob) => guardarImagen(blob, v)}
+      reintentar={regalo.reintentar}
+    />
+  );
 
   const entrar = (i: number) =>
     reduce
@@ -147,7 +190,7 @@ export default function Fondos() {
         Tu versículo, <Resalta>cada vez</Resalta> que miras el celular
       </motion.h1>
       <motion.p {...entrar(1)} className="mt-2 text-base text-[var(--text-secondary)]">
-        {bloqueoArriba
+        {bloqueoArriba && regalo.prueba === "usado"
           ? "Con el plan, este versículo se vuelve el fondo de tu pantalla de bloqueo."
           : "Elige una foto, descárgala y ponla como fondo de tu pantalla de bloqueo."}
       </motion.p>
@@ -173,9 +216,7 @@ export default function Fondos() {
 
       {bloqueoArriba && (
         <motion.div {...entrar(2)} className="mt-2">
-          <BloqueoPlan titulo={`Haz tu fondo con ${desdeTema?.cita}`}>
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">Así se vería en tu celular: míralo abajo con la foto que elijas.</p>
-          </BloqueoPlan>
+          {bloqueRegalo}
         </motion.div>
       )}
 
@@ -204,7 +245,7 @@ export default function Fondos() {
       <motion.fieldset {...entrar(3)} className="mt-6">
         <legend className="text-sm font-semibold">Elige tu foto</legend>
         <div className="mt-3 grid grid-cols-3 gap-3">
-          {FONDOS.map((f) => {
+          {(todasLasFotos || FONDOS.findIndex((x) => x.id === elegido) >= 6 ? FONDOS : FONDOS.slice(0, 6)).map((f) => {
             const sel = f.id === elegido;
             return (
               <motion.button
@@ -226,6 +267,15 @@ export default function Fondos() {
             );
           })}
         </div>
+        {!todasLasFotos && FONDOS.findIndex((x) => x.id === elegido) < 6 && (
+          <button
+            type="button"
+            onClick={() => setTodasLasFotos(true)}
+            className="mt-2 flex min-h-11 w-full items-center justify-center gap-1 rounded-[var(--radius-button)] text-sm font-semibold text-[var(--accent)] active:scale-[0.97]"
+          >
+            Ver las {FONDOS.length} fotos <ChevronDown size={18} aria-hidden="true" />
+          </button>
+        )}
       </motion.fieldset>
 
       <motion.div {...entrar(4)} className="mt-6">
@@ -240,9 +290,7 @@ export default function Fondos() {
             </button>
           </div>
         ) : acceso === "gratis" ? (
-          bloqueoArriba ? null : <BloqueoPlan titulo={desdeTema ? "Haz tu fondo con este versículo" : "Descarga tu fondo del día"}>
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">Un versículo nuevo cada mañana en tu pantalla de bloqueo, junto con tu oración diaria.</p>
-          </BloqueoPlan>
+          bloqueoArriba ? null : bloqueRegalo
         ) : (
           <>
         <motion.button
@@ -270,7 +318,7 @@ export default function Fondos() {
           <li><strong className="font-semibold text-[var(--text-primary)]">iPhone:</strong> Fotos → la imagen → compartir → Usar como fondo.</li>
           <li><strong className="font-semibold text-[var(--text-primary)]">Android:</strong> Galería → la imagen → menú → Establecer como fondo.</li>
         </ol>
-        {!desdeTema && <p className="mt-3 text-xs text-[var(--text-secondary)]">Mañana hay un versículo nuevo: vuelve por tu fondo del día.</p>}
+        {!desdeTema && !(acceso === "gratis" && regalo.prueba === "usado") && <p className="mt-3 text-xs text-[var(--text-secondary)]">Mañana hay un versículo nuevo: vuelve por tu fondo del día.</p>}
       </motion.section>
     </div>
   );
