@@ -2,6 +2,12 @@ import { expect, test } from "@playwright/test";
 
 // El camino de una compradora, de la página de ventas a los planes, y las puertas cerradas del servidor.
 
+// Estas pruebas corren contra producción en cada cambio: sin esto, cada corrida se contaba como visitas reales
+// en el panel (landing_vista/paywall_visto) y le mentía al analista de ventas. Se responde 204 sin guardar nada.
+test.beforeEach(async ({ context }) => {
+  await context.route(/\/api\/(eventos|errores)(\?|$)/, (r) => r.fulfill({ status: 204, body: "" }));
+});
+
 test("la página de ventas muestra la oferta real con sus regalos y lleva al recorrido", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("3 minutos con Dios");
