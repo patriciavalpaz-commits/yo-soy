@@ -25,8 +25,8 @@ export const AGENDA: Regalo = {
   titulo: "Agenda 2027 Yo Soy",
   detalle: "Tu año con Dios, semana a semana, en Carta o A4",
   paginas: 182,
-  archivo: "agenda-2027-yo-soy-carta.pdf",
-  archivoA4: "agenda-2027-yo-soy-a4.pdf",
+  archivo: "Agenda-2027-Yo-Soy-Carta.pdf",
+  archivoA4: "Agenda-2027-Yo-Soy-A4.pdf",
   portada: "/imagenes/regalos/agenda-2027.webp",
   soloAnual: true,
 };

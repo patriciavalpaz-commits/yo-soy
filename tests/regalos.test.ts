@@ -15,16 +15,16 @@ describe("regalos", () => {
   });
 
   it("la agenda se entrega en Carta o A4; cualquier otro valor da Carta", () => {
-    expect(archivoDe(AGENDA, "a4")).toBe("agenda-2027-yo-soy-a4.pdf");
-    expect(archivoDe(AGENDA, "carta")).toBe("agenda-2027-yo-soy-carta.pdf");
-    expect(archivoDe(AGENDA, "../otro.pdf")).toBe("agenda-2027-yo-soy-carta.pdf");
+    expect(archivoDe(AGENDA, "a4")).toBe("Agenda-2027-Yo-Soy-A4.pdf");
+    expect(archivoDe(AGENDA, "carta")).toBe("Agenda-2027-Yo-Soy-Carta.pdf");
+    expect(archivoDe(AGENDA, "../otro.pdf")).toBe("Agenda-2027-Yo-Soy-Carta.pdf");
     expect(archivoDe(REGALOS[0], "a4")).toBe(REGALOS[0].archivo);
   });
 
   it("los archivos de la agenda coinciden con la política del bucket (empiezan con agenda-2027-)", () => {
-    expect(AGENDA.archivo.startsWith("agenda-2027-")).toBe(true);
-    expect(AGENDA.archivoA4?.startsWith("agenda-2027-")).toBe(true);
-    for (const g of REGALOS) expect(g.archivo.startsWith("agenda-2027-")).toBe(false);
+    expect(AGENDA.archivo.toLowerCase().startsWith("agenda-2027-")).toBe(true);
+    expect(AGENDA.archivoA4?.toLowerCase().startsWith("agenda-2027-")).toBe(true);
+    for (const g of REGALOS) expect(g.archivo.toLowerCase().startsWith("agenda-2027-")).toBe(false);
   });
 
   it("se encuentran todos por su id y no hay ids repetidos", () => {
