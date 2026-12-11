@@ -16,7 +16,9 @@ test("la página de ventas muestra la oferta real con sus regalos y lleva al rec
   await expect(oferta).toContainText("$24.99");
   await expect(oferta).toContainText("$3.99");
   await expect(oferta).toContainText("Garantía de Paz");
-  await expect(oferta.getByRole("img", { name: /Portada de/ })).toHaveCount(4);
+  // 4 regalos de cualquier plan + la Agenda 2027 dentro de la tarjeta anual.
+  await expect(oferta.getByRole("img", { name: /Portada de/ })).toHaveCount(5);
+  await expect(oferta).toContainText("Llévate tu Agenda 2027 de regalo");
   await expect(oferta.getByRole("link", { name: "Empezar mis 7 días gratis" })).toHaveAttribute("href", "/onboarding?plan=anual");
 });
 
@@ -26,7 +28,8 @@ test("los planes dicen precio, fecha de cobro y garantía antes del botón, y la
   await expect(page.getByText("$24.99 al año")).toBeVisible();
   await expect(page.getByText(/primer cobro de \$24\.99/)).toBeVisible();
   await expect(page.getByText(/Garantía de Paz/)).toBeVisible();
-  await expect(page.getByText(/De regalo:/)).toBeVisible();
+  await expect(page.getByText(/De regalo con el anual:/)).toBeVisible();
+  await expect(page.getByText(/Agenda 2027 Yo Soy/)).toBeVisible();
   await page.getByRole("button", { name: "Cerrar y volver" }).click();
   await expect(page).not.toHaveURL(/\/planes/);
 });
