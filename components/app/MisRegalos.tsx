@@ -1,45 +1,70 @@
 "use client";
 
-// "Mis regalos" en Yo: el cuaderno y los 3 PDF que vienen con el plan completo. La descarga la autoriza el servidor
+// "Mis regalos" en Yo: la Agenda 2027 (solo plan anual, en Carta o A4) y el cuaderno y los 3 PDF del plan completo. La descarga la autoriza el servidor
 // (/api/regalos/[id]) con un enlace firmado de 2 minutos; sin plan se muestran como lo que trae el plan, con candado.
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronRight, Download, Gift, LoaderCircle, Lock, RotateCcw } from "lucide-react";
-import { REGALOS, type IdRegalo } from "@/lib/regalos";
+import { TODOS_LOS_REGALOS, planRecibe, type IdRegalo, type Regalo, type Tamano } from "@/lib/regalos";
+import { leerSuscripcion, type Suscripcion } from "@/lib/suscripcion";
+import { supabaseNavegador } from "@/lib/supabase/client";
 import { useAcceso } from "@/lib/useAcceso";
 
-type Descarga = { id: IdRegalo; estado: "abriendo" | "error"; mensaje?: string } | null;
+type Descarga = { id: IdRegalo; tam?: Tamano; estado: "abriendo" | "error"; mensaje?: string } | null;
+/** El plan de la cuenta, para saber si la agenda (solo anual) se puede descargar. El servidor lo vuelve a revisar. */
+type Plan = { estado: "cargando" } | { estado: "listo"; s: Suscripcion | null } | { estado: "error" };
 
 const MENSAJE: Record<number, string> = {
   401: "Entra con tu correo para descargarlo.",
   403: "Este regalo viene con el plan completo.",
 };
 
+function usePlan(completo: boolean): Plan {
+  const [plan, setPlan] = useState<Plan>({ estado: "cargando" });
+  useEffect(() => {
+    if (!completo) return;
+    let activo = true;
+    const supabase = supabaseNavegador();
+    if (!supabase) return;
+    leerSuscripcion(supabase)
+      .then((s) => activo && setPlan({ estado: "listo", s }))
+      .catch(() => activo && setPlan({ estado: "error" }));
+    return () => {
+      activo = false;
+    };
+  }, [completo]);
+  return plan;
+}
+
 export function MisRegalos() {
   const { acceso, reintentar } = useAcceso();
   const [descarga, setDescarga] = useState<Descarga>(null);
   const completo = acceso === "completo";
+  const plan = usePlan(completo);
+  // Si no se pudo leer el plan, se deja intentar: el servidor decide y explica.
+  const puede = (g: Regalo) => completo && (!g.soloAnual || plan.estado === "error" || (plan.estado === "listo" && planRecibe(g, plan.s)));
 
-  const descargar = async (id: IdRegalo) => {
+  const descargar = async (id: IdRegalo, tam?: Tamano) => {
     if (descarga?.estado === "abriendo") return; // evita el doble toque
     if (!navigator.onLine) {
-      setDescarga({ id, estado: "error", mensaje: "Sin internet. Conéctate y vuelve a tocar." });
+      setDescarga({ id, tam, estado: "error", mensaje: "Sin internet. Conéctate y vuelve a tocar." });
       return;
     }
-    setDescarga({ id, estado: "abriendo" });
+    setDescarga({ id, tam, estado: "abriendo" });
     try {
-      const r = await fetch(`/api/regalos/${id}`, { cache: "no-store" });
+      const r = await fetch(`/api/regalos/${id}${tam ? `?tam=${tam}` : ""}`, { cache: "no-store" });
       if (!r.ok) {
-        setDescarga({ id, estado: "error", mensaje: MENSAJE[r.status] ?? "No pudimos abrirlo ahora. Vuelve a tocar en un momento." });
+        const mensaje = r.status === 403 && id === "agenda-2027" ? "Tu agenda 2027 viene con el plan anual." : MENSAJE[r.status];
+        setDescarga({ id, tam, estado: "error", mensaje: mensaje ?? "No pudimos abrirlo ahora. Vuelve a tocar en un momento." });
         return;
       }
       const { url } = (await r.json()) as { url: string };
       window.location.assign(url);
       setTimeout(() => setDescarga(null), 1500);
     } catch {
-      setDescarga({ id, estado: "error", mensaje: "No pudimos abrirlo ahora. Revisa tu conexión y vuelve a tocar." });
+      setDescarga({ id, tam, estado: "error", mensaje: "No pudimos abrirlo ahora. Revisa tu conexión y vuelve a tocar." });
     }
   };
 
@@ -58,7 +83,7 @@ export function MisRegalos() {
             Mis regalos
           </h2>
           <p className="text-sm text-[var(--text-secondary)]">
-            {completo ? "Descárgalos en PDF para imprimir o llenar en tu celular." : "Tu cuaderno y 3 regalos en PDF vienen con el plan completo."}
+            {completo ? "Descárgalos en PDF para imprimir o llenar en tu celular." : "Tu agenda 2027 (con el anual), tu cuaderno y 3 regalos en PDF vienen con el plan completo."}
           </p>
         </div>
       </div>
@@ -70,25 +95,31 @@ export function MisRegalos() {
       )}
 
       <ul className="mt-3 flex flex-col gap-2">
-        {REGALOS.map((g) => {
+        {TODOS_LOS_REGALOS.map((g) => {
           const abriendo = descarga?.id === g.id && descarga.estado === "abriendo";
           const fallo = descarga?.id === g.id && descarga.estado === "error" ? descarga.mensaje : null;
+          const disponible = puede(g);
+          const cargandoPlan = completo && g.soloAnual && plan.estado === "cargando";
+          const detalle = g.soloAnual && !disponible && !cargandoPlan ? "Viene con el plan anual" : g.detalle;
+          if (g.archivoA4 && disponible) return <AgendaConTamanos key={g.id} g={g} descarga={descarga} fallo={fallo} descargar={descargar} />;
           const contenido = (
             <>
               <Image src={g.portada} alt="" width={44} height={57} className="h-[57px] w-11 shrink-0 rounded-md object-cover shadow-[0_2px_6px_rgba(60,35,15,.25)]" />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold leading-snug">{g.titulo}</span>
                 <span className="block text-xs text-[var(--text-secondary)]">
-                  {g.detalle} · {g.paginas} págs.
+                  {detalle} · {g.paginas} págs.
                 </span>
               </span>
               <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--bg)]">
-                {completo ? (
+                {disponible ? (
                   abriendo ? (
                     <LoaderCircle size={18} className="animate-spin motion-reduce:animate-none" color="var(--accent)" aria-hidden="true" />
                   ) : (
                     <Download size={18} color="var(--accent)" aria-hidden="true" />
                   )
+                ) : cargandoPlan ? (
+                  <LoaderCircle size={16} className="animate-spin text-[var(--text-secondary)] motion-reduce:animate-none" aria-hidden="true" />
                 ) : (
                   <Lock size={16} className="text-[var(--text-secondary)]" aria-hidden="true" />
                 )}
@@ -97,7 +128,7 @@ export function MisRegalos() {
           );
           return (
             <li key={g.id}>
-              {completo ? (
+              {disponible ? (
                 <button
                   type="button"
                   onClick={() => descargar(g.id)}
@@ -126,5 +157,60 @@ export function MisRegalos() {
         </Link>
       )}
     </section>
+  );
+}
+
+/** La agenda tiene dos tamaños: la clienta elige Carta (América) o A4. */
+function AgendaConTamanos({
+  g,
+  descarga,
+  fallo,
+  descargar,
+}: {
+  g: Regalo;
+  descarga: Descarga;
+  fallo: string | null | undefined;
+  descargar: (id: IdRegalo, tam?: Tamano) => void;
+}) {
+  const boton = (tam: Tamano, texto: string) => {
+    const abriendo = descarga?.id === g.id && descarga.tam === tam && descarga.estado === "abriendo";
+    return (
+      <button
+        type="button"
+        onClick={() => descargar(g.id, tam)}
+        aria-busy={abriendo}
+        aria-label={`Descargar ${g.titulo} en tamaño ${texto} (PDF, ${g.paginas} páginas)`}
+        className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-[var(--radius-button)] bg-[var(--bg)] px-3 text-sm font-semibold text-[var(--accent)] transition-transform active:scale-[0.97]"
+      >
+        {abriendo ? (
+          <LoaderCircle size={16} className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
+        ) : (
+          <Download size={16} aria-hidden="true" />
+        )}
+        {texto}
+      </button>
+    );
+  };
+  return (
+    <li className="rounded-[var(--radius-button)] bg-[var(--surface)] p-2">
+      <div className="flex items-center gap-3 pr-1">
+        <Image src={g.portada} alt="" width={44} height={57} className="h-[57px] w-11 shrink-0 rounded-md object-cover shadow-[0_2px_6px_rgba(60,35,15,.25)]" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-semibold leading-snug">{g.titulo}</span>
+          <span className="block text-xs text-[var(--text-secondary)]">
+            {g.detalle} · {g.paginas} págs.
+          </span>
+        </span>
+      </div>
+      <div className="mt-2 flex gap-2">
+        {boton("carta", "Carta")}
+        {boton("a4", "A4")}
+      </div>
+      {fallo && (
+        <p role="alert" className="mt-1 px-1 text-sm font-semibold text-[var(--error)]">
+          {fallo}
+        </p>
+      )}
+    </li>
   );
 }

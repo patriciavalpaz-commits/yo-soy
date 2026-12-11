@@ -56,6 +56,8 @@ export interface OfertaProps {
   };
   /** Extensión Yo Soy: PDF de regalo incluidos en el plan (se muestran con su portada real, sin valor inventado). */
   regalos?: { titulo: string; paginas: number; portada: string }[];
+  /** Extensión Yo Soy: regalo exclusivo del plan anual (la Agenda 2027), destacado arriba de los planes. */
+  regaloAnual?: { titulo: string; portada: string; detalle: string };
   /** default 'oferta' — lo observa StickyCtaMobile. */
   id?: string;
 }
@@ -67,7 +69,7 @@ function Regalos({ items }: { items: NonNullable<OfertaProps['regalos']> }) {
         <span className="flex size-8 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--accent)_12%,transparent)]">
           <Gift size={16} color="var(--accent)" aria-hidden="true" />
         </span>
-        De regalo con tu plan: {items.length} PDF para imprimir
+        Con cualquier plan: tu cuaderno y {items.length - 1} PDF de regalo
       </p>
       <ul className="mt-4 grid grid-cols-4 gap-3">
         {items.map((r) => (
@@ -84,6 +86,31 @@ function Regalos({ items }: { items: NonNullable<OfertaProps['regalos']> }) {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** Regalo exclusivo del anual, pegado a su tarjeta (encima del botón) para que la diferencia se vea al comparar. */
+function RegaloAnual({ regalo }: { regalo: NonNullable<OfertaProps['regaloAnual']> }) {
+  return (
+    <div className="mt-5 flex items-center gap-4 rounded-[calc(var(--radius-card)-8px)] bg-[color-mix(in_oklab,var(--surface)_82%,transparent)] p-3 pr-4 shadow-[0_6px_18px_-8px_rgba(60,35,15,.45)]">
+      <Image
+        src={regalo.portada}
+        alt={`Portada de ${regalo.titulo}`}
+        width={132}
+        height={171}
+        className="w-[64px] shrink-0 -rotate-3 rounded-md object-cover shadow-[0_8px_18px_-6px_rgba(60,35,15,.55)]"
+      />
+      <div className="min-w-0">
+        <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text-primary)]">
+          <Gift size={12} strokeWidth={2.5} aria-hidden="true" />
+          Solo con el anual
+        </p>
+        <p className="mt-1 text-balance text-[19px] font-semibold leading-[1.2] text-[var(--text-primary)] [font-family:var(--font-display)]">
+          Llévate tu Agenda 2027 de regalo
+        </p>
+        <p className="mt-1 text-[13px] leading-snug text-[var(--text-primary)]">{regalo.detalle}</p>
+      </div>
     </div>
   );
 }
@@ -138,6 +165,7 @@ export function Oferta({
   mensual,
   stack,
   regalos,
+  regaloAnual,
   id = 'oferta',
 }: OfertaProps) {
   warnCopy('Oferta → título', tituloMarked, 8);
@@ -210,6 +238,7 @@ export function Oferta({
                   <p className="mt-2 text-[15px] font-semibold text-[var(--accent)]">{anual.ahorro}</p>
                 </div>
                 <Features items={anual.features} origen="Oferta → anual" />
+                {regaloAnual && <RegaloAnual regalo={regaloAnual} />}
                 {/* Dentro del oro el botón va en chocolate con relieve: contrasta con su tarjeta (≥3:1) y sigue siendo la acción. */}
                 <div className="mt-6 [--cta-bg:linear-gradient(180deg,var(--choc-alto),var(--noche-2))] [--on-cta:var(--on-noche)]">
                   <CtaButton href={anual.ctaHref} fullMobile>

@@ -51,13 +51,15 @@ export function correoBienvenida(para: string, plan: "anual" | "mensual" | null,
   const queSigue = enPrueba
     ? `Tienes 7 días gratis. Te escribiremos antes de que termine, y si decides seguir se cobrarán ${PRECIO_ANUAL} por un año. Si no, cancelas antes y no pagas nada.`
     : `Tu plan ${plan === "anual" ? `anual (${PRECIO_ANUAL} al año)` : `mensual (${PRECIO_MENSUAL} al mes)`} ya está activo. Puedes cancelar cuando quieras desde Yo › Mi plan.`;
+  // La Agenda 2027 es regalo solo del plan anual (la prueba gratis siempre es del anual).
+  const conAgenda = plan === "anual" || enPrueba;
   const html = plantilla(
     "Tu pausa con Dios ya te espera",
     [
       "¡Qué alegría tenerte en Yo Soy!",
       `${escaparHtml(queSigue)}`,
       "Para entrar, toca el botón y escribe <strong>este mismo correo</strong>: te llegará un enlace y un código. No necesitas contraseña.",
-      `<strong>Tus regalos te esperan dentro de la app:</strong> tu cuaderno «30 noches en paz» y 3 PDF (${REGALOS.slice(1)
+      `<strong>Tus regalos te esperan dentro de la app:</strong> ${conAgenda ? "tu Agenda 2027 Yo Soy, " : ""}tu cuaderno «30 noches en paz» y 3 PDF (${REGALOS.slice(1)
         .map((g) => `«${g.titulo}»`)
         .join(", ")}). Los descargas en Yo › Mis regalos.`,
     ],
@@ -71,7 +73,7 @@ export function correoBienvenida(para: string, plan: "anual" | "mensual" | null,
     "",
     `Entra con este mismo correo en: ${entrar}`,
     "",
-    `Tus regalos (tu cuaderno «30 noches en paz» y 3 PDF) te esperan en Yo › Mis regalos: ${sitio()}/app/yo#regalos`,
+    `Tus regalos (${conAgenda ? "tu Agenda 2027 Yo Soy, " : ""}tu cuaderno «30 noches en paz» y 3 PDF) te esperan en Yo › Mis regalos: ${sitio()}/app/yo#regalos`,
     "",
     "Con cariño,",
     "Patricia · Yo Soy",

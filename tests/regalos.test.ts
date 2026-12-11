@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import { AGENDA, REGALOS, TODOS_LOS_REGALOS, archivoDe, buscarRegalo, planRecibe } from "@/lib/regalos";
+
+describe("regalos", () => {
+  it("la agenda 2027 es solo del plan anual (incluida su prueba) o de cortesía", () => {
+    expect(planRecibe(AGENDA, { estado: "prueba", plan: "anual" })).toBe(true);
+    expect(planRecibe(AGENDA, { estado: "activa", plan: "anual" })).toBe(true);
+    expect(planRecibe(AGENDA, { estado: "cortesia", plan: null })).toBe(true);
+    expect(planRecibe(AGENDA, { estado: "activa", plan: "mensual" })).toBe(false);
+    expect(planRecibe(AGENDA, null)).toBe(false);
+  });
+
+  it("los otros regalos siguen siendo de cualquier plan completo", () => {
+    for (const g of REGALOS) expect(planRecibe(g, { estado: "activa", plan: "mensual" })).toBe(true);
+  });
+
+  it("la agenda se entrega en Carta o A4; cualquier otro valor da Carta", () => {
+    expect(archivoDe(AGENDA, "a4")).toBe("agenda-2027-yo-soy-a4.pdf");
+    expect(archivoDe(AGENDA, "carta")).toBe("agenda-2027-yo-soy-carta.pdf");
+    expect(archivoDe(AGENDA, "../otro.pdf")).toBe("agenda-2027-yo-soy-carta.pdf");
+    expect(archivoDe(REGALOS[0], "a4")).toBe(REGALOS[0].archivo);
+  });
+
+  it("los archivos de la agenda coinciden con la política del bucket (empiezan con agenda-2027-)", () => {
+    expect(AGENDA.archivo.startsWith("agenda-2027-")).toBe(true);
+    expect(AGENDA.archivoA4?.startsWith("agenda-2027-")).toBe(true);
+    for (const g of REGALOS) expect(g.archivo.startsWith("agenda-2027-")).toBe(false);
+  });
+
+  it("se encuentran todos por su id y no hay ids repetidos", () => {
+    expect(new Set(TODOS_LOS_REGALOS.map((g) => g.id)).size).toBe(TODOS_LOS_REGALOS.length);
+    expect(buscarRegalo("agenda-2027")).toBe(AGENDA);
+    expect(buscarRegalo("no-existe")).toBeUndefined();
+  });
+});

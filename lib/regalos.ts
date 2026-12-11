@@ -1,7 +1,8 @@
-// Los PDF de regalo que vienen con el plan completo (cuaderno + 3 regalos). Los archivos viven en un bucket PRIVADO
+// Los PDF de regalo que vienen con el plan completo (cuaderno + 3 regalos; la agenda 2027 solo con el anual). Los archivos viven en un bucket PRIVADO
 // de Supabase ("regalos"): solo se descargan con un enlace firmado que el servidor da a quien tiene el plan (RLS).
 
-export type IdRegalo = "cuaderno" | "versiculos" | "que-decirle" | "respondidas";
+export type IdRegalo = "agenda-2027" | "cuaderno" | "versiculos" | "que-decirle" | "respondidas";
+export type Tamano = "carta" | "a4";
 
 export type Regalo = {
   id: IdRegalo;
@@ -12,6 +13,22 @@ export type Regalo = {
   archivo: string;
   /** Portada pequeña (pública: es la misma que se muestra en la página de ventas). */
   portada: string;
+  /** Versión en tamaño A4 (si existe, la clienta elige Carta o A4). */
+  archivoA4?: string;
+  /** Solo para el plan anual (o cortesía): el servidor y la política del bucket lo exigen. */
+  soloAnual?: boolean;
+};
+
+/** La agenda 2027: regalo SOLO del plan anual (decisión de la dueña, 2026-12-10). */
+export const AGENDA: Regalo = {
+  id: "agenda-2027",
+  titulo: "Agenda 2027 Yo Soy",
+  detalle: "Tu año con Dios, semana a semana, en Carta o A4",
+  paginas: 182,
+  archivo: "agenda-2027-yo-soy-carta.pdf",
+  archivoA4: "agenda-2027-yo-soy-a4.pdf",
+  portada: "/imagenes/regalos/agenda-2027.webp",
+  soloAnual: true,
 };
 
 export const REGALOS: readonly Regalo[] = [
@@ -49,6 +66,20 @@ export const REGALOS: readonly Regalo[] = [
   },
 ];
 
+/** Todos los regalos que puede ver una clienta en Yo › Mis regalos: la agenda (anual) y los 4 de ambos planes. */
+export const TODOS_LOS_REGALOS: readonly Regalo[] = [AGENDA, ...REGALOS];
+
 export function buscarRegalo(id: string): Regalo | undefined {
-  return REGALOS.find((r) => r.id === id);
+  return TODOS_LOS_REGALOS.find((r) => r.id === id);
+}
+
+/** Archivo a entregar según el tamaño pedido; si no hay versión A4, siempre la de siempre. */
+export function archivoDe(regalo: Regalo, tamano: string | null): string {
+  return tamano === "a4" && regalo.archivoA4 ? regalo.archivoA4 : regalo.archivo;
+}
+
+/** ¿Este plan recibe este regalo? Los "soloAnual" exigen plan anual (incluida su prueba gratis) o cortesía. */
+export function planRecibe(regalo: Regalo, s: { estado: string; plan: string | null } | null): boolean {
+  if (!regalo.soloAnual) return true;
+  return s !== null && (s.plan === "anual" || s.estado === "cortesia");
 }

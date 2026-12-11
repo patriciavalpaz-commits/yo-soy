@@ -17,7 +17,7 @@ import { Resalta } from "@/components/onboarding/piezas";
 import { Logo } from "@/components/app/Logo";
 import Image from "next/image";
 import { TOTAL_PREGUNTAS, leerRespuestas, type Momento } from "@/lib/onboarding";
-import { REGALOS } from "@/lib/regalos";
+import { AGENDA, REGALOS } from "@/lib/regalos";
 
 type Plan = "anual" | "mensual";
 
@@ -159,7 +159,7 @@ export function Planes() {
           onClick={() => setPlan("anual")}
           nombre="Anual"
           precio={PLANES.anual.mes}
-          total="$24.99 al año"
+          total="$24.99 al año + Agenda 2027"
           insignia="RECOMENDADO • AHORRA 48%"
           destacada
         />
@@ -200,23 +200,31 @@ export function Planes() {
         </motion.ol>
       </motion.section>
 
-      {/* Regalos incluidos en ambos planes: portadas reales en abanico + qué son, en una línea. */}
+      {/* Regalos: portadas reales en abanico + qué son, en una línea. Con el anual se suma la Agenda 2027 (va primero). */}
       <motion.div {...entrar(3)} className="relieve-crema mt-3 flex items-center gap-3 rounded-[var(--radius-card)] p-3">
         <div className="flex shrink-0 pl-1" aria-hidden="true">
-          {REGALOS.map((g, i) => (
+          {(plan === "anual" ? [AGENDA, ...REGALOS] : REGALOS).map((g, i, lista) => (
             <Image
               key={g.id}
               src={g.portada}
               alt=""
               width={30}
               height={39}
-              className="-ml-3 h-[39px] w-[30px] rounded-[4px] object-cover shadow-[0_2px_6px_rgba(60,35,15,.35)] ring-1 ring-[var(--surface)] first:ml-0"
-              style={{ zIndex: REGALOS.length - i }}
+              className={`-ml-3 rounded-[4px] object-cover shadow-[0_2px_6px_rgba(60,35,15,.35)] ring-1 ring-[var(--surface)] first:ml-0 ${g.soloAnual ? "h-[57px] w-11 -rotate-3" : "h-[39px] w-[30px]"}`}
+              style={{ zIndex: lista.length - i }}
             />
           ))}
         </div>
         <p className="min-w-0 text-sm leading-snug">
-          <strong className="font-semibold">De regalo:</strong> tu cuaderno «30 noches en paz» y 3 PDF para orar
+          {plan === "anual" ? (
+            <>
+              <strong className="font-semibold">De regalo con el anual:</strong> tu Agenda 2027 Yo Soy, tu cuaderno y 3 PDF para orar
+            </>
+          ) : (
+            <>
+              <strong className="font-semibold">De regalo:</strong> tu cuaderno «30 noches en paz» y 3 PDF para orar
+            </>
+          )}
         </p>
       </motion.div>
 
