@@ -112,7 +112,7 @@ export function Felicitacion({ abierta, nombre, dias, onCerrar }: { abierta: boo
                 {semana ? "Una semana más sin soltar la mano de Dios." : "Hoy le diste a Dios tus 3 minutos. Él ya estaba esperándote."}
               </p>
               <p className="relieve-tile mx-auto mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold">
-                <Flame size={16} aria-hidden="true" /> {dias} {dias === 1 ? "día" : "días"} seguidos
+                <Flame size={16} aria-hidden="true" /> {dias} {dias === 1 ? "día seguido" : "días seguidos"}
               </p>
             </motion.div>
 

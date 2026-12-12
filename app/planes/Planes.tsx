@@ -153,7 +153,7 @@ export function Planes() {
           <span aria-hidden="true" className="absolute inset-x-0 top-2 text-center text-sm font-semibold tabular-nums text-[var(--on-photo)] [text-shadow:0_1px_4px_rgb(0_0_0/0.5)]">{horaMomento}</span>
         </div>
         <p className="text-pretty text-sm leading-snug text-[var(--text-secondary)]">
-          <strong className="font-semibold text-[var(--text-primary)]">Gratis siempre:</strong> la Biblia, tu versículo del día y tu primer fondo.
+          <strong className="font-semibold text-[var(--text-primary)]">Gratis siempre:</strong> la Biblia, tu versículo y tu pausa diaria. Con tu plan, tu oración la escribe Luz solo para ti.
         </p>
       </motion.div>
 
@@ -200,7 +200,7 @@ export function Planes() {
             animate={{ scaleY: 1 }}
             transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
           />
-          <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · tu oración y tu versículo de cada día" detalle="Hotmart te pide tu tarjeta, pero hoy no se cobra nada" />
+          <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · tu oración escrita solo para ti" detalle="Hotmart te pide tu tarjeta, pero hoy no se cobra nada" />
           <NodoTimeline icono={<Bell size={12} strokeWidth={2.6} color="var(--on-accent)" />} lleno titulo={`${fechas.aviso || "Día 5"} · te avisamos`} detalle="Por correo, antes del primer cobro" />
           <NodoTimeline titulo={`${fechas.cobro || "Día 7"} · primer cobro de US$34.99`} detalle="Cancelas antes de ese día y no pagas nada" />
         </motion.ol>
@@ -211,7 +211,7 @@ export function Planes() {
           className={`relative flex flex-col gap-2 [grid-area:1/1] ${plan === "mensual" ? "" : "pointer-events-none invisible"}`}
         >
           <span aria-hidden="true" className="absolute left-[11px] top-3 w-0.5 rounded-full" style={{ height: "calc(100% - 28px)", background: "linear-gradient(180deg, var(--oliva) 50%, color-mix(in oklab, var(--text-primary) 15%, transparent) 50%)" }} />
-          <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · pagas US$6.99 y entras completo" detalle="Tu oración y tu versículo de cada día" />
+          <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · pagas US$6.99 y entras completo" detalle="Tu oración escrita solo para ti, cada día" />
           <NodoTimeline icono={<Repeat size={12} strokeWidth={2.6} color="var(--on-accent)" />} lleno titulo={`${renovacion} · US$6.99`} detalle="Se renueva solo cada mes" />
           <NodoTimeline titulo="Cancela cuando quieras" detalle="Te guiamos desde Yo › Mi plan, sin preguntas" />
         </motion.ol>

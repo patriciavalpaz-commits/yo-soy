@@ -45,7 +45,7 @@ const TEXTOS: Record<Contexto, { titulo: React.ReactNode; porque: string }> = {
         Guarda tu pausa, <Resalta>gratis</Resalta>
       </>
     ),
-    porque: "Tu Biblia y tu versículo del día, gratis para siempre. La cuenta solo sirve para guardar tu progreso.",
+    porque: "Tu Biblia, tu versículo y tu pausa diaria, gratis para siempre. La cuenta guarda tu racha.",
   },
   comprador: {
     titulo: (

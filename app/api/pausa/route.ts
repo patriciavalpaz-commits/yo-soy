@@ -1,5 +1,7 @@
 // La oración y la reflexión del día. Dos modos:
-//  · app     → solo con plan completo verificado en el servidor; sin plan devuelve solo la primera frase (vista previa).
+//  · app     → con plan completo: la oración ÚNICA escrita con IA. Cuenta gratis: la pausa de siempre (oración base +
+//              reflexión, sin IA ni costo) para que el hábito y la racha existan también gratis (crítica de expertos #8,
+//              aprobado por la dueña 2026-12-12). Sin sesión: solo la primera frase (vista previa).
 //  · muestra → la PRIMERA pausa del recorrido de inicio (02B: valor antes de pagar). Es la muestra gratis diseñada.
 import { NextResponse, type NextRequest } from "next/server";
 import { accesoActual } from "@/lib/pausa/acceso";
@@ -40,6 +42,7 @@ export async function GET(request: NextRequest) {
     console.error("[pausa] no se pudo revisar el plan", e instanceof Error ? e.message : e);
     return NextResponse.json({ error: "no se pudo revisar" }, { status: 503, headers: SIN_CACHE });
   }
+  if (acceso === "gratis") return NextResponse.json({ acceso, oracion, reflexion: REFLEXIONES[animo], unica: false }, { headers: SIN_CACHE });
   if (acceso !== "completo") return NextResponse.json({ acceso, vistaPrevia: oracion[0] }, { headers: SIN_CACHE });
   // Con plan: la oración ÚNICA del día escrita con IA; si no se puede, la de siempre (nunca queda sin oración).
   const {

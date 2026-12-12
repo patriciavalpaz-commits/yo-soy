@@ -135,7 +135,7 @@ export default function PaginaDeVentas() {
           detalle: `${AGENDA.paginas} páginas: tu semana ordenada con Dios, la Biblia en un año y tu diario de oración.`,
         }}
         notaPrecio="Precios en dólares (US$). Hotmart te muestra el monto en tu moneda antes de pagar."
-        notaGratis={<><strong className="font-semibold text-[var(--text-primary)]">Gratis para siempre, sin plan:</strong> la Biblia Reina-Valera 1909 y tu versículo del día.</>}
+        notaGratis={<><strong className="font-semibold text-[var(--text-primary)]">Gratis para siempre, sin plan:</strong> la Biblia Reina-Valera 1909, tu versículo del día y tu pausa diaria con tu racha.</>}
         anual={{
           nombre: "Anual",
           badge: "RECOMENDADO",
@@ -145,9 +145,9 @@ export default function PaginaDeVentas() {
           ctaLabel: "Empezar mis 7 días gratis",
           ctaHref: "/onboarding?plan=anual",
           features: [
-            "Tu oración hecha para lo que sientes, cada día",
+            "Tu oración escrita solo para ti, cada día",
             "Tu versículo del día como fondo del celular",
-            "Tu pausa de 3 minutos con tu racha",
+            "Tus regalos para orar en papel",
           ],
         }}
         mensual={{
@@ -155,7 +155,7 @@ export default function PaginaDeVentas() {
           precioMes: "US$6.99",
           ctaLabel: "Empezar con el mensual",
           ctaHref: "/onboarding?plan=mensual",
-          features: ["Tu oración diaria, tu fondo de pantalla y tu racha", "Sin la Agenda 2027 (es del anual)", "Sin prueba gratis: pagas desde hoy", "Se renueva cada mes", "Cancelas cuando quieras, sin preguntas"],
+          features: ["Tu oración escrita solo para ti y tu fondo del día", "Tus regalos para orar en papel", "Sin la Agenda 2027 (es del anual)", "Sin prueba gratis: pagas desde hoy", "Se renueva cada mes", "Cancelas cuando quieras, sin preguntas"],
         }}
       />
 
@@ -173,7 +173,7 @@ export default function PaginaDeVentas() {
           {
             pregunta: "¿Tengo que pagar para leer la Biblia?",
             respuestaMarked:
-              "No. La Biblia Reina-Valera 1909 completa y tu versículo del día son [b]gratis para siempre[/b], tengas plan o no. Nunca te pediremos pagar por la Palabra.",
+              "No. La Biblia Reina-Valera 1909 completa, tu versículo del día y tu pausa diaria son [b]gratis para siempre[/b], tengas plan o no. Nunca te pediremos pagar por la Palabra.",
           },
           {
             pregunta: "¿Me van a cobrar sin avisarme? ¿Es seguro?",

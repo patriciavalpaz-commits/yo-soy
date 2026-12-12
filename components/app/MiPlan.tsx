@@ -29,7 +29,7 @@ type Paso = "cerrado" | "motivo" | "camino";
 
 const RESPUESTA: Record<MotivoCancelacion, string> = {
   no_uso: "Te entendemos. Tu pausa dura 3 minutos: si cambias el momento del día en “Tu pausa”, quizá encaje mejor en tu rutina.",
-  caro: "Gracias por decírnoslo. Recuerda que la Biblia completa y tu versículo del día siguen gratis para siempre, aunque canceles.",
+  caro: "Gracias por decírnoslo. Recuerda que la Biblia completa, tu versículo y tu pausa diaria siguen gratis para siempre, aunque canceles.",
   falta: "Gracias por contarnos. Leemos cada respuesta para decidir qué agregar.",
   otra_app: "Nos alegra que sigas buscando a Dios cada día, sea donde sea.",
   otro: "Gracias por contarnos.",
@@ -253,10 +253,10 @@ export function MiPlan({ completoLocal }: { completoLocal: boolean }) {
     detalle = s?.vence ? `Sigues con todo hasta el ${fechaLarga(new Date(s.vence))}. No se te vuelve a cobrar.` : "No se te vuelve a cobrar.";
   } else if (terminado) {
     titulo = "Tu plan terminó";
-    detalle = "La Biblia completa y tu versículo del día siguen gratis para siempre.";
+    detalle = "La Biblia completa, tu versículo y tu pausa diaria siguen gratis para siempre.";
   } else {
     titulo = "Plan gratis";
-    detalle = "La Biblia completa y tu versículo del día, gratis siempre.";
+    detalle = "La Biblia completa, tu versículo y tu pausa diaria con tu racha, gratis siempre.";
   }
 
   return (

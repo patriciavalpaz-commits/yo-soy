@@ -25,12 +25,15 @@ import { usePausaDelDia } from "@/lib/usePausaDelDia";
 import {
   calcularRacha,
   completarPausa,
+  deshacerPausa,
   hoyISO,
   pausaDe,
   registrarAnimo,
 } from "@/lib/progreso";
 import { useEnCliente } from "@/lib/useEnCliente";
 import { BloqueoPlan } from "@/components/app/BloqueoPlan";
+import { CifraAnimada } from "@/components/landing/CifraAnimada";
+import { InvitacionOracionUnica } from "@/components/app/InvitacionOracionUnica";
 import { Felicitacion } from "@/components/app/Felicitacion";
 import { BotonCompartir } from "@/components/app/BotonCompartir";
 import { useProgreso } from "@/lib/useProgreso";
@@ -56,8 +59,16 @@ export default function Orar() {
   const enCliente = useEnCliente();
   const pausas = useProgreso();
   const [recienHecha, setRecienHecha] = useState(false);
-  const [cambiando, setCambiando] = useState(false);
   const [festejo, setFestejo] = useState(false);
+  // "Deshacer" del Amén: aviso flotante que dura 6 s (toque por error)
+  const [puedeDeshacer, setPuedeDeshacer] = useState(false);
+  // El reloj corre recién cuando se cierra la felicitación (si no, el aviso podría vencer sin haberse visto).
+  useEffect(() => {
+    if (!puedeDeshacer || festejo) return;
+    const t = setTimeout(() => setPuedeDeshacer(false), 6000);
+    return () => clearTimeout(t);
+  }, [puedeDeshacer, festejo]);
+  const [cambiando, setCambiando] = useState(false);
   const celebracionRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (recienHecha)
@@ -135,7 +146,7 @@ export default function Orar() {
           {...entrar(2)}
           className="mt-2 text-base text-[var(--text-secondary)]"
         >
-          Con eso elijo tu versículo y escribo tu oración.
+          Con eso elijo tu versículo y tu oración.
         </motion.p>
         </div>
         <motion.div
@@ -179,7 +190,7 @@ export default function Orar() {
           <ol className="mt-3 flex flex-col gap-3">
             {[
               ["Un versículo", "elegido para cómo llegas"],
-              ["Una oración", "escrita para lo que hoy te pesa"],
+              ["Una oración", "para lo que hoy te pesa"],
               ["Una reflexión", "corta, para llevar en el día"],
             ].map(([t, d], i) => (
               <li key={t} className="flex items-center gap-3">
@@ -195,7 +206,7 @@ export default function Orar() {
           </ol>
           <p className="mt-3 text-xs font-semibold text-[var(--text-secondary)]">
             1 minuto cada paso · {racha.dias}{" "}
-            {racha.dias === 1 ? "día" : "días"} seguidos
+            {racha.dias === 1 ? "día seguido" : "días seguidos"}
           </p>
         </motion.section>
       </div>
@@ -345,12 +356,21 @@ export default function Orar() {
                 aria-hidden="true"
               />
             </motion.span>
-            <p className="mt-2 text-lg font-semibold [font-family:var(--font-display)]">
-              {racha.dias} {racha.dias === 1 ? "día" : "días"} seguidos con Dios
+            <p className="mt-2 flex flex-col items-center leading-none">
+              <span className="text-[30px] font-bold tabular-nums [font-family:var(--font-display)]">
+                {recienHecha ? <CifraAnimada valor={String(racha.dias)} duracion={0.7} /> : racha.dias}
+              </span>
+              <span className="mt-2 text-sm font-semibold">{racha.dias === 1 ? "día seguido" : "días seguidos"} con Dios</span>
             </p>
             <p className="text-sm text-[var(--text-secondary)]">
               Mañana te espera un versículo nuevo.
             </p>
+            {/* Cuenta gratis: con la pausa hecha (el pico), la invitación a la oración escrita solo para ella */}
+            {contenido.estado === "completo" && contenido.gratis && (
+              <motion.div initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="mt-4 w-full text-left">
+                <InvitacionOracionUnica nombre={respuestas.nombre} animo={pausa.animo} />
+              </motion.div>
+            )}
             <Link
               href="/app"
               className="mt-2 flex min-h-11 items-center px-4 text-sm font-semibold text-[var(--accent)] underline-offset-4 hover:underline"
@@ -368,6 +388,7 @@ export default function Orar() {
                 console.warn("[orar] no se pudo marcar la celebración", e);
               }
               setRecienHecha(true);
+              setPuedeDeshacer(true);
               setFestejo(true);
             }}
           >
@@ -375,6 +396,27 @@ export default function Orar() {
           </BotonPrincipal>
         )}
       </div>
+      {puedeDeshacer && hecha && !festejo && (
+        <motion.div
+          role="status"
+          initial={reduce ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-x-4 bottom-24 z-30 mx-auto flex max-w-[400px] items-center justify-between gap-3 rounded-[var(--radius-button)] bg-[var(--text-primary)] px-4 py-2 text-sm text-[var(--bg)] shadow-[var(--shadow-2)]">
+          Pausa marcada como hecha
+          <button
+            type="button"
+            onClick={() => {
+              deshacerPausa(pausa.animo, hoy);
+              setRecienHecha(false);
+              setPuedeDeshacer(false);
+            }}
+            className="flex min-h-11 items-center px-2 font-semibold text-[var(--oro-luz)]"
+          >
+            Deshacer
+          </button>
+        </motion.div>
+      )}
       <Felicitacion abierta={festejo} nombre={respuestas.nombre} dias={racha.dias} onCerrar={() => setFestejo(false)} />
     </div>
   );

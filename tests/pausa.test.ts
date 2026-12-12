@@ -23,10 +23,17 @@ describe("/api/pausa — el plan se decide en el servidor", () => {
   it("rechaza datos inventados", async () => {
     expect((await pedir("animo=hackeo&peso=trabajo&momento=dormir")).status).toBe(400);
   });
-  it("sin plan: solo la primera frase, nunca la oración completa ni la reflexión", async () => {
+  it("cuenta gratis: la pausa de siempre (oración base + reflexión), nunca la oración única con IA", async () => {
     acceso.mockResolvedValue("gratis");
     const d = await (await pedir(`${VALIDO}&modo=app`)).json();
     expect(d.acceso).toBe("gratis");
+    expect(Array.isArray(d.oracion)).toBe(true);
+    expect(typeof d.reflexion).toBe("string");
+    expect(d.unica).toBe(false);
+  });
+  it("sin sesión: solo la primera frase, nunca la oración completa ni la reflexión", async () => {
+    acceso.mockResolvedValue("sin_sesion");
+    const d = await (await pedir(`${VALIDO}&modo=app`)).json();
     expect(typeof d.vistaPrevia).toBe("string");
     expect(d.oracion).toBeUndefined();
     expect(d.reflexion).toBeUndefined();

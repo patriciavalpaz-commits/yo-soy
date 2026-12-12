@@ -30,7 +30,7 @@ export default function Reembolsos() {
 
       <h2>Qué pasa después</h2>
       <p>
-        Al aprobarse el reembolso, termina el acceso al plan completo. Tu cuenta, la Biblia completa y tu versículo del día siguen siendo tuyos,
+        Al aprobarse el reembolso, termina el acceso al plan completo. Tu cuenta, la Biblia completa, tu versículo del día y tu pausa diaria siguen siendo tuyos,
         gratis.
       </p>
 

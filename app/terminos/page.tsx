@@ -32,7 +32,11 @@ export default function Terminos() {
       </p>
 
       <h2>Lo que siempre es gratis</h2>
-      <p>La Biblia Reina-Valera 1909 completa y tu versículo del día son gratis para siempre, tengas o no un plan de pago.</p>
+      <p>
+        La Biblia Reina-Valera 1909 completa, tu versículo del día y tu pausa diaria (con la oración de siempre, la reflexión y tu racha) son
+        gratis para siempre, tengas o no un plan de pago. El plan suma la oración escrita solo para ti cada día, un fondo nuevo cada día y los
+        regalos.
+      </p>
 
       <h2>Planes de pago y renovación automática</h2>
       <ul>

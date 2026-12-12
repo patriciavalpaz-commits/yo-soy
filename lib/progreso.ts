@@ -81,6 +81,15 @@ export function completarPausa(animo: Animo, fecha = hoyISO()): boolean {
   return ok;
 }
 
+/** Deshace el "Amén" de hoy (toque por error): la pausa vuelve a quedar sin completar, con su ánimo. */
+export function deshacerPausa(animo: Animo, fecha = hoyISO()): boolean {
+  const pausas = leerPausas().filter((p) => p.fecha !== fecha);
+  const nueva = { fecha, animo, completada: false };
+  const ok = guardar([...pausas, nueva].sort((a, b) => a.fecha.localeCompare(b.fecha)));
+  avisarCambio(nueva);
+  return ok;
+}
+
 export function pausaDe(fecha: string, pausas = leerPausas()): Pausa | undefined {
   return pausas.find((p) => p.fecha === fecha);
 }

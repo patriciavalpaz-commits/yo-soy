@@ -39,7 +39,7 @@ export function BloqueoPlan({ titulo, vistaPrevia, children }: { titulo: string;
         >
           Empezar mis 7 días gratis
         </EnlaceVivo>
-        <p className="mt-2 text-center text-xs text-[var(--text-secondary)]">La Biblia y tu versículo del día siguen gratis siempre.</p>
+        <p className="mt-2 text-center text-xs text-[var(--text-secondary)]">La Biblia, tu versículo y tu pausa diaria siguen gratis siempre.</p>
       </div>
     </div>
   );

@@ -6,7 +6,7 @@ import type { Animo, Momento, Peso } from "./onboarding";
 
 export type ContenidoPausa =
   | { estado: "cargando" }
-  | { estado: "completo"; oracion: string[]; reflexion: string }
+  | { estado: "completo"; oracion: string[]; reflexion: string; /** cuenta gratis: pausa de siempre, sin la oración única */ gratis?: boolean }
   | { estado: "gratis"; vistaPrevia: string }
   | { estado: "error" };
 
@@ -25,7 +25,8 @@ export function usePausaDelDia(datos: { animo: Animo; peso: Peso; momento: Momen
       .then(async (r) => {
         if (!r.ok) throw new Error(String(r.status));
         const d = (await r.json()) as { acceso: string; oracion?: string[]; reflexion?: string; vistaPrevia?: string };
-        if ((d.acceso === "completo" || d.acceso === "muestra") && d.oracion && d.reflexion) return { estado: "completo" as const, oracion: d.oracion, reflexion: d.reflexion };
+        if ((d.acceso === "completo" || d.acceso === "muestra" || d.acceso === "gratis") && d.oracion && d.reflexion)
+          return { estado: "completo" as const, oracion: d.oracion, reflexion: d.reflexion, gratis: d.acceso === "gratis" };
         return { estado: "gratis" as const, vistaPrevia: d.vistaPrevia ?? "" };
       })
       .catch((e: unknown) => {
