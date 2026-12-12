@@ -4,7 +4,7 @@
 // en el orden de las 10 secciones de 19. Todo el copy sale de docs/copy/landing.md
 // (trazado a FICHA-AVATAR.md). Modelo 2 (onboarding-first): todos los CTA → /onboarding.
 
-import { BookOpen, CreditCard, Lock, MoonStar } from "lucide-react";
+import { BookOpen, CreditCard, Gift, Lock, MoonStar } from "lucide-react";
 import { Hero } from "@/components/landing/Hero";
 import { Problema } from "@/components/landing/Problema";
 import { Agitacion } from "@/components/landing/Agitacion";
@@ -41,7 +41,14 @@ export default function PaginaDeVentas() {
         subtitleMarked="La Pausa Yo Soy, para lo que sientes hoy. [b]La Biblia, gratis siempre[/b]."
         ctaLabel={CTA_LABEL}
         ctaHref={CTA_HREF}
-        socialProof={<span>Sin tarjeta para empezar · Te avisamos antes del primer cobro</span>}
+        socialProof={
+          <span className="flex flex-col items-center gap-2 md:items-start">
+            <span className="block text-balance text-center text-[13px] md:text-left">
+              <Gift size={14} strokeWidth={2.4} className="mr-1 inline align-[-2px] text-[var(--oro-luz)]" aria-hidden="true" />
+              <span>Plan anual: <strong className="font-semibold text-[var(--oro-luz)]">7 días gratis + Agenda 2027 de regalo</strong> · te avisamos antes de cobrar</span>
+            </span>
+          </span>
+        }
         visual={<HeroVisual />}
       />
 
@@ -118,7 +125,7 @@ export default function PaginaDeVentas() {
       {/* 6. OFERTA — anual primero; la prueba gratis existe solo en el anual (FICHA-MERCADO §4) */}
       <Oferta
         kicker="LA PAUSA YO SOY"
-        tituloMarked="Tu paz por menos de [acento]$0.07 al día[/acento]"
+        tituloMarked="Tu paz por menos de [acento]US$0.07 al día[/acento]"
         trialDias={7}
         trialSoloAnual
         regalos={REGALOS.map((g) => ({ titulo: g.titulo, paginas: g.paginas, portada: g.portada }))}
@@ -127,30 +134,28 @@ export default function PaginaDeVentas() {
           portada: AGENDA.portada,
           detalle: `${AGENDA.paginas} páginas: tu semana ordenada con Dios, la Biblia en un año y tu diario de oración.`,
         }}
+        notaPrecio="Precios en dólares (US$). Hotmart te muestra el monto en tu moneda antes de pagar."
         notaGratis={<><strong className="font-semibold text-[var(--text-primary)]">Gratis para siempre, sin plan:</strong> la Biblia Reina-Valera 1909 y tu versículo del día.</>}
         anual={{
           nombre: "Anual",
           badge: "RECOMENDADO",
-          precioMes: "$2.08",
-          totalAnual: "Se cobra $24.99 al año, al terminar tus 7 días gratis",
+          precioMes: "US$2.08",
+          totalAnual: "Hotmart te pide tu tarjeta, pero hoy no se cobra nada. US$24.99 al año al terminar tus 7 días gratis.",
           ahorro: "Te ahorras más de 5 meses",
-          descomposicionDia: "menos de $0.07 al día",
           ctaLabel: "Empezar mis 7 días gratis",
           ctaHref: "/onboarding?plan=anual",
           features: [
             "Tu oración hecha para lo que sientes, cada día",
             "Tu versículo del día como fondo del celular",
             "Tu pausa de 3 minutos con tu racha",
-            "Te avisamos por correo antes del primer cobro",
-            "De regalo: tu cuaderno y 3 PDF para orar",
           ],
         }}
         mensual={{
           nombre: "Mensual",
-          precioMes: "$3.99",
+          precioMes: "US$3.99",
           ctaLabel: "Empezar con el mensual",
           ctaHref: "/onboarding?plan=mensual",
-          features: ["Tu oración diaria, tu fondo de pantalla y tu racha", "De regalo: tu cuaderno y 3 PDF para orar", "Sin la Agenda 2027 (es del anual)", "Sin prueba gratis: pagas desde hoy", "Se renueva cada mes", "Cancelas cuando quieras, sin preguntas"],
+          features: ["Tu oración diaria, tu fondo de pantalla y tu racha", "Sin la Agenda 2027 (es del anual)", "Sin prueba gratis: pagas desde hoy", "Se renueva cada mes", "Cancelas cuando quieras, sin preguntas"],
         }}
       />
 

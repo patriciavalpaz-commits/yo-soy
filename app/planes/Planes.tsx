@@ -7,6 +7,8 @@
 
 import { useEffect, useState } from "react";
 import { rastrear } from "@/lib/analitica";
+import { guardarIntencion, urlCheckout } from "@/lib/checkout";
+import { supabaseNavegador } from "@/lib/supabase/client";
 import { useEnCliente } from "@/lib/useEnCliente";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -22,8 +24,8 @@ import { AGENDA, REGALOS } from "@/lib/regalos";
 type Plan = "anual" | "mensual";
 
 const PLANES = {
-  anual: { mes: "$2.08", total: "$24.99", cta: "Comenzar mis 7 días gratis" },
-  mensual: { mes: "$3.99", total: "$3.99", cta: "Empezar mi mes por $3.99" },
+  anual: { mes: "US$2.08", total: "US$24.99", cta: "Empezar mis 7 días gratis" },
+  mensual: { mes: "US$3.99", total: "US$3.99", cta: "Empezar mi mes por US$3.99" },
 } as const;
 
 function planGuardado(): Plan | null {
@@ -71,6 +73,18 @@ export function Planes() {
     }, 8000);
     return () => clearTimeout(t);
   }, [abriendo]);
+  // Si ya tiene cuenta (entró gratis antes), Hotmart abre con SU correo: así el pago activa esa misma cuenta.
+  const [correoCuenta, setCorreoCuenta] = useState<string | null>(null);
+  useEffect(() => {
+    let activo = true;
+    supabaseNavegador()
+      ?.auth.getUser()
+      .then(({ data }) => activo && setCorreoCuenta(data.user?.email ?? null))
+      .catch(() => undefined);
+    return () => {
+      activo = false;
+    };
+  }, []);
   const dia = enCliente ? new Date().getDate() : 0;
   // Altas del 29 al 31: esos días no existen todos los meses.
   const renovacion = dia === 0 ? "Cada mes" : dia > 28 ? "El último día de cada mes" : `El ${dia} de cada mes`;
@@ -82,7 +96,10 @@ export function Planes() {
   const titulo = TITULO_POR_MOMENTO[respuestas?.momento ?? "dormir"];
   const fechas = enCliente ? { aviso: fechaCorta(5), cobro: fechaCorta(7) } : { aviso: "", cobro: "" };
 
-  const destino = `/entrar?plan=${plan}`;
+  // Directo a la página de pago de Hotmart (crítica 2026-12-12): el aviso de Hotmart crea la cuenta con el correo de la
+  // compra y el correo de bienvenida la lleva a entrar. Sin enlaces de pago configurados, se vuelve al camino anterior.
+  const pago = enCliente ? urlCheckout(plan, correoCuenta) : null;
+  const destino = pago ?? `/entrar?plan=${plan}`;
   const entrar = (i: number) =>
     reduce
       ? { initial: { opacity: 0 }, animate: { opacity: 1 } }
@@ -136,7 +153,7 @@ export function Planes() {
           <span aria-hidden="true" className="absolute inset-x-0 top-2 text-center text-sm font-semibold tabular-nums text-[var(--on-photo)] [text-shadow:0_1px_4px_rgb(0_0_0/0.5)]">{horaMomento}</span>
         </div>
         <p className="text-pretty text-sm leading-snug text-[var(--text-secondary)]">
-          La Biblia y tu versículo del día siguen gratis. Sin plan <strong className="font-semibold text-[var(--text-primary)]">dejas atrás tu oración diaria y tu versículo en la pantalla de bloqueo.</strong>
+          <strong className="font-semibold text-[var(--text-primary)]">Gratis siempre:</strong> la Biblia, tu versículo del día y tu primer fondo.
         </p>
       </motion.div>
 
@@ -159,7 +176,7 @@ export function Planes() {
           onClick={() => setPlan("anual")}
           nombre="Anual"
           precio={PLANES.anual.mes}
-          total="$24.99 al año + Agenda 2027"
+          total="US$24.99 al año + Agenda 2027"
           insignia="RECOMENDADO • AHORRA 48%"
           destacada
         />
@@ -183,9 +200,9 @@ export function Planes() {
             animate={{ scaleY: 1 }}
             transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
           />
-          <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · tu oración y tu versículo de cada día" detalle="Acceso completo sin pagar nada" />
+          <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · tu oración y tu versículo de cada día" detalle="Hotmart te pide tu tarjeta, pero hoy no se cobra nada" />
           <NodoTimeline icono={<Bell size={12} strokeWidth={2.6} color="var(--on-accent)" />} lleno titulo={`${fechas.aviso || "Día 5"} · te avisamos`} detalle="Por correo, antes del primer cobro" />
-          <NodoTimeline titulo={`${fechas.cobro || "Día 7"} · primer cobro de $24.99`} detalle="Cancelas antes de ese día y no pagas nada" />
+          <NodoTimeline titulo={`${fechas.cobro || "Día 7"} · primer cobro de US$24.99`} detalle="Cancelas antes de ese día y no pagas nada" />
         </motion.ol>
         <motion.ol
           aria-hidden={plan !== "mensual"}
@@ -194,39 +211,11 @@ export function Planes() {
           className={`relative flex flex-col gap-2 [grid-area:1/1] ${plan === "mensual" ? "" : "pointer-events-none invisible"}`}
         >
           <span aria-hidden="true" className="absolute left-[11px] top-3 w-0.5 rounded-full" style={{ height: "calc(100% - 28px)", background: "linear-gradient(180deg, var(--oliva) 50%, color-mix(in oklab, var(--text-primary) 15%, transparent) 50%)" }} />
-          <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · pagas $3.99 y entras completo" detalle="Tu oración y tu versículo de cada día" />
-          <NodoTimeline icono={<Repeat size={12} strokeWidth={2.6} color="var(--on-accent)" />} lleno titulo={`${renovacion} · $3.99`} detalle="Se renueva solo cada mes" />
+          <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · pagas US$3.99 y entras completo" detalle="Tu oración y tu versículo de cada día" />
+          <NodoTimeline icono={<Repeat size={12} strokeWidth={2.6} color="var(--on-accent)" />} lleno titulo={`${renovacion} · US$3.99`} detalle="Se renueva solo cada mes" />
           <NodoTimeline titulo="Cancela cuando quieras" detalle="Te guiamos desde Yo › Mi plan, sin preguntas" />
         </motion.ol>
       </motion.section>
-
-      {/* Regalos: portadas reales en abanico + qué son, en una línea. Con el anual se suma la Agenda 2027 (va primero). */}
-      <motion.div {...entrar(3)} className="relieve-crema mt-3 flex items-center gap-3 rounded-[var(--radius-card)] p-3">
-        <div className="flex shrink-0 pl-1" aria-hidden="true">
-          {(plan === "anual" ? [AGENDA, ...REGALOS] : REGALOS).map((g, i, lista) => (
-            <Image
-              key={g.id}
-              src={g.portada}
-              alt=""
-              width={30}
-              height={39}
-              className={`-ml-3 rounded-[4px] object-cover shadow-[0_2px_6px_rgba(60,35,15,.35)] ring-1 ring-[var(--surface)] first:ml-0 ${g.soloAnual ? "h-[57px] w-11 -rotate-3" : "h-[39px] w-[30px]"}`}
-              style={{ zIndex: lista.length - i }}
-            />
-          ))}
-        </div>
-        <p className="min-w-0 text-sm leading-snug">
-          {plan === "anual" ? (
-            <>
-              <strong className="font-semibold">De regalo con el anual:</strong> tu Agenda 2027 Yo Soy, tu cuaderno y 3 PDF para orar
-            </>
-          ) : (
-            <>
-              <strong className="font-semibold">De regalo:</strong> tu cuaderno «30 noches en paz» y 3 PDF para orar
-            </>
-          )}
-        </p>
-      </motion.div>
 
       {/* (6)(7)(9) CTA + verdad del puente + garantía junto al botón */}
       <motion.div {...entrar(4)} className="mt-3">
@@ -244,7 +233,9 @@ export function Planes() {
                 }
                 setAbriendo(true);
                 setFallo(false);
+                guardarIntencion(plan);
                 rastrear("paywall_plan_elegido", { plan_elegido: plan });
+                if (pago) rastrear("checkout_iniciado", { plan_elegido: plan });
               }
             }}
             className="flex h-14 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] text-base font-bold text-[var(--on-cta)] shadow-[var(--relieve-cta)] [background:var(--cta-bg)] active:translate-y-0.5"
@@ -275,7 +266,7 @@ export function Planes() {
           </p>
         )}
         <p className="mt-2 text-center text-sm text-[var(--text-secondary)]">
-          {plan === "anual" ? "Sin cobros hoy · Cancela cuando quieras" : "Sin permanencia · pagas $3.99 hoy"}
+          {plan === "anual" ? "Sin cobros hoy · Cancela cuando quieras" : "Sin permanencia · pagas US$3.99 hoy"}
         </p>
         <p className="mt-1 text-balance text-center text-sm font-semibold text-[var(--text-secondary)]">
           <ShieldCheck size={16} color="var(--oliva)" className="mr-1 inline align-[-3px]" aria-hidden="true" />
@@ -283,7 +274,35 @@ export function Planes() {
         </p>
         <p className="mt-1 text-center text-xs text-[var(--text-secondary)]">
           <Lock size={12} className="mr-1 inline align-[-1px]" aria-hidden="true" />
-          Pago seguro con Hotmart
+          Pagas seguro en Hotmart, en tu moneda. Después entras con el correo de tu compra.
+        </p>
+      </motion.div>
+
+      {/* Regalos: portadas reales en abanico + qué son, en una línea. Con el anual se suma la Agenda 2027 (va primero). */}
+      <motion.div {...entrar(3)} className="relieve-crema mt-3 flex items-center gap-3 rounded-[var(--radius-card)] p-3">
+        <div className="flex shrink-0 pl-1" aria-hidden="true">
+          {(plan === "anual" ? [AGENDA, ...REGALOS] : REGALOS).map((g, i, lista) => (
+            <Image
+              key={g.id}
+              src={g.portada}
+              alt=""
+              width={30}
+              height={39}
+              className={`-ml-3 rounded-[4px] object-cover shadow-[0_2px_6px_rgba(60,35,15,.35)] ring-1 ring-[var(--surface)] first:ml-0 ${g.soloAnual ? "h-[57px] w-11 -rotate-3" : "h-[39px] w-[30px]"}`}
+              style={{ zIndex: lista.length - i }}
+            />
+          ))}
+        </div>
+        <p className="min-w-0 text-sm leading-snug">
+          {plan === "anual" ? (
+            <>
+              <strong className="font-semibold">De regalo con el anual:</strong> tu Agenda 2027 Yo Soy, tu cuaderno y 3 PDF para orar
+            </>
+          ) : (
+            <>
+              <strong className="font-semibold">De regalo:</strong> tu cuaderno «30 noches en paz» y 3 PDF para orar
+            </>
+          )}
         </p>
       </motion.div>
 

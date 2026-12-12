@@ -11,7 +11,7 @@
 import type { ReactNode } from 'react';
 import { motion } from 'motion/react';
 import Image from 'next/image';
-import { Gift, Star } from 'lucide-react';
+import { Gift, Minus, Star } from 'lucide-react';
 import { CheckCustom, CtaButton, AvisoEnvio, Esperando, Hairline, Kicker, SectionShell, useEnvio, useReveal, VIEWPORT_ONCE } from './ui';
 import { MarkedCopy, warnCopy, warnRango } from './MarkedCopy';
 import { CifraAnimada } from './CifraAnimada';
@@ -58,6 +58,8 @@ export interface OfertaProps {
   regalos?: { titulo: string; paginas: number; portada: string }[];
   /** Extensión Yo Soy: regalo exclusivo del plan anual (la Agenda 2027), destacado arriba de los planes. */
   regaloAnual?: { titulo: string; portada: string; detalle: string };
+  /** Extensión Yo Soy: aclara la moneda bajo las tarjetas (LATAM lee "$" como su moneda local). */
+  notaPrecio?: string;
   /** default 'oferta' — lo observa StickyCtaMobile. */
   id?: string;
 }
@@ -71,18 +73,20 @@ function Regalos({ items }: { items: NonNullable<OfertaProps['regalos']> }) {
         </span>
         Con cualquier plan: tu cuaderno y {items.length - 1} PDF de regalo
       </p>
-      <ul className="mt-4 grid grid-cols-4 gap-3">
+      <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-4">
         {items.map((r) => (
-          <li key={r.titulo} className="flex flex-col items-center text-center">
+          <li key={r.titulo} className="flex items-center gap-3 text-left md:flex-col md:items-center md:gap-0 md:text-center">
             <Image
               src={r.portada}
               alt={`Portada de ${r.titulo}`}
               width={132}
               height={171}
-              className="aspect-[817/1057] w-full rounded-md object-cover shadow-[0_6px_14px_-4px_rgba(60,35,15,.45)]"
+              className="aspect-[817/1057] w-12 shrink-0 rounded-md object-cover shadow-[0_6px_14px_-4px_rgba(60,35,15,.45)] md:w-full"
             />
-            <span className="mt-2 text-[12px] font-semibold leading-tight text-[var(--text-primary)]">{r.titulo}</span>
-            <span className="mt-0.5 text-[11px] text-[var(--text-secondary)]">{r.paginas} págs.</span>
+            <span className="min-w-0">
+              <span className="block text-[13px] font-semibold leading-tight text-[var(--text-primary)] md:mt-2 md:text-[12px]">{r.titulo}</span>
+              <span className="mt-0.5 block text-[12px] text-[var(--text-secondary)] md:text-[11px]">{r.paginas} págs.</span>
+            </span>
           </li>
         ))}
       </ul>
@@ -140,6 +144,15 @@ function Precio({ plan }: { plan: PlanOferta }) {
   );
 }
 
+/** Lo que el plan NO incluye: raya neutra en el mismo círculo, para no leerse como beneficio (crítica 2026-12-12). */
+function MarcaNeutra() {
+  return (
+    <span aria-hidden="true" className="mt-0.5 inline-flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--text-secondary)_12%,transparent)]">
+      <Minus size={13} strokeWidth={2.5} color="var(--text-secondary)" aria-hidden="true" />
+    </span>
+  );
+}
+
 function Features({ items, origen }: { items: string[]; origen: string }) {
   warnRango(`${origen} → features`, items.length, 4, 6);
   items.forEach((f, i) => warnCopy(`${origen} → feature ${i + 1}`, f, 12));
@@ -147,8 +160,8 @@ function Features({ items, origen }: { items: string[]; origen: string }) {
     <ul className="mt-5 flex flex-col gap-3">
       {items.map((f, i) => (
         <li key={i} className="flex items-start gap-3 text-[15px] leading-snug text-[var(--text-primary)]">
-          <CheckCustom />
-          <span>{f}</span>
+          {/^Sin /.test(f) ? <MarcaNeutra /> : <CheckCustom />}
+          <span className={/^Sin /.test(f) ? 'text-[var(--text-secondary)]' : undefined}>{f}</span>
         </li>
       ))}
     </ul>
@@ -166,6 +179,7 @@ export function Oferta({
   stack,
   regalos,
   regaloAnual,
+  notaPrecio,
   id = 'oferta',
 }: OfertaProps) {
   warnCopy('Oferta → título', tituloMarked, 8);
@@ -207,12 +221,6 @@ export function Oferta({
                 <p className="mt-1 text-[16px] font-semibold text-[var(--text-primary)]">{stack.nota}</p>
               )}
             </div>
-          </motion.div>
-        )}
-
-        {regalos && regalos.length > 0 && (
-          <motion.div variants={item}>
-            <Regalos items={regalos} />
           </motion.div>
         )}
 
@@ -266,6 +274,18 @@ export function Oferta({
             <BotonMensual href={mensual.ctaHref} label={mensual.ctaLabel} />
           </motion.div>
         </div>
+        {regalos && regalos.length > 0 && (
+          <motion.div variants={item}>
+            <Regalos items={regalos} />
+          </motion.div>
+        )}
+
+        {notaPrecio && (
+          <motion.p variants={item} className="mx-auto mt-5 max-w-[880px] text-center text-[13px] text-[var(--text-secondary)]">
+            {notaPrecio}
+          </motion.p>
+        )}
+
         {notaGratis && (
           <motion.p variants={item} className="mx-auto mt-6 flex max-w-[880px] items-start gap-2 text-pretty text-[15px] text-[var(--text-secondary)] md:items-center md:justify-center">
             <CheckCustom />

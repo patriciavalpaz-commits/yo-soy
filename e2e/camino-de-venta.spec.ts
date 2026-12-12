@@ -30,6 +30,9 @@ test("los planes dicen precio, fecha de cobro y garantía antes del botón, y la
   await expect(page.getByText(/Garantía de Paz/)).toBeVisible();
   await expect(page.getByText(/De regalo con el anual:/)).toBeVisible();
   await expect(page.getByText(/Agenda 2027 Yo Soy/)).toBeVisible();
+  // El botón principal va directo a la página de pago de Hotmart (o a entrar, si no hay enlace de pago configurado)
+  await expect(page.getByRole("link", { name: "Empezar mis 7 días gratis" })).toHaveAttribute("href", /pay\.hotmart\.com|\/entrar\?plan=anual/);
+  await expect(page.getByText("Sin tarjeta")).toHaveCount(0);
   await page.getByRole("button", { name: "Cerrar y volver" }).click();
   await expect(page).not.toHaveURL(/\/planes/);
 });

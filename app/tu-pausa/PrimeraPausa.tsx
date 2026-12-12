@@ -178,7 +178,7 @@ export function PrimeraPausa() {
           </div>
           <div>
             <p className="text-balance text-base font-semibold">Tu fondo de hoy está listo</p>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">Lo descargas para tu pantalla de bloqueo cuando crees tu cuenta, en el siguiente paso.</p>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">Tu primer fondo es de regalo: lo descargas gratis al crear tu cuenta. Con el plan, tienes uno nuevo cada día.</p>
           </div>
         </motion.section>
       )}

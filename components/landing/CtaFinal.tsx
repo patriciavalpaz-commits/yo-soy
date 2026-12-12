@@ -56,7 +56,6 @@ export function CtaFinal({
       style={{
         background: 'var(--text-primary)',
         ['--accent' as string]: 'var(--accent-2)',
-        ['--cta-bg' as string]: 'var(--cta-bg-claro)',
         ['--on-accent' as string]: 'var(--text-primary)',
       }}
     >

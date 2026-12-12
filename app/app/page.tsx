@@ -183,20 +183,33 @@ export default function Hoy() {
       </motion.section>
 
       {/* BLOQUE ORO montado encima: la racha (dato héroe) + la semana + el botón para empezar */}
-      <motion.section {...entrar(1)} aria-labelledby="titulo-racha" className="bloque-oro relative z-10 -mt-16 overflow-hidden rounded-[var(--radius-bloque)] p-5">
-        <svg aria-hidden="true" viewBox="0 0 200 200" className="pointer-events-none absolute -right-12 -top-12 size-48 -rotate-90">
-          <motion.circle
-            cx="100"
-            cy="100"
-            r="84"
-            fill="none"
-            stroke="color-mix(in oklab, var(--on-noche) 18%, transparent)"
-            strokeWidth="24"
-            initial={reduce ? false : { pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          />
-        </svg>
+      <motion.section {...entrar(1)} aria-labelledby="titulo-racha" className="bloque-oro relative z-10 -mt-16 overflow-hidden rounded-[var(--radius-bloque)] px-5 py-4">
+        {/* Anillo de la semana: se dibuja según las pausas hechas de 7 (dispositivo de la ficha: el anillo de la racha) */}
+        <div aria-hidden="true" className="pointer-events-none absolute right-5 top-3 flex size-[92px] items-center justify-center">
+          <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="color-mix(in oklab, var(--on-noche) 22%, transparent)" strokeWidth="9" />
+            {semana.some((d) => d.hecha) && (
+            <motion.circle
+              cx="50"
+              cy="50"
+              r="42"
+              fill="none"
+              stroke="var(--noche-2)"
+              strokeWidth="9"
+              strokeLinecap="round"
+              initial={reduce ? false : { pathLength: 0 }}
+              animate={{ pathLength: semana.filter((d) => d.hecha).length / 7 }}
+              transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            />
+            )}
+          </svg>
+          <span className="relative text-center leading-none">
+            <span className="block text-4xl font-bold tabular-nums [font-family:var(--font-display)]">
+              {racha.dias === 0 ? "0" : <CifraAnimada valor={String(racha.dias)} duracion={0.7} />}
+            </span>
+            <span className="mt-1 block text-[11px] font-bold uppercase tracking-wider">{racha.dias === 1 ? "día" : "días"}</span>
+          </span>
+        </div>
         {racha.hoyHecha && (
           <motion.span
             aria-hidden="true"
@@ -210,13 +223,11 @@ export default function Hoy() {
         <h2 id="titulo-racha" className="relative flex items-center gap-1 text-xs font-bold uppercase tracking-widest">
           <Flame size={14} aria-hidden="true" /> Tu racha
         </h2>
-        <Link href="/app/yo" className="relative mt-1 flex items-baseline gap-2" aria-label={`Racha de ${racha.dias} ${racha.dias === 1 ? "día" : "días"}, ver mi camino`}>
-          <span className="text-5xl font-bold leading-none tabular-nums [font-family:var(--font-display)]">
-            {racha.dias === 0 ? "0" : <CifraAnimada valor={String(racha.dias)} duracion={0.7} />}
-          </span>
-          <span className="text-sm font-semibold">{racha.dias === 0 ? "días · hoy empieza" : racha.dias === 1 ? "día seguido" : "días seguidos"}</span>
+        <Link href="/app/yo" className="relative mt-1 block text-balance pr-28 text-lg font-semibold leading-snug [font-family:var(--font-display)]" aria-label={`Racha de ${racha.dias} ${racha.dias === 1 ? "día" : "días"}, ${semana.filter((d) => d.hecha).length} de 7 esta semana, ver mi camino`}>
+          {racha.dias === 0 ? "Hoy empieza" : racha.dias === 1 ? "1 día seguido con Dios" : `${racha.dias} días seguidos con Dios`}
+          <span className="mt-0.5 block text-sm font-semibold [font-family:var(--font-body)]">{semana.filter((d) => d.hecha).length} de 7 esta semana</span>
         </Link>
-        <ol aria-label="Tu semana" className="relative mt-3 flex gap-1.5">
+        <ol aria-label="Tu semana" className="relative mt-3 flex gap-2">
           {semana.map((d, i) => (
             <motion.li
               key={d.fecha}
@@ -224,15 +235,19 @@ export default function Hoy() {
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: "spring", stiffness: 300, damping: 20, delay: 0.3 + 0.06 * i }}
               aria-label={`${DIAS_LARGOS[i]}${d.hecha ? ", pausa hecha" : d.esHoy ? ", hoy" : ""}`}
-              className={`flex size-8 items-center justify-center rounded-full text-xs font-extrabold ${
-                d.hecha
-                  ? "bg-[var(--noche-2)] text-[var(--oro-luz)]"
-                  : d.esHoy
-                    ? "bg-[var(--surface)] text-[var(--text-primary)] ring-2 ring-[var(--noche-2)]"
-                    : "bg-[color-mix(in_oklab,var(--on-noche)_35%,transparent)] text-[var(--text-primary)]"
-              }`}
+              className="flex w-6 flex-col items-center gap-1 text-[11px] font-bold"
             >
-              {d.hecha ? <Check size={14} strokeWidth={3.4} aria-hidden="true" /> : DIAS[i]}
+              <span
+                aria-hidden="true"
+                className={`block size-2.5 rounded-full ${
+                  d.hecha
+                    ? "bg-[var(--noche-2)]"
+                    : d.esHoy
+                      ? "ring-2 ring-[var(--noche-2)]"
+                      : "bg-[color-mix(in_oklab,var(--on-noche)_40%,transparent)]"
+                }`}
+              />
+              <span aria-hidden="true" className={d.esHoy ? "underline decoration-2 underline-offset-2" : undefined}>{DIAS[i]}</span>
             </motion.li>
           ))}
         </ol>
@@ -261,6 +276,8 @@ export default function Hoy() {
           </EnlaceVivo>
         ) : (
           <>
+            {/* Sin "como ayer", la acción es la fila de ánimos de abajo: no se repite con un botón (crítica 2026-12-12). */}
+            {(comoAyer || yendo) && (
             <motion.button
               type="button"
               onClick={() => (comoAyer ? empezar(comoAyer) : irAAnimos())}
@@ -284,6 +301,7 @@ export default function Hoy() {
                 </>
               )}
             </motion.button>
+            )}
             {atascado && (
               <p role="alert" className="relative mt-2 text-center text-sm font-semibold">
                 No se abrió tu pausa. Tócala de nuevo.

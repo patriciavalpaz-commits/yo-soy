@@ -55,7 +55,7 @@ export function Hero({
   const subtitulo = truncarMarcado(subtitleMarked, 14);
 
   return (
-    <section id={id} className="relative isolate overflow-hidden rounded-b-[var(--radius-noche)] [--accent:var(--oro-luz)] [--text-primary:var(--on-noche)] [--text-secondary:color-mix(in_oklab,var(--on-noche)_80%,transparent)] [--text-tertiary:color-mix(in_oklab,var(--on-noche)_72%,transparent)] [--cta-bg:var(--cta-bg-claro)] [--on-accent:var(--noche-2)]">
+    <section id={id} className="relative isolate overflow-hidden rounded-b-[var(--radius-noche)] [--accent:var(--oro-luz)] [--text-primary:var(--on-noche)] [--text-secondary:color-mix(in_oklab,var(--on-noche)_80%,transparent)] [--text-tertiary:color-mix(in_oklab,var(--on-noche)_72%,transparent)] [--on-accent:var(--noche-2)]">
       {/* Fondo con profundidad: el mismo brillo de amanecer que la app por dentro (pedido de la dueña, 2026-11-26).
           `isolate` evita que el -z-10 quede detrás del fondo de la página. */}
       <div
