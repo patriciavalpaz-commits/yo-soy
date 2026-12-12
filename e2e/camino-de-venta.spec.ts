@@ -26,7 +26,7 @@ test("los planes dicen precio, fecha de cobro y garantía antes del botón, y la
   await page.goto("/");
   await page.goto("/planes");
   await expect(page.getByText("$24.99 al año")).toBeVisible();
-  await expect(page.getByText(/primer cobro de \$24\.99/)).toBeVisible();
+  await expect(page.getByText(/primer cobro de US\$24\.99/)).toBeVisible();
   await expect(page.getByText(/Garantía de Paz/)).toBeVisible();
   await expect(page.getByText(/De regalo con el anual:/)).toBeVisible();
   await expect(page.getByText(/Agenda 2027 Yo Soy/)).toBeVisible();
