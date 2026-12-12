@@ -296,7 +296,7 @@ export function Planes() {
         <p className="min-w-0 text-sm leading-snug">
           {plan === "anual" ? (
             <>
-              <strong className="font-semibold">De regalo con el anual:</strong> tu Agenda 2027 Yo Soy, tu cuaderno y 3 PDF para orar
+              <strong className="font-semibold">De regalo con el anual:</strong> tu Agenda 2027 Yo Soy, tu cuaderno y 3 PDF para orar. Se abren con tu primer pago.
             </>
           ) : (
             <>

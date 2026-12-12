@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AGENDA, REGALOS, TODOS_LOS_REGALOS, archivoDe, buscarRegalo, planRecibe } from "@/lib/regalos";
+import { AGENDA, REGALOS, TODOS_LOS_REGALOS, archivoDe, buscarRegalo, planRecibe, regalosAbiertos } from "@/lib/regalos";
 
 describe("regalos", () => {
   it("la agenda 2027 es solo del plan anual (incluida su prueba) o de cortesía", () => {
@@ -31,5 +31,22 @@ describe("regalos", () => {
     expect(new Set(TODOS_LOS_REGALOS.map((g) => g.id)).size).toBe(TODOS_LOS_REGALOS.length);
     expect(buscarRegalo("agenda-2027")).toBe(AGENDA);
     expect(buscarRegalo("no-existe")).toBeUndefined();
+  });
+});
+
+describe("regalosAbiertos: se abren con el primer pago", () => {
+  it("en la prueba gratis siguen cerrados", () => {
+    expect(regalosAbiertos({ estado: "prueba", primer_cobro: null })).toBe(false);
+  });
+  it("si cancela durante la prueba (sin pagar) siguen cerrados", () => {
+    expect(regalosAbiertos({ estado: "cancelada", primer_cobro: null })).toBe(false);
+  });
+  it("con el primer pago se abren, también si después cancela o se atrasa", () => {
+    for (const estado of ["activa", "cancelada", "atrasada"]) expect(regalosAbiertos({ estado, primer_cobro: "2026-12-19T00:00:00Z" })).toBe(true);
+  });
+  it("cortesía los recibe siempre; sin plan o reembolsada, no", () => {
+    expect(regalosAbiertos({ estado: "cortesia", primer_cobro: null })).toBe(true);
+    expect(regalosAbiertos(null)).toBe(false);
+    expect(regalosAbiertos({ estado: "reembolsada", primer_cobro: "2026-12-19T00:00:00Z" })).toBe(false);
   });
 });

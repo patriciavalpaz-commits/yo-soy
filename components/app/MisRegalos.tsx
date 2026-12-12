@@ -7,8 +7,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ChevronRight, Download, Gift, LoaderCircle, Lock, RotateCcw } from "lucide-react";
-import { TODOS_LOS_REGALOS, planRecibe, type IdRegalo, type Regalo, type Tamano } from "@/lib/regalos";
-import { leerSuscripcion, type Suscripcion } from "@/lib/suscripcion";
+import { TODOS_LOS_REGALOS, planRecibe, regalosAbiertos, type IdRegalo, type Regalo, type Tamano } from "@/lib/regalos";
+import { diaDelCobro, fechaLarga, leerSuscripcion, type Suscripcion } from "@/lib/suscripcion";
 import { supabaseNavegador } from "@/lib/supabase/client";
 import { useAcceso } from "@/lib/useAcceso";
 
@@ -44,7 +44,11 @@ export function MisRegalos() {
   const completo = acceso === "completo";
   const plan = usePlan(completo);
   // Si no se pudo leer el plan, se deja intentar: el servidor decide y explica.
-  const puede = (g: Regalo) => completo && (!g.soloAnual || plan.estado === "error" || (plan.estado === "listo" && planRecibe(g, plan.s)));
+  const puede = (g: Regalo) => completo && (plan.estado === "error" || (plan.estado === "listo" && planRecibe(g, plan.s) && regalosAbiertos(plan.s)));
+  // En la prueba gratis los regalos se ven con candado hasta el primer pago (decisión de la dueña 2026-12-12).
+  const enPrueba = completo && plan.estado === "listo" && plan.s !== null && !regalosAbiertos(plan.s);
+  const cobro = enPrueba && plan.estado === "listo" && plan.s ? diaDelCobro(plan.s) : null;
+  const cuando = cobro ? `el ${fechaLarga(cobro)}` : "al terminar tu prueba";
 
   const descargar = async (id: IdRegalo, tam?: Tamano) => {
     if (descarga?.estado === "abriendo") return; // evita el doble toque
@@ -56,7 +60,9 @@ export function MisRegalos() {
     try {
       const r = await fetch(`/api/regalos/${id}${tam ? `?tam=${tam}` : ""}`, { cache: "no-store" });
       if (!r.ok) {
-        const mensaje = r.status === 403 && id === "agenda-2027" ? "Tu agenda 2027 viene con el plan anual." : MENSAJE[r.status];
+        const motivo = r.status === 403 ? ((await r.json().catch(() => ({}))) as { error?: string }).error : undefined;
+        const mensaje =
+          motivo === "tras el primer pago" ? "Tus regalos se abren con tu primer pago." : r.status === 403 && id === "agenda-2027" ? "Tu agenda 2027 viene con el plan anual." : MENSAJE[r.status];
         setDescarga({ id, tam, estado: "error", mensaje: mensaje ?? "No pudimos abrirlo ahora. Vuelve a tocar en un momento." });
         return;
       }
@@ -83,7 +89,10 @@ export function MisRegalos() {
             Mis regalos
           </h2>
           <p className="text-sm text-[var(--text-secondary)]">
-            {completo ? "Descárgalos en PDF para imprimir o llenar en tu celular." : "Tu agenda 2027 (con el anual), tu cuaderno y 3 regalos en PDF vienen con el plan completo."}
+            {enPrueba
+              ? `Se abren con tu primer pago, ${cuando}. Mientras, tu pausa diaria ya es toda tuya.`
+              : completo
+                ? "Descárgalos en PDF para imprimir o llenar en tu celular." : "Tu agenda 2027 (con el anual), tu cuaderno y 3 regalos en PDF vienen con el plan completo."}
           </p>
         </div>
       </div>
@@ -99,8 +108,8 @@ export function MisRegalos() {
           const abriendo = descarga?.id === g.id && descarga.estado === "abriendo";
           const fallo = descarga?.id === g.id && descarga.estado === "error" ? descarga.mensaje : null;
           const disponible = puede(g);
-          const cargandoPlan = completo && g.soloAnual && plan.estado === "cargando";
-          const detalle = g.soloAnual && !disponible && !cargandoPlan ? "Viene con el plan anual" : g.detalle;
+          const cargandoPlan = completo && plan.estado === "cargando";
+          const detalle = enPrueba && planRecibe(g, plan.estado === "listo" ? plan.s : null) ? "Se abre con tu primer pago" : g.soloAnual && !disponible && !cargandoPlan ? "Viene con el plan anual" : g.detalle;
           if (g.archivoA4 && disponible) return <AgendaConTamanos key={g.id} g={g} descarga={descarga} fallo={fallo} descargar={descargar} />;
           const contenido = (
             <>

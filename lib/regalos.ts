@@ -78,6 +78,14 @@ export function archivoDe(regalo: Regalo, tamano: string | null): string {
   return tamano === "a4" && regalo.archivoA4 ? regalo.archivoA4 : regalo.archivo;
 }
 
+/** ¿Ya se abrieron los regalos? Se abren con el PRIMER PAGO (la prueba gratis los ve con candado) o con cortesía.
+ *  Misma regla que la política del bucket (migración 0014). */
+export function regalosAbiertos(s: { estado: string; primer_cobro?: string | null } | null): boolean {
+  if (!s) return false;
+  if (s.estado === "cortesia") return true;
+  return ["activa", "atrasada", "cancelada"].includes(s.estado) && Boolean(s.primer_cobro);
+}
+
 /** ¿Este plan recibe este regalo? Los "soloAnual" exigen plan anual (incluida su prueba gratis) o cortesía. */
 export function planRecibe(regalo: Regalo, s: { estado: string; plan: string | null } | null): boolean {
   if (!regalo.soloAnual) return true;

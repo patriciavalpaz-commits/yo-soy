@@ -73,6 +73,7 @@ function Regalos({ items }: { items: NonNullable<OfertaProps['regalos']> }) {
         </span>
         Con cualquier plan: tu cuaderno y {items.length - 1} PDF de regalo
       </p>
+      <p className="mt-1 text-center text-[13px] text-[var(--text-secondary)]">Se abren con tu primer pago.</p>
       <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-4">
         {items.map((r) => (
           <li key={r.titulo} className="flex items-center gap-3 text-left md:flex-col md:items-center md:gap-0 md:text-center">
