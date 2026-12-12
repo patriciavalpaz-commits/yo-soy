@@ -125,7 +125,7 @@ export default function PaginaDeVentas() {
       {/* 6. OFERTA — anual primero; la prueba gratis existe solo en el anual (FICHA-MERCADO §4) */}
       <Oferta
         kicker="LA PAUSA YO SOY"
-        tituloMarked="Tu paz por menos de [acento]US$0.07 al día[/acento]"
+        tituloMarked="Tu paz por menos de [acento]US$0.10 al día[/acento]"
         trialDias={7}
         trialSoloAnual
         regalos={REGALOS.map((g) => ({ titulo: g.titulo, paginas: g.paginas, portada: g.portada }))}
@@ -139,9 +139,9 @@ export default function PaginaDeVentas() {
         anual={{
           nombre: "Anual",
           badge: "RECOMENDADO",
-          precioMes: "US$2.08",
-          totalAnual: "Hotmart te pide tu tarjeta, pero hoy no se cobra nada. US$24.99 al año al terminar tus 7 días gratis.",
-          ahorro: "Te ahorras más de 5 meses",
+          precioMes: "US$2.92",
+          totalAnual: "Hotmart te pide tu tarjeta, pero hoy no se cobra nada. US$34.99 al año al terminar tus 7 días gratis.",
+          ahorro: "Te ahorras 7 meses",
           ctaLabel: "Empezar mis 7 días gratis",
           ctaHref: "/onboarding?plan=anual",
           features: [
@@ -152,7 +152,7 @@ export default function PaginaDeVentas() {
         }}
         mensual={{
           nombre: "Mensual",
-          precioMes: "US$3.99",
+          precioMes: "US$6.99",
           ctaLabel: "Empezar con el mensual",
           ctaHref: "/onboarding?plan=mensual",
           features: ["Tu oración diaria, tu fondo de pantalla y tu racha", "Sin la Agenda 2027 (es del anual)", "Sin prueba gratis: pagas desde hoy", "Se renueva cada mes", "Cancelas cuando quieras, sin preguntas"],

@@ -1,7 +1,7 @@
 "use client";
 
 // PANTALLA DE PLANES (paywall) — blueprint 50 §C + timeline del trial §C4 + verdad del puente §C4bis.
-// Precios y plazos de FICHA-MERCADO.md (anual $24.99 con 7 días gratis · mensual $3.99 · garantía 7 días desde el primer pago).
+// Precios y plazos de FICHA-MERCADO.md (anual $34.99 con 7 días gratis · mensual $6.99 · garantía 7 días desde el primer pago).
 // Hotmart aún no está conectado (Sesión 6): el botón lleva al registro con el plan elegido — nunca un
 // checkout falso (50 §C3ter). Cuando exista el producto en Hotmart, el destino cambia a su checkout.
 
@@ -24,8 +24,8 @@ import { AGENDA, REGALOS } from "@/lib/regalos";
 type Plan = "anual" | "mensual";
 
 const PLANES = {
-  anual: { mes: "US$2.08", total: "US$24.99", cta: "Empezar mis 7 días gratis" },
-  mensual: { mes: "US$3.99", total: "US$3.99", cta: "Empezar mi mes por US$3.99" },
+  anual: { mes: "US$2.92", total: "US$34.99", cta: "Empezar mis 7 días gratis" },
+  mensual: { mes: "US$6.99", total: "US$6.99", cta: "Empezar mi mes por US$6.99" },
 } as const;
 
 function planGuardado(): Plan | null {
@@ -176,8 +176,8 @@ export function Planes() {
           onClick={() => setPlan("anual")}
           nombre="Anual"
           precio={PLANES.anual.mes}
-          total="US$24.99 al año + Agenda 2027"
-          insignia="RECOMENDADO • AHORRA 48%"
+          total="US$34.99 al año + Agenda 2027"
+          insignia="RECOMENDADO • AHORRA 58%"
           destacada
         />
         <TarjetaPlan seleccionado={plan === "mensual"} onClick={() => setPlan("mensual")} nombre="Mensual" precio={PLANES.mensual.mes} total="Se renueva cada mes" />
@@ -202,7 +202,7 @@ export function Planes() {
           />
           <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · tu oración y tu versículo de cada día" detalle="Hotmart te pide tu tarjeta, pero hoy no se cobra nada" />
           <NodoTimeline icono={<Bell size={12} strokeWidth={2.6} color="var(--on-accent)" />} lleno titulo={`${fechas.aviso || "Día 5"} · te avisamos`} detalle="Por correo, antes del primer cobro" />
-          <NodoTimeline titulo={`${fechas.cobro || "Día 7"} · primer cobro de US$24.99`} detalle="Cancelas antes de ese día y no pagas nada" />
+          <NodoTimeline titulo={`${fechas.cobro || "Día 7"} · primer cobro de US$34.99`} detalle="Cancelas antes de ese día y no pagas nada" />
         </motion.ol>
         <motion.ol
           aria-hidden={plan !== "mensual"}
@@ -211,8 +211,8 @@ export function Planes() {
           className={`relative flex flex-col gap-2 [grid-area:1/1] ${plan === "mensual" ? "" : "pointer-events-none invisible"}`}
         >
           <span aria-hidden="true" className="absolute left-[11px] top-3 w-0.5 rounded-full" style={{ height: "calc(100% - 28px)", background: "linear-gradient(180deg, var(--oliva) 50%, color-mix(in oklab, var(--text-primary) 15%, transparent) 50%)" }} />
-          <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · pagas US$3.99 y entras completo" detalle="Tu oración y tu versículo de cada día" />
-          <NodoTimeline icono={<Repeat size={12} strokeWidth={2.6} color="var(--on-accent)" />} lleno titulo={`${renovacion} · US$3.99`} detalle="Se renueva solo cada mes" />
+          <NodoTimeline icono={<Check size={12} strokeWidth={3.4} color="var(--on-accent)" />} lleno titulo="Hoy · pagas US$6.99 y entras completo" detalle="Tu oración y tu versículo de cada día" />
+          <NodoTimeline icono={<Repeat size={12} strokeWidth={2.6} color="var(--on-accent)" />} lleno titulo={`${renovacion} · US$6.99`} detalle="Se renueva solo cada mes" />
           <NodoTimeline titulo="Cancela cuando quieras" detalle="Te guiamos desde Yo › Mi plan, sin preguntas" />
         </motion.ol>
       </motion.section>
@@ -266,7 +266,7 @@ export function Planes() {
           </p>
         )}
         <p className="mt-2 text-center text-sm text-[var(--text-secondary)]">
-          {plan === "anual" ? "Sin cobros hoy · Cancela cuando quieras" : "Sin permanencia · pagas US$3.99 hoy"}
+          {plan === "anual" ? "Sin cobros hoy · Cancela cuando quieras" : "Sin permanencia · pagas US$6.99 hoy"}
         </p>
         <p className="mt-1 text-balance text-center text-sm font-semibold text-[var(--text-secondary)]">
           <ShieldCheck size={16} color="var(--oliva)" className="mr-1 inline align-[-3px]" aria-hidden="true" />

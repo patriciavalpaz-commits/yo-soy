@@ -37,11 +37,11 @@ export default function Terminos() {
       <h2>Planes de pago y renovación automática</h2>
       <ul>
         <li>
-          <strong>Plan anual: US$24.99 al año.</strong> Empieza con 7 días de prueba gratis. Te avisamos por correo antes del primer cobro. Si
+          <strong>Plan anual: US$34.99 al año.</strong> Empieza con 7 días de prueba gratis. Te avisamos por correo antes del primer cobro. Si
           no cancelas antes de que termine la prueba, se cobra el año completo, y después se renueva automáticamente cada año al precio vigente.
         </li>
         <li>
-          <strong>Plan mensual: US$3.99 al mes.</strong> Sin prueba gratis: se cobra desde el primer día y se renueva automáticamente cada mes.
+          <strong>Plan mensual: US$6.99 al mes.</strong> Sin prueba gratis: se cobra desde el primer día y se renueva automáticamente cada mes.
         </li>
       </ul>
       <p>

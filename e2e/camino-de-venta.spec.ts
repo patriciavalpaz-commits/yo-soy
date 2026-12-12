@@ -13,8 +13,8 @@ test("la página de ventas muestra la oferta real con sus regalos y lleva al rec
   await expect(page.getByRole("heading", { level: 1 })).toContainText("3 minutos con Dios");
   const oferta = page.locator("#oferta");
   await oferta.scrollIntoViewIfNeeded();
-  await expect(oferta).toContainText("$24.99");
-  await expect(oferta).toContainText("$3.99");
+  await expect(oferta).toContainText("$34.99");
+  await expect(oferta).toContainText("$6.99");
   await expect(oferta).toContainText("Garantía de Paz");
   // 4 regalos de cualquier plan + la Agenda 2027 dentro de la tarjeta anual.
   await expect(oferta.getByRole("img", { name: /Portada de/ })).toHaveCount(5);
@@ -25,8 +25,8 @@ test("la página de ventas muestra la oferta real con sus regalos y lleva al rec
 test("los planes dicen precio, fecha de cobro y garantía antes del botón, y la X cierra", async ({ page }) => {
   await page.goto("/");
   await page.goto("/planes");
-  await expect(page.getByText("$24.99 al año")).toBeVisible();
-  await expect(page.getByText(/primer cobro de US\$24\.99/)).toBeVisible();
+  await expect(page.getByText("$34.99 al año")).toBeVisible();
+  await expect(page.getByText(/primer cobro de US\$34\.99/)).toBeVisible();
   await expect(page.getByText(/Garantía de Paz/)).toBeVisible();
   await expect(page.getByText(/De regalo con el anual:/)).toBeVisible();
   await expect(page.getByText(/Agenda 2027 Yo Soy/)).toBeVisible();
