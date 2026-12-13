@@ -245,16 +245,12 @@ export default function Orar() {
       <motion.section {...entrar(1)} aria-label="Tu versículo" id="versiculo" className="mt-6 scroll-mt-6">
         <Encabezado n={1} hecho texto="Tu versículo · 1 min" />
         <blockquote
-          className="rounded-[var(--radius-card)] border border-[color-mix(in_oklab,var(--oro-luz)_35%,transparent)] p-5 text-[var(--on-photo)] shadow-[0_20px_34px_-16px_rgb(0_0_0/0.7)]"
-          style={{
-            background:
-              "linear-gradient(160deg, var(--sunset-3), var(--sunset-4))",
-          }}
+          className="bloque-oro rounded-[var(--radius-card)] p-5 text-[var(--noche-2)]"
         >
           <p className="text-xl leading-snug [font-family:var(--font-display)]">
             «{v.texto}»
           </p>
-          <cite className="mt-2 block text-xs font-bold uppercase not-italic tracking-wider text-[var(--on-photo-accent)]">
+          <cite className="mt-2 block text-xs font-bold uppercase not-italic tracking-wider text-[var(--noche-2)]">
             {v.cita} · Reina-Valera 1909
           </cite>
         </blockquote>
