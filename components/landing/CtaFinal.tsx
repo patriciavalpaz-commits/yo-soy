@@ -27,7 +27,7 @@ export interface CtaFinalProps {
   /** El PS de la oferta Hormozi — máx 4 líneas (~55 palabras, warn). */
   psMarked?: string;
   /** Extensión Yo Soy: imagen emocional sobre el H2 con una cita bíblica opcional encima. */
-  imagen?: { src: string; alt: string; cita?: string; referencia?: string };
+  imagen?: { src: string; alt: string; cita?: string; referencia?: string; posicion?: string };
   /** default 'cta-final' — lo observa StickyCtaMobile para ocultarse. */
   id?: string;
 }
@@ -81,7 +81,7 @@ export function CtaFinal({
             variants={item}
             className="relative mb-10 aspect-[3/2] w-full overflow-hidden rounded-[var(--radius-card)] shadow-[0_24px_48px_-16px_rgb(0_0_0/0.6)]"
           >
-            <Image src={imagen.src} alt={imagen.alt} fill sizes="(max-width: 768px) 100vw, 680px" className="object-cover" style={{ filter: 'sepia(0.12) saturate(1.05)' }} />
+            <Image src={imagen.src} alt={imagen.alt} fill sizes="(max-width: 768px) 100vw, 680px" className="object-cover" style={{ filter: 'sepia(0.12) saturate(1.05)', objectPosition: imagen.posicion ?? '50% 50%' }} />
             {/* Grado cálido común de las imágenes (FICHA-ARTE) — misma viñeta dorada que Luz */}
             <div aria-hidden="true" className="absolute inset-0" style={{ background: 'radial-gradient(120% 90% at 50% 25%, transparent 55%, color-mix(in oklab, var(--accent-2) 30%, transparent))' }} />
             {imagen.cita && (

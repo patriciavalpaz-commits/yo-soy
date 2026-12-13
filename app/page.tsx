@@ -112,9 +112,9 @@ export default function PaginaDeVentas() {
       <AppPorDentro
         tituloMarked="Así se ve [acento]tu pausa diaria[/acento]"
         frames={[
-          { src: "/capturas/hoy.png", label: "Tu pantalla de cada día", alt: "Pantalla Hoy: saludo de Luz, versículo del día y racha de la semana" },
+          { src: "/capturas/hoy.png", label: "Tu pantalla de cada día", alt: "Pantalla Hoy: saludo de Luz, versículo en la pantalla de bloqueo y racha de 5 días" },
           { src: "/capturas/oracion.png", label: "Tu oración, hecha para ti", alt: "Oración para la ansiedad con Filipenses 4:6" },
-          { src: "/capturas/biblia.png", label: "Tu Biblia, gratis siempre", alt: "Lectura de Salmos 46 en la Reina-Valera 1909" },
+          { src: "/capturas/biblia.png", label: "Tu Biblia, gratis siempre", alt: "Biblia con temas para lo que sientes: ansiedad, paz, descanso, miedo, tristeza y esperanza" },
           { src: "/capturas/bienvenida.png", label: "Te pregunta cómo llegas hoy", alt: "Pregunta del recorrido de inicio: cómo llegas a este momento" },
           { src: "/capturas/planes.png", label: "Tu plan, sin sorpresas", alt: "Pantalla de planes con aviso antes del cobro" },
         ]}
@@ -201,10 +201,11 @@ export default function PaginaDeVentas() {
       {/* 9. CTA FINAL */}
       <CtaFinal
         imagen={{
-          src: "/imagenes/jesus-puerta.png",
-          alt: "Jesús abre una puerta de madera y extiende su mano, con luz dorada detrás",
-          cita: "He aquí, yo estoy a la puerta y llamo",
-          referencia: "Apocalipsis 3:20 · Reina-Valera 1909",
+          src: "/imagenes/vela-noche.jpg",
+          alt: "Una vela encendida junto a una Biblia cerrada en la mesita de noche",
+          cita: "En paz me acostaré, y asimismo dormiré",
+          referencia: "Salmos 4:8 · Reina-Valera 1909",
+          posicion: "20% 95%",
         }}
         h2Marked="Esta noche, [acento]duerme en paz[/acento]"
         futurePacingMarked="Imagina acostarte hoy sabiendo que hablaste con Dios, y despertar con su palabra en tu pantalla."

@@ -21,15 +21,15 @@ export function HeroVisual() {
     <div
       className="relative flex w-full flex-col items-center justify-center gap-4 overflow-hidden px-4 py-8 sm:aspect-[5/4] sm:flex-row sm:gap-0 sm:py-0"
     >
-      {/* Foto de fondo: la mañana en paz (Biblia, café y amanecer) — imagen propia de la usuaria (ChatGPT) */}
+      {/* Foto de fondo: la mañana en paz (Biblia y luz de ventana) — imagen propia de la usuaria (ChatGPT, 2026-12-12) */}
       <Image
-        src="/imagenes/biblia-amanecer.png"
-        alt="Biblia abierta, cruz de madera y café humeante frente a un amanecer entre montañas"
+        src="/imagenes/ventana-cocina.jpg"
+        alt="Biblia abierta sobre una mesa de madera junto a una ventana con plantas y luz de mañana"
         fill
         priority
         sizes="(max-width: 768px) 100vw, 720px"
         className="object-cover"
-        style={{ objectPosition: "55% 60%" }}
+        style={{ objectPosition: "30% 80%" }}
       />
       <div
         aria-hidden="true"
@@ -46,14 +46,14 @@ export function HeroVisual() {
         <PantallaBloqueo
           aparecer
           className="h-full w-full rounded-3xl"
-          fecha="jueves, 26 de noviembre"
+          fecha="sábado, 12 de diciembre"
           hora="6:30"
           cita="Salmos 46:10"
           versiculo="Estad quietos, y conoced que yo soy Dios."
           posicionWidget="centro"
           sello
-          fondoSrc="/imagenes/cruz-amanecer.png"
-          fondoPosicion="71% 50%"
+          fondoSrc="/imagenes/madrugada-lago.jpg"
+          fondoPosicion="50% 50%"
         />
       </motion.div>
 

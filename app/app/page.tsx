@@ -190,7 +190,7 @@ export default function Hoy() {
       {/* BLOQUE ORO montado encima: la racha (dato héroe) + la semana + el botón para empezar */}
       <motion.section {...entrar(1)} aria-labelledby="titulo-racha" className="bloque-oro relative z-10 -mt-16 overflow-hidden rounded-[var(--radius-bloque)] px-5 py-4">
         {/* Anillo de la semana: se dibuja según las pausas hechas de 7 (dispositivo de la ficha: el anillo de la racha) */}
-        <div aria-hidden="true" className="pointer-events-none absolute right-5 top-1/2 flex size-[92px] -translate-y-1/2 items-center justify-center">
+        <div aria-hidden="true" className={`pointer-events-none absolute right-5 flex size-[92px] ${comoAyer || yendo || racha.hoyHecha ? "top-4" : "top-1/2 -translate-y-1/2"} items-center justify-center`}>
           <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90">
             <circle cx="50" cy="50" r="42" fill="none" stroke="color-mix(in oklab, var(--on-noche) 22%, transparent)" strokeWidth="9" />
             {semana.some((d) => d.hecha) && (
@@ -232,14 +232,14 @@ export default function Hoy() {
           <button type="button" onClick={irAAnimos} className="relative mt-1 block text-balance pr-28 text-left text-[17px] font-semibold leading-snug [font-family:var(--font-display)]">
           {racha.dias === 0 ? <>{nunca ? "Hoy es tu día 1" : "Hoy vuelves a empezar"} <ChevronDown size={18} className="inline -mt-0.5" aria-hidden="true" /></> : racha.dias === 1 ? "1 día seguido con Dios" : `${racha.dias} días seguidos con Dios`}
           <span className="mt-0.5 block text-sm font-semibold [font-family:var(--font-body)]">
-            {semana.filter((d) => d.hecha).length >= meta ? `Meta de la semana cumplida (${meta} ${meta === 1 ? "día" : "días"})` : nunca ? "Tu primera pausa: 3 minutos" : `Tu meta: ${meta} ${meta === 1 ? "día" : "días"} por semana`}
+            {semana.filter((d) => d.hecha).length >= meta ? "Meta de la semana cumplida" : nunca ? "Tu primera pausa: 3 minutos" : `Tu meta: ${meta} ${meta === 1 ? "día" : "días"} por semana`}
           </span>
         </button>
         ) : (
         <Link href="/app/yo" className="relative mt-1 block text-balance pr-28 text-[17px] font-semibold leading-snug [font-family:var(--font-display)]" aria-label={`Racha de ${racha.dias} ${racha.dias === 1 ? "día" : "días"}, ${semana.filter((d) => d.hecha).length} de tu meta de ${meta} días esta semana, ver mi camino`}>
           {racha.dias === 1 ? "1 día seguido con Dios" : `${racha.dias} días seguidos con Dios`}
           <span className="mt-0.5 block text-sm font-semibold [font-family:var(--font-body)]">
-            {semana.filter((d) => d.hecha).length >= meta ? `Meta de la semana cumplida (${meta} ${meta === 1 ? "día" : "días"})` : nunca ? "Tu primera pausa: 3 minutos" : `Tu meta: ${meta} ${meta === 1 ? "día" : "días"} por semana`}
+            {semana.filter((d) => d.hecha).length >= meta ? "Meta de la semana cumplida" : nunca ? "Tu primera pausa: 3 minutos" : `Tu meta: ${meta} ${meta === 1 ? "día" : "días"} por semana`}
           </span>
         </Link>
         )}
