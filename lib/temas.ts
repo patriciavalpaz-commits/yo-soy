@@ -27,18 +27,18 @@ export interface Tema {
 }
 
 export const TEMAS: Tema[] = [
-  { id: "ansiedad", nombre: "Ansiedad", frase: "Cuando la mente no para", imagen: "/imagenes/estad-quietos.jpg", posicion: "50% 40%" },
-  { id: "paz", nombre: "Paz", frase: "Para calmar el corazón", imagen: "/imagenes/paloma-paz.jpg", posicion: "50% 25%" },
-  { id: "descanso", nombre: "Descanso", frase: "Para dormir tranquila", imagen: "/imagenes/oracion-noche.jpg", posicion: "50% 35%" },
-  { id: "miedo", nombre: "Miedo", frase: "Cuando algo te asusta", imagen: "/imagenes/faro-tormenta.jpg", posicion: "50% 25%" },
-  { id: "tristeza", nombre: "Tristeza", frase: "Cuando duele por dentro", imagen: "/imagenes/jesus-consuela.jpg", posicion: "50% 50%" },
-  { id: "esperanza", nombre: "Esperanza", frase: "Para seguir creyendo", imagen: "/imagenes/camino-luz.jpg", posicion: "50% 25%" },
-  { id: "familia", nombre: "Por mi familia", frase: "Por los que amas", imagen: "/imagenes/jesus-puerta.png", posicion: "66% 50%" },
-  { id: "perdon", nombre: "Necesito perdonar", frase: "Para soltar la culpa", imagen: "/imagenes/manos-sostienen.jpg", posicion: "50% 25%" },
-  { id: "fe", nombre: "Dudas de fe", frase: "Para cuando cuesta confiar", imagen: "/imagenes/cruz-colina.jpg", posicion: "50% 8%" },
-  { id: "fortaleza", nombre: "Fortaleza", frase: "Cuando ya no puedes más", imagen: "/imagenes/cruz-amanecer.png", posicion: "71% 50%" },
-  { id: "gratitud", nombre: "Agradecida", frase: "Para dar gracias", imagen: "/imagenes/lirios-campo.jpg", posicion: "50% 55%" },
-  { id: "amor", nombre: "Sentirme amada", frase: "Él te amó primero", imagen: "/imagenes/camina-contigo.jpg", posicion: "50% 25%" },
+  { id: "ansiedad", nombre: "Ansiedad", frase: "Cuando la mente no para", imagen: "/imagenes/madrugada-lago.jpg", posicion: "50% 70%" },
+  { id: "paz", nombre: "Paz", frase: "Para calmar el corazón", imagen: "/imagenes/lavanda-alba.jpg", posicion: "50% 60%" },
+  { id: "descanso", nombre: "Descanso", frase: "Para dormir tranquila", imagen: "/imagenes/casa-estrellas.jpg", posicion: "50% 70%" },
+  { id: "miedo", nombre: "Miedo", frase: "Cuando algo te asusta", imagen: "/imagenes/tormenta-calma.jpg", posicion: "50% 55%" },
+  { id: "tristeza", nombre: "Tristeza", frase: "Cuando duele por dentro", imagen: "/imagenes/banco-farol.jpg", posicion: "50% 70%" },
+  { id: "esperanza", nombre: "Esperanza", frase: "Para seguir creyendo", imagen: "/imagenes/brote-lluvia.jpg", posicion: "50% 65%" },
+  { id: "familia", nombre: "Por mi familia", frase: "Por los que amas", imagen: "/imagenes/mesa-familia.jpg", posicion: "50% 45%" },
+  { id: "perdon", nombre: "Necesito perdonar", frase: "Para soltar la culpa", imagen: "/imagenes/manos-soltar.jpg", posicion: "60% 50%" },
+  { id: "fe", nombre: "Dudas de fe", frase: "Para cuando cuesta confiar", imagen: "/imagenes/niebla-sendero.jpg", posicion: "50% 55%" },
+  { id: "fortaleza", nombre: "Fortaleza", frase: "Cuando ya no puedes más", imagen: "/imagenes/roca-mar.jpg", posicion: "55% 70%" },
+  { id: "gratitud", nombre: "Agradecida", frase: "Para dar gracias", imagen: "/imagenes/olivar-mediodia.jpg", posicion: "40% 65%" },
+  { id: "amor", nombre: "Sentirme amada", frase: "Él te amó primero", imagen: "/imagenes/arbol-prado.jpg", posicion: "50% 60%" },
 ];
 
 const VERSICULOS = datos as Record<IdTema, VersiculoTema[]>;

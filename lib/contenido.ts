@@ -30,6 +30,11 @@ export function versiculoDelDia(fechaISO: string): Versiculo {
 
 /** Fondos del día disponibles (imágenes propias de la usuaria, generadas con ChatGPT). */
 export const FONDOS = [
+  // Agregadas el 2026-12-12 (de la dueña, ChatGPT): 4 luces distintas para que la galería no sea toda atardecer naranja.
+  { id: "lago", src: "/imagenes/madrugada-lago.jpg", nombre: "Lago en la madrugada", posicion: "50% 50%" },
+  { id: "mujer-ventana", src: "/imagenes/mujer-ventana.jpg", nombre: "Oración de la mañana", posicion: "40% 50%" },
+  { id: "olivar", src: "/imagenes/olivar-mediodia.jpg", nombre: "Olivar al mediodía", posicion: "40% 50%" },
+  { id: "casa-estrellas", src: "/imagenes/casa-estrellas.jpg", nombre: "Bajo las estrellas", posicion: "50% 50%" },
   { id: "cruz", src: "/imagenes/cruz-amanecer.png", nombre: "Cruz al amanecer", posicion: "71% 50%" },
   { id: "biblia", src: "/imagenes/biblia-amanecer.png", nombre: "Biblia y café", posicion: "38% 50%" },
   { id: "puerta", src: "/imagenes/jesus-puerta.png", nombre: "Jesús a la puerta", posicion: "66% 50%" },
@@ -52,6 +57,18 @@ export const FONDOS = [
   { id: "paloma", src: "/imagenes/paloma-paz.jpg", nombre: "Paloma de paz", posicion: "50% 25%" },
   { id: "lirios", src: "/imagenes/lirios-campo.jpg", nombre: "Los lirios del campo", posicion: "50% 55%" },
   { id: "estrellas", src: "/imagenes/noche-manos.jpg", nombre: "Noche en sus manos", posicion: "50% 30%" },
+  { id: "lavanda", src: "/imagenes/lavanda-alba.jpg", nombre: "Lavanda al alba", posicion: "50% 50%" },
+  { id: "lluvia", src: "/imagenes/madrugada-lluvia.jpg", nombre: "Té y lluvia", posicion: "40% 50%" },
+  { id: "sendero", src: "/imagenes/niebla-sendero.jpg", nombre: "Sendero en la niebla", posicion: "50% 50%" },
+  { id: "cocina", src: "/imagenes/ventana-cocina.jpg", nombre: "Biblia en la cocina", posicion: "45% 50%" },
+  { id: "familia", src: "/imagenes/mesa-familia.jpg", nombre: "Gracias en familia", posicion: "50% 50%" },
+  { id: "soltar", src: "/imagenes/manos-soltar.jpg", nombre: "Soltar en sus manos", posicion: "60% 50%" },
+  { id: "brote", src: "/imagenes/brote-lluvia.jpg", nombre: "Vida nueva", posicion: "50% 50%" },
+  { id: "arbol", src: "/imagenes/arbol-prado.jpg", nombre: "El árbol del prado", posicion: "50% 50%" },
+  { id: "roca", src: "/imagenes/roca-mar.jpg", nombre: "Mi roca", posicion: "55% 50%" },
+  { id: "luna", src: "/imagenes/tormenta-calma.jpg", nombre: "La tormenta se calma", posicion: "50% 50%" },
+  { id: "farol", src: "/imagenes/banco-farol.jpg", nombre: "Una luz en la noche", posicion: "50% 50%" },
+  { id: "vela", src: "/imagenes/vela-noche.jpg", nombre: "Vela antes de dormir", posicion: "50% 50%" },
 ] as const;
 
 /** Línea de Luz que recuerda el ánimo de ayer (la inversión de ayer cambia lo que la app dice hoy). */

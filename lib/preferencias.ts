@@ -8,10 +8,10 @@ const CLAVE_FONDO = "yosoy:fondo";
 export function leerFondo(): IdFondo {
   try {
     const v = localStorage.getItem(CLAVE_FONDO);
-    return FONDOS.some((f) => f.id === v) ? (v as IdFondo) : "cruz";
+    return FONDOS.some((f) => f.id === v) ? (v as IdFondo) : "lago";
   } catch (e) {
     console.warn("[preferencias] no se pudo leer el fondo", e);
-    return "cruz";
+    return "lago";
   }
 }
 

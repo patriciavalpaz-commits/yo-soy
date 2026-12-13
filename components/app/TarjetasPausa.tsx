@@ -10,8 +10,8 @@ import { motion, useReducedMotion } from "motion/react";
 import { Check, Clock, Play } from "lucide-react";
 
 const PASOS = [
-  { titulo: "Tu versículo", detalle: "Elegido para cómo llegas", foto: "/imagenes/biblia-amanecer.png", posicion: "38% 60%", ancla: "versiculo" },
-  { titulo: "Tu oración", detalle: "Escrita para lo que te pesa", foto: "/imagenes/cruz-amanecer.png", posicion: "72% 55%", ancla: "oracion" },
+  { titulo: "Tu versículo", detalle: "Elegido para cómo llegas", foto: "/imagenes/ventana-cocina.jpg", posicion: "40% 70%", ancla: "versiculo" },
+  { titulo: "Tu oración", detalle: "Escrita para lo que te pesa", foto: "/imagenes/mujer-ventana.jpg", posicion: "45% 40%", ancla: "oracion" },
   { titulo: "Tu reflexión", detalle: "Para llevar en tu día", foto: "/imagenes/jesus-puerta.png", posicion: "60% 35%", ancla: "reflexion" },
 ] as const;
 

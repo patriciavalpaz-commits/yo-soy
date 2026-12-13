@@ -107,7 +107,7 @@ export function PrimeraPausa() {
         </p>
         <div className="relative overflow-hidden rounded-[var(--radius-card)] shadow-[var(--shadow-2)]">
           <div className="relative aspect-[4/3]">
-            <Image src="/imagenes/cruz-amanecer.png" alt="" fill sizes="(max-width: 448px) 100vw, 400px" className="object-cover" style={{ objectPosition: "85% 30%" }} />
+            <Image src="/imagenes/madrugada-lago.jpg" alt="" fill sizes="(max-width: 448px) 100vw, 400px" className="object-cover" style={{ objectPosition: "50% 60%" }} />
             <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgb(30 18 10 / 0.15) 0%, rgb(30 18 10 / 0.6) 38%, rgb(30 18 10 / 0.82) 100%)" }} />
             <blockquote className="absolute inset-x-0 bottom-0 p-5 text-[var(--on-photo)]">
               <p className="text-xl leading-snug [font-family:var(--font-display)]">«{v.texto}»</p>
@@ -172,7 +172,7 @@ export function PrimeraPausa() {
         <motion.section {...entrar(4)} aria-label="Tu fondo del día" className="mt-6 flex items-center gap-4 rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">
           <div className="aspect-[9/17] w-20 shrink-0 overflow-hidden rounded-xl border-2 border-[var(--text-primary)]">
             <div className="relative h-full w-full">
-              <Image src="/imagenes/cruz-amanecer.png" alt="Vista previa de tu fondo del día" fill sizes="80px" className="object-cover" style={{ objectPosition: "71% 50%" }} />
+              <Image src="/imagenes/madrugada-lago.jpg" alt="Vista previa de tu fondo del día" fill sizes="80px" className="object-cover" style={{ objectPosition: "50% 50%" }} />
               <span className="absolute inset-x-1 top-1/2 rounded-md bg-[var(--glass-ink)] px-1 py-0.5 text-center text-[8px] font-bold leading-tight text-[var(--on-photo)]">{v.cita}</span>
             </div>
           </div>
