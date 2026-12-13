@@ -110,6 +110,26 @@ const SALUDO_MOMENTO: Record<string, string> = {
 };
 
 /** Recordatorio diario a su momento (24): versículo del día + botón a su pausa + baja en un toque (y en la cabecera). */
+/** Asuntos del recordatorio: cambian cada día (el mismo asunto diario se vuelve invisible en la bandeja). */
+export const ASUNTOS_RECORDATORIO = [
+  (n: string) => `${n}tu pausa de hoy te espera`,
+  (n: string) => `${n}3 minutos con Dios antes de seguir`,
+  (n: string) => `${n}hoy tienes un versículo nuevo`,
+  (n: string) => `${n}¿cómo llegas hoy?`,
+  (n: string) => `${n}un respiro para tu corazón`,
+  (n: string) => `${n}Dios tiene algo para tu día`,
+  (n: string) => `${n}tu momento de paz está listo`,
+];
+
+/** Asunto del día (determinístico por fecha) con la racha si la hay. */
+export function asuntoRecordatorio(nombre: string | null, dia: string, racha: number): string {
+  if (racha >= 2) return `${nombre ? `${nombre}, l` : "L"}levas ${racha} días seguidos: no la sueltes hoy`;
+  const n = nombre ? `${nombre}, ` : "";
+  const indice = Math.floor(Date.parse(`${dia}T12:00:00Z`) / 86_400_000) % ASUNTOS_RECORDATORIO.length;
+  const asunto = ASUNTOS_RECORDATORIO[indice](n);
+  return n ? asunto : asunto.replace(/^(¿?)(.)/, (_m, signo: string, letra: string) => signo + letra.toUpperCase());
+}
+
 export function correoRecordatorio(
   para: string,
   nombre: string | null,
@@ -118,20 +138,24 @@ export function correoRecordatorio(
   userId: string,
   firma: string,
   dia: string,
+  racha = 0,
 ): Promise<boolean> {
+  const asunto = asuntoRecordatorio(nombre, dia, racha);
+  const lineaRacha = racha >= 2 ? `Llevas ${racha} días seguidos con Dios. Hoy la sumas en 3 minutos.` : null;
   const baja = `${sitio()}/api/recordatorio/baja?u=${encodeURIComponent(userId)}&f=${encodeURIComponent(firma)}`;
   const saludo = SALUDO_MOMENTO[momento] ?? "Tu momento con Dios";
   const html = plantilla(
     `${nombre ? `${escaparHtml(nombre)}, tu` : "Tu"} pausa de hoy te espera`,
     [
       `${saludo}: 3 minutos para ti y para Dios.`,
+      ...(lineaRacha ? [`<strong>${lineaRacha}</strong>`] : []),
       `<span style="display:block;border-left:3px solid #C8873F;padding-left:12px;font-family:Georgia,serif;font-size:18px">«${escaparHtml(v.texto)}»<br><span style="font-size:13px;color:#8F5822">${escaparHtml(v.cita)} · Reina-Valera 1909</span></span>`,
     ],
     { texto: "Hacer mi pausa", url: `${sitio()}/app/orar` },
     `¿Prefieres no recibir este recordatorio? <a href="${baja}" style="color:#8F5822">Desactívalo aquí</a> (también desde Yo › Tu pausa).`,
   );
-  const texto = [`${saludo}: 3 minutos para ti y para Dios.`, "", `«${v.texto}» — ${v.cita}`, "", `Haz tu pausa: ${sitio()}/app/orar`, "", `Desactivar este recordatorio: ${baja}`].join("\n");
-  return enviar(para, `${nombre ? `${nombre}, tu` : "Tu"} pausa de hoy te espera`, html, texto, `recordatorio-${userId}-${dia}`, {
+  const texto = [`${saludo}: 3 minutos para ti y para Dios.`, ...(lineaRacha ? [lineaRacha] : []), "", `«${v.texto}» — ${v.cita}`, "", `Haz tu pausa: ${sitio()}/app/orar`, "", `Desactivar este recordatorio: ${baja}`].join("\n");
+  return enviar(para, asunto, html, texto, `recordatorio-${userId}-${dia}`, {
     "List-Unsubscribe": `<${baja}>`,
     "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
   });

@@ -35,7 +35,7 @@ export function TarjetasPausa({ hecha, animoElegido, onElegir }: { hecha: boolea
   return (
     <section aria-labelledby="titulo-tarjetas" className="mt-6">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 id="titulo-tarjetas" className="text-xl font-semibold [font-family:var(--font-display)]">
+        <h2 id="titulo-tarjetas" className="text-[17px] font-semibold [font-family:var(--font-display)]">
           Tu pausa de hoy
         </h2>
         <p className="text-xs font-semibold text-[var(--text-secondary)]">{hecha ? "Hecha hoy" : "3 minutos"}</p>

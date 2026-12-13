@@ -8,6 +8,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { correoRecordatorio } from "@/lib/correo";
 import { versiculoDelDia } from "@/lib/contenido";
 import { firmaBaja } from "@/lib/recordatorio";
+import { calcularRacha } from "@/lib/progreso";
 
 const HORA_DEL_MOMENTO: Record<string, number> = { despertar: 7, descanso: 13, dormir: 21 };
 const ZONA_POR_DEFECTO = "America/Bogota";
@@ -72,7 +73,11 @@ export async function GET() {
     const { data: u } = await admin.auth.admin.getUserById(f.user_id);
     const correo = u?.user?.email;
     if (!correo) continue;
-    const ok = await correoRecordatorio(correo, f.nombre, f.momento ?? "", versiculoDelDia(dia), `${f.user_id}`, firmaBaja(f.user_id), dia);
+    // Su racha (para el asunto): pausas completadas de los últimos 60 días.
+    const desde = new Date(Date.parse(`${dia}T12:00:00Z`) - 60 * 86_400_000).toISOString().slice(0, 10);
+    const { data: hechas } = await admin.from("pausas").select("fecha, animo, completada").eq("user_id", f.user_id).eq("completada", true).gte("fecha", desde);
+    const racha = calcularRacha(hechas ?? [], dia).dias;
+    const ok = await correoRecordatorio(correo, f.nombre, f.momento ?? "", versiculoDelDia(dia), `${f.user_id}`, firmaBaja(f.user_id), dia, racha);
     if (ok) enviados++;
     else await admin.from("perfiles").update({ recordatorio_ultimo: f.recordatorio_ultimo }).eq("user_id", f.user_id); // se reintenta la hora siguiente
   }
