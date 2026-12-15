@@ -11,6 +11,8 @@ import { Agitacion } from "@/components/landing/Agitacion";
 import { Solucion } from "@/components/landing/Solucion";
 import { AppPorDentro } from "@/components/landing/AppPorDentro";
 import { Oferta } from "@/components/landing/Oferta";
+import { Testimonios } from "@/components/landing/Testimonios";
+import { TESTIMONIOS, TESTIMONIOS_CONTEXTO } from "@/lib/testimonios";
 import { AGENDA, REGALOS } from "@/lib/regalos";
 import { Garantia } from "@/components/landing/Garantia";
 import { Faq } from "@/components/landing/Faq";
@@ -120,6 +122,8 @@ export default function PaginaDeVentas() {
         ]}
         ctaLabel={CTA_LABEL}
         ctaHref={CTA_HREF}
+        despues={<Testimonios tituloAntes="Lo que dicen quienes" tituloAcento="ya la probaron" contexto={TESTIMONIOS_CONTEXTO} items={TESTIMONIOS} />}
+        notaCta="La Biblia, gratis siempre · te avisamos antes de cobrar"
       />
 
       {/* 6. OFERTA — anual primero; la prueba gratis existe solo en el anual (FICHA-MERCADO §4) */}

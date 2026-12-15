@@ -7,7 +7,7 @@
 // gris con el nombre de la pantalla futura (pendiente en ESTADO.md). Los
 // screenshots reales los toma la IA al cerrar la app (paso obligatorio de 19 §5).
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { CtaButton, Kicker, SectionShell, useReveal, VIEWPORT_ONCE } from './ui';
 import { MarkedCopy, warnCopy, warnRango } from './MarkedCopy';
@@ -31,6 +31,10 @@ export interface AppPorDentroProps {
   /** CTA mid-page: mismas medidas y MISMO verbo del CTA héroe (19). */
   ctaLabel: string;
   ctaHref: string;
+  /** Bloque opcional entre el carrusel y el CTA mid-page (p. ej. testimonios reales, 55). */
+  despues?: ReactNode;
+  /** Microlínea de riesgo bajo el CTA mid-page (12-13px). */
+  notaCta?: string;
   id?: string;
 }
 
@@ -40,6 +44,8 @@ export function AppPorDentro({
   frames,
   ctaLabel,
   ctaHref,
+  despues,
+  notaCta,
   id,
 }: AppPorDentroProps) {
   warnCopy('AppPorDentro → título', tituloMarked, 8);
@@ -140,7 +146,7 @@ export function AppPorDentro({
                 onClick={() => irA(i)}
                 aria-label={`Ir a: ${f.label}`}
                 aria-current={activo === i ? 'true' : undefined}
-                className="flex size-11 items-center justify-center [touch-action:manipulation]"
+                className="flex size-11 items-center justify-center rounded-full [touch-action:manipulation] focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
               >
                 <span
                   className={`size-2 rounded-full transition-colors duration-200 ${
@@ -154,10 +160,17 @@ export function AppPorDentro({
           </div>
         </motion.div>
 
+        {despues}
+
         {/* CTA mid-page (reglas de CTA de 19): tras la prueba visual, cuando la confianza es alta */}
         <motion.div variants={item} className="mt-10 flex justify-center">
           <CtaButton href={ctaHref}>{ctaLabel}</CtaButton>
         </motion.div>
+        {notaCta && (
+          <motion.p variants={item} className="mt-3 text-center text-[13px] text-[var(--text-tertiary)]">
+            {notaCta}
+          </motion.p>
+        )}
       </motion.div>
     </SectionShell>
   );
