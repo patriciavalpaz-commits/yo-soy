@@ -517,12 +517,107 @@ export const HISTORIAS: Historia[] = [
     oracion:
       "Señor, hoy me toca empezar de nuevo y a veces me siento vacía. Como a Rut, guíame al lugar correcto aunque no lo vea todavía. Ayúdame a ser fiel en lo pequeño y cúbreme bajo tus alas. Convierte mi amargura en una vida nueva. Amén.",
   },
+  {
+    id: "ester",
+    titulo: "Ester",
+    para: "Para cuando necesitas valor",
+    minutos: 5,
+    pasaje: "Ester 2 – 8",
+    lectura: "Ester 4",
+    capitulo: { codigo: "EST", numero: 4 },
+    portada: `${IMG}/ester-portada.jpg`,
+    posicionPortada: "50% 15%",
+    publica: "2027-01-12",
+    gratis: false,
+    motivo: "corona",
+    secciones: [
+      {
+        titulo: "Una huérfana en el palacio",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto:
+              "Ester era una muchacha judía que vivía lejos de su tierra, en el reino de Persia. Había perdido a su papá y a su mamá, y la crió su primo Mardoqueo como si fuera su hija.",
+          },
+          { tipo: "cita", texto: "Y como su padre y su madre murieron, Mardochêo la había tomado por hija suya.", ref: "Ester 2:7" },
+          { tipo: "parrafo", texto: "Un día, el rey buscó una nueva reina entre todas las jóvenes del reino. Y eligió a Ester." },
+          { tipo: "cita", texto: "Y puso la corona real en su cabeza, e hízola reina en lugar de Vasthi.", ref: "Ester 2:17" },
+          { tipo: "parrafo", texto: "Pero nadie en el palacio sabía que Ester era judía." },
+        ],
+      },
+      {
+        titulo: "Un decreto contra su pueblo",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/ester-noticia.jpg`, alt: "La reina Ester lee una carta con preocupación en un balcón del palacio" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Amán, el hombre más poderoso después del rey, odiaba a los judíos. Engañó al rey y logró que firmara una ley para acabar con todo el pueblo de Ester en un solo día.",
+          },
+          {
+            tipo: "cita",
+            texto:
+              "Y en cada provincia y lugar donde el mandamiento del rey y su decreto llegaba, tenían los Judíos grande luto, y ayuno, y lloro, y lamentación.",
+            ref: "Ester 4:3",
+          },
+          {
+            tipo: "parrafo",
+            texto:
+              "Mardoqueo le mandó un mensaje a Ester: tenía que hablar con el rey. Pero había un problema: quien entraba ante el rey sin ser llamado podía morir. Y a ella no la llamaba hacía un mes.",
+          },
+        ],
+      },
+      {
+        titulo: "«¿Quién sabe si para esta hora…?»",
+        bloques: [
+          { tipo: "parrafo", texto: "Ester tuvo miedo. Y Mardoqueo le respondió con una pregunta que le cambió todo:" },
+          { tipo: "cita", texto: "¿Y quién sabe si para esta hora te han hecho llegar al reino?", ref: "Ester 4:14", clave: true },
+          { tipo: "parrafo", texto: "Quizá no era casualidad que ella estuviera justo ahí, justo en ese momento." },
+        ],
+      },
+      {
+        titulo: "«Si perezco, que perezca»",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/ester-oracion.jpg`, alt: "Ester ora de rodillas de noche junto a sus doncellas, a la luz de lámparas de aceite" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Ester no escondió su miedo, pero tampoco se quedó paralizada. Pidió ayuda: que todo su pueblo orara y ayunara por ella tres días. Ella haría lo mismo con sus doncellas. Y después, iría.",
+          },
+          { tipo: "cita", texto: "Y así entraré al rey, aunque no sea conforme a la ley; y si perezco, que perezca.", ref: "Ester 4:16" },
+        ],
+      },
+      {
+        titulo: "El cetro de oro",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/ester-cetro.jpg`, alt: "La reina Ester toca la punta del cetro de oro que le extiende el rey en el salón del trono" },
+          { tipo: "parrafo", texto: "Al tercer día, Ester se vistió de reina y se paró en el patio, frente al rey. Todo dependía de un gesto." },
+          {
+            tipo: "cita",
+            texto: "Y el rey extendió a Esther el cetro de oro que tenía en la mano. Entonces se llegó Esther, y tocó la punta del cetro.",
+            ref: "Ester 5:2",
+            clave: true,
+          },
+          { tipo: "parrafo", texto: "El rey la escuchó. Ester contó la verdad, el plan de Amán se descubrió, y su pueblo fue salvado." },
+          { tipo: "cita", texto: "Los Judíos tuvieron luz y alegría, y gozo y honra.", ref: "Ester 8:16" },
+        ],
+      },
+    ],
+    hoy: [
+      "A veces Dios te pone en un lugar, en tu casa, en tu trabajo, en tu familia, justo para un momento difícil. Y te toca hablar, defender a alguien o tomar una decisión que da miedo.",
+      "Ester tuvo miedo, y no lo escondió. Pidió que oraran por ella, oró ella misma, y después dio el paso. [b]El valor no es no tener miedo: es ir con miedo, pero de la mano de Dios.[/b]",
+      "Hoy no tienes que sentirte valiente. Pide oración, ora tú, y da el paso. Quizá estás donde estás para esta hora.",
+    ],
+    versiculoHoy: { texto: "El mes que se les tornó de tristeza en alegría, y de luto en día bueno.", ref: "Ester 9:22" },
+    oracion:
+      "Señor, me toca hacer algo que me da miedo. Tú sabes por qué estoy donde estoy. Dame el valor de Ester: que no me esconda, que te busque primero y que después dé el paso. Pon gracia en mí delante de quien tenga que hablar. Amén.",
+  },
 ];
 
 /** Las que vienen (aún sin texto): se muestran como "Próximamente" con su fecha. */
-export type Motivo = "suenos" | "mar" | "trigo" | "corona";
+export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo";
 export const PROXIMAS: { titulo: string; para: string; publica: string; motivo?: Motivo }[] = [
-  { titulo: "Ester", para: "Para cuando necesitas valor", publica: "2027-01-12", motivo: "corona" },
+  { titulo: "Daniel", para: "Para cuando tienes miedo", publica: "2027-01-19", motivo: "escudo" },
 ];
 
 /** La que sigue a "desde" por fecha (escrita o anunciada). Si ya se publicó, trae su id para abrirla. */
