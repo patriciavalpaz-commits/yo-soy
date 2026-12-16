@@ -612,12 +612,117 @@ export const HISTORIAS: Historia[] = [
     oracion:
       "Señor, me toca hacer algo que me da miedo. Tú sabes por qué estoy donde estoy. Dame el valor de Ester: que no me esconda, que te busque primero y que después dé el paso. Pon gracia en mí delante de quien tenga que hablar. Amén.",
   },
+  {
+    id: "daniel",
+    titulo: "Daniel",
+    para: "Para cuando tienes miedo",
+    minutos: 5,
+    pasaje: "Daniel 6",
+    capitulo: { codigo: "DAN", numero: 6 },
+    portada: `${IMG}/daniel-portada.jpg`,
+    posicionPortada: "50% 20%",
+    publica: "2027-01-19",
+    gratis: false,
+    motivo: "escudo",
+    secciones: [
+      {
+        titulo: "Un hombre fiel en tierra extranjera",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto:
+              "Daniel vivía en Babilonia, lejos de su tierra, desde que era muchacho. Ya mayor, servía al rey Darío, y lo hacía tan bien que el rey pensaba ponerlo a cargo de todo el reino.",
+          },
+          {
+            tipo: "cita",
+            texto:
+              "Pero el mismo Daniel era superior a estos gobernadores y presidentes, porque había en él más abundancia de espíritu: y el rey pensaba de ponerlo sobre todo el reino.",
+            ref: "Daniel 6:3",
+          },
+          { tipo: "parrafo", texto: "Los otros gobernadores le tenían envidia. Buscaron algún error para acusarlo, pero no encontraron nada." },
+          {
+            tipo: "cita",
+            texto: "Mas no podían hallar alguna ocasión o falta, porque él era fiel, y ningún vicio ni falta fué en él hallado.",
+            ref: "Daniel 6:4",
+          },
+        ],
+      },
+      {
+        titulo: "Una ley con trampa",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto:
+              "Entonces inventaron una trampa. Convencieron al rey de firmar una ley: durante treinta días, nadie podía orar a ningún dios ni pedirle nada a nadie, solo al rey. Quien desobedeciera sería echado al foso de los leones.",
+          },
+          { tipo: "cita", texto: "Firmó pues el rey Darío la escritura y el edicto.", ref: "Daniel 6:9" },
+        ],
+      },
+      {
+        titulo: "Abrió sus ventanas y oró",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/daniel-ventana.jpg`, alt: "Daniel ora de rodillas frente a una ventana abierta con luz de tarde" },
+          {
+            tipo: "parrafo",
+            texto: "Daniel se enteró de la ley. Y en vez de esconderse, hizo lo de siempre: fue a su casa, abrió sus ventanas, se arrodilló y oró.",
+          },
+          {
+            tipo: "cita",
+            texto: "Hincábase de rodillas tres veces al día, y oraba, y confesaba delante de su Dios, como lo solía hacer antes.",
+            ref: "Daniel 6:10",
+            clave: true,
+          },
+          { tipo: "parrafo", texto: "Sus enemigos lo encontraron orando y fueron directo a acusarlo con el rey." },
+        ],
+      },
+      {
+        titulo: "La noche en el foso",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/daniel-foso.jpg`, alt: "Daniel descansa en paz dentro del foso mientras los leones duermen a su alrededor" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Al rey le dolió muchísimo. Trató hasta la puesta del sol de salvar a Daniel, pero no podía cambiar su propia ley. Antes de que lo bajaran al foso, el rey le dijo:",
+          },
+          { tipo: "cita", texto: "El Dios tuyo, a quien tú continuamente sirves, él te libre.", ref: "Daniel 6:16" },
+          { tipo: "parrafo", texto: "Pusieron una piedra sobre la entrada. Esa noche el rey no comió, no quiso música y no pudo dormir." },
+        ],
+      },
+      {
+        titulo: "A la mañana siguiente",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/daniel-amanecer.jpg`, alt: "Al amanecer, el rey ayuda a Daniel a salir sano del foso" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Apenas amaneció, el rey corrió al foso y lo llamó con voz triste: «Daniel, ¿tu Dios te pudo librar?». Y desde abajo se oyó la voz de Daniel:",
+          },
+          {
+            tipo: "cita",
+            texto: "El Dios mío envió su ángel, el cual cerró la boca de los leones, para que no me hiciesen mal.",
+            ref: "Daniel 6:22",
+            clave: true,
+          },
+          { tipo: "parrafo", texto: "Lo sacaron del foso sin un solo rasguño." },
+          { tipo: "cita", texto: "Y ninguna lesión se halló en él, porque creyó en su Dios.", ref: "Daniel 6:23" },
+        ],
+      },
+    ],
+    hoy: [
+      "El miedo suele llegar de noche: cuando todo está en silencio y piensas en lo que puede pasar. Quizá hoy tienes tu propio foso: una cita médica, un problema en el trabajo, alguien que te quiere hacer daño.",
+      "Daniel no oró por primera vez el día del problema. Oraba [b]tres veces al día, como lo solía hacer antes[/b]. Esa costumbre de buscar a Dios cada día fue lo que lo sostuvo en la noche más oscura. Y Dios no lo sacó del foso de inmediato: cerró la boca de los leones mientras él estaba adentro.",
+      "Tu ratito de oración de cada día no es poca cosa. Es lo que te sostiene cuando llega la noche.",
+    ],
+    versiculoHoy: { texto: "Que salva y libra, y hace señales y maravillas en el cielo y en la tierra.", ref: "Daniel 6:27" },
+    oracion:
+      "Señor, tengo miedo de lo que viene. Como Daniel, quiero buscarte cada día, en lo bueno y en lo difícil. Si tengo que pasar por un foso, quédate conmigo adentro y cierra la boca de los leones. Dame paz para dormir esta noche. Amén.",
+  },
 ];
 
 /** Las que vienen (aún sin texto): se muestran como "Próximamente" con su fecha. */
-export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo";
+export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo" | "pez";
 export const PROXIMAS: { titulo: string; para: string; publica: string; motivo?: Motivo }[] = [
-  { titulo: "Daniel", para: "Para cuando tienes miedo", publica: "2027-01-19", motivo: "escudo" },
+  { titulo: "Jonás", para: "Para cuando te alejaste de Dios", publica: "2027-01-26", motivo: "pez" },
 ];
 
 /** La que sigue a "desde" por fecha (escrita o anunciada). Si ya se publicó, trae su id para abrirla. */

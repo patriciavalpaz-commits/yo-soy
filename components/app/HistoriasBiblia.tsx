@@ -7,7 +7,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { BookOpen, CalendarClock, Check, Crown, Lock, ShieldCheck, Waves, Wheat } from "lucide-react";
+import { BookOpen, CalendarClock, Check, Crown, Fish, Lock, ShieldCheck, Waves, Wheat } from "lucide-react";
 import { useAcceso } from "@/lib/useAcceso";
 import { MoonStars } from "@phosphor-icons/react";
 import { CLASE_FOTO_TILE, FotoTile, SelloTile } from "@/components/app/FotoTile";
@@ -98,6 +98,8 @@ export function HistoriasBiblia() {
                     <Crown size={88} strokeWidth={1.25} />
                   ) : p.motivo === "escudo" ? (
                     <ShieldCheck size={88} strokeWidth={1.25} />
+                  ) : p.motivo === "pez" ? (
+                    <Fish size={88} strokeWidth={1.25} />
                   ) : (
                     <Waves size={88} strokeWidth={1.25} />
                   )}
