@@ -7,7 +7,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { BookOpen, CalendarClock, Check, Crown, Fish, Lock, ShieldCheck, Waves, Wheat } from "lucide-react";
+import { BookOpen, CalendarClock, Check, Crown, Fish, HandHeart, Lock, ShieldCheck, Waves, Wheat } from "lucide-react";
 import { useAcceso } from "@/lib/useAcceso";
 import { MoonStars } from "@phosphor-icons/react";
 import { CLASE_FOTO_TILE, FotoTile, SelloTile } from "@/components/app/FotoTile";
@@ -43,7 +43,9 @@ export function HistoriasBiblia() {
       <h2 id="historias-titulo" className="text-xl font-semibold leading-tight [font-family:var(--font-display)]">
         Historias de la Biblia
       </h2>
-      <p className="mt-1 text-sm text-[var(--text-secondary)]">Una historia nueva cada semana · 5 minutos</p>
+      <p className="mt-1 text-sm text-[var(--text-secondary)]">
+        {proximas.length > 0 ? "Una historia nueva cada semana" : `${publicadas.length} historias para tu corazón`} · 5 minutos
+      </p>
 
       <ul className="-mx-5 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none]">
         {publicadas.map((h, i) => {
@@ -100,6 +102,8 @@ export function HistoriasBiblia() {
                     <ShieldCheck size={88} strokeWidth={1.25} />
                   ) : p.motivo === "pez" ? (
                     <Fish size={88} strokeWidth={1.25} />
+                  ) : p.motivo === "manos" ? (
+                    <HandHeart size={88} strokeWidth={1.25} />
                   ) : (
                     <Waves size={88} strokeWidth={1.25} />
                   )}

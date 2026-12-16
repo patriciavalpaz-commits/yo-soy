@@ -819,8 +819,9 @@ export const HISTORIAS: Historia[] = [
 ];
 
 /** Las que vienen (aún sin texto): se muestran como "Próximamente" con su fecha. */
-export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo" | "pez";
+export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo" | "pez" | "manos";
 export const PROXIMAS: { titulo: string; para: string; publica: string; motivo?: Motivo }[] = [
+  { titulo: "Ana", para: "Para cuando le pides algo a Dios con lágrimas", publica: "2027-02-02", motivo: "manos" },
 ];
 
 /** La que sigue a "desde" por fecha (escrita o anunciada). Si ya se publicó, trae su id para abrirla. */
