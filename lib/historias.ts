@@ -287,7 +287,7 @@ export const HISTORIAS: Historia[] = [
     pasaje: "Éxodo 14",
     capitulo: { codigo: "EXO", numero: 14 },
     portada: `${IMG}/moises-portada.jpg`,
-    posicionPortada: "50% 20%",
+    posicionPortada: "30% 20%",
     publica: "2026-12-29",
     gratis: false,
     motivo: "mar",
