@@ -7,7 +7,8 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { BookOpen, CalendarClock, Check, Waves } from "lucide-react";
+import { BookOpen, CalendarClock, Check, Lock, Waves } from "lucide-react";
+import { useAcceso } from "@/lib/useAcceso";
 import { MoonStars } from "@phosphor-icons/react";
 import { CLASE_FOTO_TILE, FotoTile, SelloTile } from "@/components/app/FotoTile";
 import { suscribirMemoria } from "@/components/app/TemasHoy";
@@ -25,9 +26,12 @@ export function HistoriasBiblia() {
     () => Object.entries(leerAvances()).filter(([, v]) => v > 0.08).map(([k]) => k).join("|"),
     () => "",
   );
+  const { acceso } = useAcceso();
   const publicadas = HISTORIAS.filter((h) => !hoy || h.publica <= hoy);
+  // "Nueva" solo en la más reciente; "Plan" en las que no son gratis para quien no tiene plan.
+  const masReciente = publicadas.reduce<string | undefined>((a, h) => (!a || h.publica > (HISTORIAS.find((x) => x.id === a)?.publica ?? "") ? h.id : a), undefined);
   const proximas = [
-    ...HISTORIAS.filter((h) => hoy && h.publica > hoy).map((h) => ({ titulo: h.titulo, para: h.para, publica: h.publica, motivo: undefined })),
+    ...HISTORIAS.filter((h) => hoy && h.publica > hoy).map((h) => ({ titulo: h.titulo, para: h.para, publica: h.publica, motivo: h.motivo })),
     ...PROXIMAS,
   ];
   const entrar = (i: number) =>
@@ -66,9 +70,13 @@ export function HistoriasBiblia() {
                       <SelloTile rotado>
                         <BookOpen size={10} strokeWidth={3} /> Seguir
                       </SelloTile>
-                    ) : (
+                    ) : !h.gratis && acceso === "gratis" ? (
+                      <SelloTile>
+                        <Lock size={10} strokeWidth={3} /> Plan
+                      </SelloTile>
+                    ) : h.id === masReciente ? (
                       <SelloTile rotado>Nueva</SelloTile>
-                    )
+                    ) : undefined
                   }
                 />
               </EnlaceVivo>

@@ -32,6 +32,10 @@ export interface Historia {
   hoy: string[];
   versiculoHoy: { texto: string; ref: string };
   oracion: string;
+  /** Texto del botón final cuando el capítulo no es todo el pasaje ("Leer Génesis 45 completo"). */
+  lectura?: string;
+  /** Dibujo de la tarjeta mientras aún no se publica. */
+  motivo?: Motivo;
 }
 
 const IMG = "/imagenes/historias";
@@ -156,16 +160,138 @@ export const HISTORIAS: Historia[] = [
     oracion:
       "Señor, hoy tengo un gigante delante y a veces me da miedo. Recuérdame todo lo que ya hiciste por mí. No voy con mis fuerzas, voy en tu nombre. Pelea tú por mí. Amén.",
   },
+  {
+    id: "jose",
+    titulo: "José",
+    para: "Para cuando la vida no tiene sentido",
+    minutos: 5,
+    pasaje: "Génesis 37 – 50",
+    lectura: "Génesis 45",
+    capitulo: { codigo: "GEN", numero: 45 },
+    portada: `${IMG}/jose-portada.jpg`,
+    posicionPortada: "50% 20%",
+    publica: "2026-12-22",
+    gratis: false,
+    motivo: "suenos",
+    secciones: [
+      {
+        titulo: "El hijo preferido y sus sueños",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto:
+              "José tenía diecisiete años y era el hijo consentido de su papá, Jacob. Su papá le regaló una túnica especial, y eso a sus hermanos les dolió.",
+          },
+          {
+            tipo: "cita",
+            texto: "Y amaba Israel a José más que a todos sus hijos, porque le había tenido en su vejez: y le hizo una ropa de diversos colores.",
+            ref: "Génesis 37:3",
+          },
+          {
+            tipo: "parrafo",
+            texto: "Además, José soñaba. Soñó que un día su familia se inclinaría ante él, y lo contó. Sus hermanos lo empezaron a odiar.",
+          },
+          {
+            tipo: "cita",
+            texto: "Y viendo sus hermanos que su padre lo amaba más que a todos sus hermanos, aborrecíanle, y no le podían hablar pacíficamente.",
+            ref: "Génesis 37:4",
+          },
+        ],
+      },
+      {
+        titulo: "Vendido por sus propios hermanos",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/jose-cisterna.jpg`, alt: "José, solo y sentado en el fondo de un pozo seco, iluminado por un haz de luz" },
+          { tipo: "parrafo", texto: "Un día, lejos de casa, sus hermanos lo vieron venir. Le quitaron la túnica y lo tiraron a un pozo seco." },
+          {
+            tipo: "cita",
+            texto: "Y tomáronlo, y echáronle en la cisterna; mas la cisterna estaba vacía, no había en ella agua.",
+            ref: "Génesis 37:24",
+          },
+          {
+            tipo: "parrafo",
+            texto: "Después lo vendieron como esclavo a unos comerciantes que iban a Egipto. A su papá le dijeron que un animal lo había matado.",
+          },
+          {
+            tipo: "cita",
+            texto: "[…] y le vendieron a los Ismaelitas por veinte piezas de plata. Y llevaron a José a Egipto.",
+            ref: "Génesis 37:28",
+          },
+        ],
+      },
+      {
+        titulo: "Dios estaba con él, incluso en la cárcel",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/jose-carcel.jpg`, alt: "José consuela a otro preso en una cárcel de piedra donde entra un rayo de luz" },
+          {
+            tipo: "parrafo",
+            texto:
+              "En Egipto, José trabajó en la casa de un hombre importante. Hizo todo bien, pero lo acusaron de algo que no hizo y terminó en la cárcel. Sin culpa. Lejos de todo.",
+          },
+          {
+            tipo: "cita",
+            texto: "Mas Jehová fué con José, y extendió a él su misericordia, y dióle gracia en ojos del principal de la casa de la cárcel.",
+            ref: "Génesis 39:21",
+            clave: true,
+          },
+          { tipo: "parrafo", texto: "En la cárcel ayudó a un hombre del palacio, que le prometió acordarse de él. Pero se olvidó." },
+          { tipo: "cita", texto: "Y el principal de los coperos no se acordó de José, sino que le olvidó.", ref: "Génesis 40:23" },
+        ],
+      },
+      {
+        titulo: "De la cárcel al palacio",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto:
+              "Dos años después, el rey de Egipto tuvo unos sueños que nadie entendía. Ahí sí se acordaron de José. Lo sacaron corriendo de la cárcel, y él no se llevó el mérito:",
+          },
+          { tipo: "cita", texto: "No está en mí; Dios será el que responda paz a Faraón.", ref: "Génesis 41:16" },
+          { tipo: "parrafo", texto: "El rey lo puso a cargo de todo Egipto. José tenía treinta años. Habían pasado trece desde el pozo." },
+          { tipo: "cita", texto: "Tú serás sobre mi casa, y por tu dicho se gobernará todo mi pueblo.", ref: "Génesis 41:40" },
+        ],
+      },
+      {
+        titulo: "«Yo soy José»",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/jose-abrazo.jpg`, alt: "José, vestido de gobernador, abraza llorando a su hermano en un salón del palacio" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Vino una gran hambre, y sus hermanos llegaron a Egipto a pedir comida. No lo reconocieron. José podía vengarse. En cambio, lloró y les dijo quién era.",
+          },
+          {
+            tipo: "cita",
+            texto:
+              "Yo soy José vuestro hermano el que vendisteis para Egipto. Ahora pues, no os entristezcáis, ni os pese de haberme vendido acá; que para preservación de vida me envió Dios delante de vosotros.",
+            ref: "Génesis 45:4-5",
+            clave: true,
+          },
+        ],
+      },
+    ],
+    hoy: [
+      "Quizá alguien que querías te falló. Quizá hiciste todo bien y aun así te tocó el pozo, o la cárcel, o el olvido. Y te preguntas para qué.",
+      "José tampoco entendía nada en el pozo. Pasaron trece años antes de ver el sentido. Pero en cada lugar, dice la Biblia, [b]Dios estaba con él[/b]. No lo sacó enseguida; lo acompañó todo el camino.",
+      "Hoy no tienes que entender tu historia completa. Solo saber que no estás sola en el capítulo difícil.",
+    ],
+    versiculoHoy: { texto: "Vosotros pensasteis mal sobre mí, mas Dios lo encaminó a bien.", ref: "Génesis 50:20" },
+    oracion:
+      "Señor, hay cosas en mi vida que no entiendo y que me duelen. Tú estuviste con José en el pozo y en la cárcel; quédate conmigo también. Sana lo que otros me hicieron y lo que yo no puedo perdonar todavía. Encamina todo a bien. Amén.",
+  },
 ];
 
 /** Las que vienen (aún sin texto): se muestran como "Próximamente" con su fecha. */
-export const PROXIMAS: { titulo: string; para: string; publica: string; motivo?: "suenos" | "mar" }[] = [
-  { titulo: "José", para: "Para cuando la vida no tiene sentido", publica: "2026-12-22", motivo: "suenos" },
+export type Motivo = "suenos" | "mar";
+export const PROXIMAS: { titulo: string; para: string; publica: string; motivo?: Motivo }[] = [
   { titulo: "Moisés y el mar", para: "Para cuando no ves salida", publica: "2026-12-29", motivo: "mar" },
 ];
 
-/** La siguiente que llega (para el cierre de cada historia). */
-export const proximaHistoria = () => PROXIMAS[0];
+/** La que sigue a "desde" por fecha (escrita o anunciada). Si ya se publicó, trae su id para abrirla. */
+export function proximaHistoria(desde: string): { titulo: string; para: string; publica: string; id?: string } | undefined {
+  const todas = [...HISTORIAS.map((h) => ({ titulo: h.titulo, para: h.para, publica: h.publica, id: h.id })), ...PROXIMAS];
+  return todas.filter((x) => x.publica > desde).sort((a, b) => a.publica.localeCompare(b.publica))[0];
+}
 
 export const buscarHistoria = (id: string) => HISTORIAS.find((h) => h.id === id);
 

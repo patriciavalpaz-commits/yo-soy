@@ -149,6 +149,9 @@ export function LectorHistoria({ id }: { id: string }) {
   // Lo que se muestra completo: publicada y (gratis o con plan). Si es del plan y no hay plan, solo la primera parte.
   const secciones = delPlan || aunNo ? h.secciones.slice(0, 1) : h.secciones;
 
+  const siguiente = proximaHistoria(h.publica);
+  const siguienteLista = !!siguiente?.id && hoy !== "" && siguiente.publica <= hoy;
+
   const terminar = () => {
     marcarHistoriaLeida(h.id);
     setRecienLeida(true);
@@ -185,7 +188,7 @@ export function LectorHistoria({ id }: { id: string }) {
             <span className="inline-flex items-center gap-1">
               <BookOpen size={14} aria-hidden="true" /> {h.pasaje}
             </span>
-            {leida && proximaHistoria() && (
+            {leida && (
               <span className="inline-flex items-center gap-1">
                 <Check size={14} strokeWidth={3} aria-hidden="true" /> Leída
               </span>
@@ -310,7 +313,7 @@ export function LectorHistoria({ id }: { id: string }) {
               </AnimatePresence>
             </section>
 
-            {leida && proximaHistoria() && (
+            {leida && siguiente && (
               <motion.section
                 aria-label="Qué sigue"
                 initial={reduce ? false : { opacity: 0, y: 12 }}
@@ -319,18 +322,30 @@ export function LectorHistoria({ id }: { id: string }) {
                 className="relieve-crema mt-6 rounded-[var(--radius-card)] p-5"
               >
                 <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">La próxima historia</p>
-                <p className="mt-2 text-lg font-semibold leading-tight [font-family:var(--font-display)]">{proximaHistoria().titulo}</p>
-                <p className="mt-1 text-base text-[var(--text-secondary)]">{proximaHistoria().para}</p>
-                <p className="mt-2 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
-                  <CalendarClock size={14} aria-hidden="true" /> Llega el {fechaCorta(proximaHistoria().publica)}
-                </p>
-                <BotonVolver
-                  href="/app/biblia"
-                  whileTap={{ scale: 0.97 }}
-                  className="relieve-choc mt-4 flex h-14 w-full items-center justify-center rounded-[var(--radius-button)] text-base font-bold"
-                >
-                  Volver a la Biblia
-                </BotonVolver>
+                <p className="mt-2 text-lg font-semibold leading-tight [font-family:var(--font-display)]">{siguiente.titulo}</p>
+                <p className="mt-1 text-base text-[var(--text-secondary)]">{siguiente.para}</p>
+                {siguienteLista ? (
+                  <BotonVolver
+                    href={`/app/biblia/historias/${siguiente.id}`}
+                    whileTap={{ scale: 0.97 }}
+                    className="relieve-choc mt-4 flex h-14 w-full items-center justify-center rounded-[var(--radius-button)] text-base font-bold"
+                  >
+                    Leer {siguiente.titulo}
+                  </BotonVolver>
+                ) : (
+                  <>
+                    <p className="mt-2 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+                      <CalendarClock size={14} aria-hidden="true" /> Llega el {fechaCorta(siguiente.publica)}
+                    </p>
+                    <BotonVolver
+                      href="/app/biblia"
+                      whileTap={{ scale: 0.97 }}
+                      className="relieve-choc mt-4 flex h-14 w-full items-center justify-center rounded-[var(--radius-button)] text-base font-bold"
+                    >
+                      Volver a la Biblia
+                    </BotonVolver>
+                  </>
+                )}
               </motion.section>
             )}
 
@@ -338,7 +353,7 @@ export function LectorHistoria({ id }: { id: string }) {
               href={`/app/biblia/${h.capitulo.codigo}/${h.capitulo.numero}`}
               className="mt-6 flex min-h-12 items-center justify-center gap-2 font-semibold text-[var(--accent)] underline underline-offset-4"
             >
-              <BookOpen size={18} aria-hidden="true" /> Leer {h.pasaje} completo
+              <BookOpen size={18} aria-hidden="true" /> Leer {h.lectura ?? h.pasaje} completo
             </Link>
           </>
         )}
