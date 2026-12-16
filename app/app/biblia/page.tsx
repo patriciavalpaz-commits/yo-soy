@@ -9,6 +9,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Heart, Search, Sparkles } from "lucide-react";
 import { BookOpenText } from "@phosphor-icons/react";
 import { TemasHoy, suscribirMemoria } from "@/components/app/TemasHoy";
+import { HistoriasBiblia } from "@/components/app/HistoriasBiblia";
 import { LimiteError } from "@/components/app/LimiteError";
 import { CifraAnimada } from "@/components/landing/CifraAnimada";
 import { guardadosPorTema, leerUltimoTema, TEMAS, temaSugerido } from "@/lib/temas";
@@ -27,6 +28,7 @@ export default function Biblia() {
         <p className="mt-1 text-sm text-[var(--text-secondary)]">Reina-Valera 1909 · los 66 libros, gratis siempre</p>
       </header>
       {enCliente ? <TarjetaContinuar /> : <div className="relative z-10 -mt-16 h-44 animate-pulse rounded-[var(--radius-bloque)] bg-[var(--surface-2)]" aria-busy="true" />}
+      <HistoriasBiblia />
       <TemasHoy />
       <section aria-labelledby="libros-titulo" className="mt-10">
         <h2 id="libros-titulo" className="text-xl font-semibold leading-tight [font-family:var(--font-display)]">
