@@ -717,12 +717,110 @@ export const HISTORIAS: Historia[] = [
     oracion:
       "Señor, tengo miedo de lo que viene. Como Daniel, quiero buscarte cada día, en lo bueno y en lo difícil. Si tengo que pasar por un foso, quédate conmigo adentro y cierra la boca de los leones. Dame paz para dormir esta noche. Amén.",
   },
+  {
+    id: "jonas",
+    titulo: "Jonás",
+    para: "Para cuando te alejaste de Dios",
+    minutos: 5,
+    pasaje: "Jonás 1 – 3",
+    lectura: "Jonás 2",
+    capitulo: { codigo: "JON", numero: 2 },
+    portada: `${IMG}/jonas-portada.jpg`,
+    posicionPortada: "50% 20%",
+    publica: "2027-01-26",
+    gratis: false,
+    motivo: "pez",
+    secciones: [
+      {
+        titulo: "Huir en dirección contraria",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto:
+              "Dios le pidió a Jonás que fuera a Nínive, una ciudad grande y muy mala, a advertirles que cambiaran. Pero Jonás no quiso. Y no solo dijo que no: se fue al puerto y se subió a un barco que iba justo al lado contrario.",
+          },
+          {
+            tipo: "cita",
+            texto:
+              "Y Jonás se levantó para huir de la presencia de Jehová a Tarsis […] y halló un navío que partía para Tarsis; y pagando su pasaje entró en él.",
+            ref: "Jonás 1:3",
+          },
+        ],
+      },
+      {
+        titulo: "La tormenta",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/jonas-tormenta.jpg`, alt: "Un barco antiguo en medio de una tormenta, con un rayo de luz entre las nubes" },
+          {
+            tipo: "parrafo",
+            texto:
+              "En alta mar se levantó una tormenta tan fuerte que el barco parecía romperse. Los marineros gritaban de miedo. Y Jonás… dormía en el fondo del barco.",
+          },
+          {
+            tipo: "cita",
+            texto: "Mas Jehová hizo levantar un gran viento en la mar, e hízose una tan gran tempestad en la mar, que pensóse se rompería la nave.",
+            ref: "Jonás 1:4",
+          },
+          {
+            tipo: "parrafo",
+            texto:
+              "Cuando lo despertaron, Jonás reconoció que la tormenta era por él, porque estaba huyendo de Dios. Les pidió que lo echaran al mar. Y apenas lo hicieron, el mar se calmó.",
+          },
+          { tipo: "cita", texto: "Y tomaron a Jonás, y echáronlo a la mar; y la mar se quietó de su furia.", ref: "Jonás 1:15" },
+        ],
+      },
+      {
+        titulo: "Desde el vientre del pez",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/jonas-pez.jpg`, alt: "Un gran pez nada en el mar profundo mientras una luz dorada envuelve a Jonás orando" },
+          { tipo: "parrafo", texto: "Pero Dios no lo dejó hundirse. Mandó un gran pez que se lo tragó." },
+          {
+            tipo: "cita",
+            texto: "Mas Jehová había prevenido un gran pez que tragase a Jonás: y estuvo Jonás en el vientre del pez tres días y tres noches.",
+            ref: "Jonás 2:1",
+          },
+          {
+            tipo: "parrafo",
+            texto: "Ahí, en la oscuridad, en el lugar más bajo de su vida, Jonás hizo lo que no había hecho en todo el viaje: oró.",
+          },
+          {
+            tipo: "cita",
+            texto: "Cuando mi alma desfallecía en mí, acordéme de Jehová; y mi oración entró hasta ti en tu santo templo.",
+            ref: "Jonás 2:8",
+            clave: true,
+          },
+          { tipo: "parrafo", texto: "Y Dios le mandó al pez que lo dejara en tierra firme." },
+        ],
+      },
+      {
+        titulo: "Una segunda vez",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/jonas-playa.jpg`, alt: "Jonás, de rodillas en la playa al amanecer, recibe la luz del sol con una sonrisa serena" },
+          { tipo: "parrafo", texto: "Jonás estaba de nuevo en la playa, empapado, vivo. Y entonces la Biblia dice algo hermoso:" },
+          { tipo: "cita", texto: "Y fué palabra de Jehová segunda vez a Jonás.", ref: "Jonás 3:1", clave: true },
+          {
+            tipo: "parrafo",
+            texto:
+              "Dios no lo descartó. Le volvió a hablar. Esta vez Jonás fue a Nínive, y la ciudad entera escuchó, cambió su camino, y Dios tuvo misericordia de ellos.",
+          },
+          { tipo: "cita", texto: "Y vió Dios lo que hicieron, que se convirtieron de su mal camino.", ref: "Jonás 3:10" },
+        ],
+      },
+    ],
+    hoy: [
+      "Quizá te alejaste de Dios. No de golpe: poco a poco. Dejaste de orar, de leer, de ir. O quizá le dijiste que no a algo que te pedía, y te fuiste en dirección contraria.",
+      "Jonás huyó todo lo que pudo, y aun así [b]Dios lo fue a buscar al fondo del mar[/b]. No para castigarlo, sino para darle otra oportunidad. Le habló «segunda vez».",
+      "No importa cuánto te hayas alejado. Dios no se cansa de buscarte. Y si estás leyendo esto hoy, ya diste el primer paso de vuelta.",
+    ],
+    versiculoHoy: { texto: "Porque sabía yo que tú eres Dios clemente y piadoso, tardo a enojarte, y de grande misericordia.", ref: "Jonás 4:2" },
+    oracion:
+      "Señor, me alejé de ti. A veces por cansancio, a veces porque no quise escucharte. Gracias porque no te cansaste de buscarme. Aquí estoy otra vez. Háblame una segunda vez, y esta vez quiero escucharte. Amén.",
+  },
 ];
 
 /** Las que vienen (aún sin texto): se muestran como "Próximamente" con su fecha. */
 export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo" | "pez";
 export const PROXIMAS: { titulo: string; para: string; publica: string; motivo?: Motivo }[] = [
-  { titulo: "Jonás", para: "Para cuando te alejaste de Dios", publica: "2027-01-26", motivo: "pez" },
 ];
 
 /** La que sigue a "desde" por fecha (escrita o anunciada). Si ya se publicó, trae su id para abrirla. */
