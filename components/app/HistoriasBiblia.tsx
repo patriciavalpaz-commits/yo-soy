@@ -7,7 +7,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { BookOpen, CalendarClock, Check, Lock, Waves } from "lucide-react";
+import { BookOpen, CalendarClock, Check, Lock, Waves, Wheat } from "lucide-react";
 import { useAcceso } from "@/lib/useAcceso";
 import { MoonStars } from "@phosphor-icons/react";
 import { CLASE_FOTO_TILE, FotoTile, SelloTile } from "@/components/app/FotoTile";
@@ -89,7 +89,13 @@ export function HistoriasBiblia() {
             <div className="relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[var(--radius-card)] bg-[var(--surface-2)] p-3 shadow-[inset_0_1px_4px_rgb(60_35_15/0.14)]">
               {p.motivo && (
                 <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-[var(--accent)] opacity-[0.16]">
-                  {p.motivo === "suenos" ? <MoonStars size={88} weight="light" /> : <Waves size={88} strokeWidth={1.25} />}
+                  {p.motivo === "suenos" ? (
+                    <MoonStars size={88} weight="light" />
+                  ) : p.motivo === "trigo" ? (
+                    <Wheat size={88} strokeWidth={1.25} />
+                  ) : (
+                    <Waves size={88} strokeWidth={1.25} />
+                  )}
                 </span>
               )}
               <span className="relative inline-flex w-fit items-center gap-1 rounded-full bg-[var(--surface)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text-secondary)]">

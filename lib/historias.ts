@@ -279,12 +279,129 @@ export const HISTORIAS: Historia[] = [
     oracion:
       "Señor, hay cosas en mi vida que no entiendo y que me duelen. Tú estuviste con José en el pozo y en la cárcel; quédate conmigo también. Sana lo que otros me hicieron y lo que yo no puedo perdonar todavía. Encamina todo a bien. Amén.",
   },
+  {
+    id: "moises-y-el-mar",
+    titulo: "Moisés y el mar",
+    para: "Para cuando no ves salida",
+    minutos: 5,
+    pasaje: "Éxodo 14",
+    capitulo: { codigo: "EXO", numero: 14 },
+    portada: `${IMG}/moises-portada.jpg`,
+    posicionPortada: "50% 20%",
+    publica: "2026-12-29",
+    gratis: false,
+    motivo: "mar",
+    secciones: [
+      {
+        titulo: "Un pueblo que clamaba",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto: "Por cientos de años, el pueblo de Israel vivió como esclavo en Egipto. Trabajaban sin descanso, y lloraban. Y Dios los escuchó.",
+          },
+          {
+            tipo: "cita",
+            texto:
+              "Bien he visto la aflicción de mi pueblo que está en Egipto, y he oído su clamor a causa de sus exactores; pues tengo conocidas sus angustias.",
+            ref: "Éxodo 3:7",
+          },
+          {
+            tipo: "parrafo",
+            texto:
+              "Dios envió a Moisés a hablar con el faraón. Después de mucho, el faraón los dejó ir. Salieron de noche, familias enteras, con lo poco que tenían.",
+          },
+        ],
+      },
+      {
+        titulo: "Entre el mar y el ejército",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/moises-orilla.jpg`, alt: "Familias del pueblo de Israel en la orilla del mar miran hacia atrás, donde se acerca una nube de polvo" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Caminaron hasta llegar a la orilla del mar. Y entonces miraron atrás: el faraón se había arrepentido y venía detrás con todo su ejército y sus carros.",
+          },
+          {
+            tipo: "cita",
+            texto:
+              "Y cuando Faraón se hubo acercado, los hijos de Israel alzaron sus ojos, y he aquí los Egipcios que venían tras ellos; por lo que temieron en gran manera, y clamaron los hijos de Israel a Jehová.",
+            ref: "Éxodo 14:10",
+          },
+          {
+            tipo: "parrafo",
+            texto: "Adelante, el mar. Atrás, el ejército. No había salida. Y del miedo, le reclamaron a Moisés: «¿Para esto nos sacaste?».",
+          },
+        ],
+      },
+      {
+        titulo: "«No teman, quédense quietos»",
+        bloques: [
+          { tipo: "parrafo", texto: "Moisés tampoco veía el camino. Pero se acordó de quién los había sacado de Egipto." },
+          {
+            tipo: "cita",
+            texto: "No temáis; estáos quedos, y ved la salud de Jehová, que él hará hoy con vosotros.",
+            ref: "Éxodo 14:13",
+            clave: true,
+          },
+          {
+            tipo: "parrafo",
+            texto:
+              "Esa noche, una columna de nube se puso entre el pueblo y el ejército. Para los egipcios era oscuridad; para Israel, luz. No se pudieron acercar en toda la noche.",
+          },
+        ],
+      },
+      {
+        titulo: "Un camino donde no lo había",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/moises-camino.jpg`, alt: "Familias caminan por tierra seca entre dos murallas de agua turquesa" },
+          { tipo: "parrafo", texto: "Dios le dijo a Moisés que extendiera su mano sobre el mar." },
+          {
+            tipo: "cita",
+            texto:
+              "E hizo Jehová que la mar se retirase por recio viento oriental toda aquella noche; y tornó la mar en seco, y las aguas quedaron divididas.",
+            ref: "Éxodo 14:21",
+          },
+          { tipo: "parrafo", texto: "Y el pueblo caminó. Papás, mamás, abuelos, niños, por en medio del mar, en tierra seca." },
+          {
+            tipo: "cita",
+            texto: "Entonces los hijos de Israel entraron por medio de la mar en seco, teniendo las aguas como muro a su diestra y a su siniestra.",
+            ref: "Éxodo 14:22",
+          },
+        ],
+      },
+      {
+        titulo: "Del otro lado, a cantar",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/moises-panderos.jpg`, alt: "María levanta un pandero y las mujeres bailan con ella en la orilla del mar al amanecer" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Cuando llegaron a la otra orilla, estaban a salvo. María, la hermana de Moisés, tomó un pandero, y todas las mujeres salieron detrás de ella a cantar y a bailar.",
+          },
+          {
+            tipo: "cita",
+            texto: "Jehová es mi fortaleza, y mi canción, y hame sido por salud: éste es mi Dios, y a éste engrandeceré.",
+            ref: "Éxodo 15:2",
+            clave: true,
+          },
+        ],
+      },
+    ],
+    hoy: [
+      "Hay días en que miras adelante y ves el mar, y miras atrás y ves todo lo que te persigue: una deuda, un diagnóstico, una situación en casa que no cambia. Y no ves ninguna salida.",
+      "El pueblo tampoco la veía, porque la salida no estaba a los lados: estaba [b]en medio del mar[/b]. Dios abrió un camino donde no había ninguno. Ellos solo tuvieron que confiar y dar el primer paso.",
+      "Hoy no tienes que abrir el mar tú sola. Quédate quieta en Él, y da el paso que te toca hoy.",
+    ],
+    versiculoHoy: { texto: "Jehová peleará por vosotros, y vosotros estaréis quedos.", ref: "Éxodo 14:14" },
+    oracion:
+      "Señor, hoy no veo salida. Tengo miedo de lo que viene detrás y de lo que tengo delante. Tú abriste el mar para tu pueblo; abre camino también para mí. Dame calma para esperar y valor para dar el primer paso. Amén.",
+  },
 ];
 
 /** Las que vienen (aún sin texto): se muestran como "Próximamente" con su fecha. */
-export type Motivo = "suenos" | "mar";
+export type Motivo = "suenos" | "mar" | "trigo";
 export const PROXIMAS: { titulo: string; para: string; publica: string; motivo?: Motivo }[] = [
-  { titulo: "Moisés y el mar", para: "Para cuando no ves salida", publica: "2026-12-29", motivo: "mar" },
+  { titulo: "Rut", para: "Para cuando empiezas de nuevo", publica: "2027-01-05", motivo: "trigo" },
 ];
 
 /** La que sigue a "desde" por fecha (escrita o anunciada). Si ya se publicó, trae su id para abrirla. */
