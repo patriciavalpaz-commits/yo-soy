@@ -917,7 +917,7 @@ export const HISTORIAS: Historia[] = [
     lectura: "1 Reyes 19",
     capitulo: { codigo: "1KI", numero: 19 },
     portada: `${IMG}/elias-portada.jpg`,
-    posicionPortada: "50% 20%",
+    posicionPortada: "40% 15%",
     publica: "2027-02-09",
     gratis: false,
     motivo: "llama",
