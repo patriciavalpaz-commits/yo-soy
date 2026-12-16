@@ -7,7 +7,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { BookOpen, CalendarClock, Check, Lock, Waves, Wheat } from "lucide-react";
+import { BookOpen, CalendarClock, Check, Crown, Lock, Waves, Wheat } from "lucide-react";
 import { useAcceso } from "@/lib/useAcceso";
 import { MoonStars } from "@phosphor-icons/react";
 import { CLASE_FOTO_TILE, FotoTile, SelloTile } from "@/components/app/FotoTile";
@@ -27,7 +27,8 @@ export function HistoriasBiblia() {
     () => "",
   );
   const { acceso } = useAcceso();
-  const publicadas = HISTORIAS.filter((h) => !hoy || h.publica <= hoy);
+  // La más reciente primero: es la que la clienta viene a buscar esta semana.
+  const publicadas = HISTORIAS.filter((h) => !hoy || h.publica <= hoy).sort((a, b) => b.publica.localeCompare(a.publica));
   // "Nueva" solo en la más reciente; "Plan" en las que no son gratis para quien no tiene plan.
   const masReciente = publicadas.reduce<string | undefined>((a, h) => (!a || h.publica > (HISTORIAS.find((x) => x.id === a)?.publica ?? "") ? h.id : a), undefined);
   const proximas = [
@@ -93,6 +94,8 @@ export function HistoriasBiblia() {
                     <MoonStars size={88} weight="light" />
                   ) : p.motivo === "trigo" ? (
                     <Wheat size={88} strokeWidth={1.25} />
+                  ) : p.motivo === "corona" ? (
+                    <Crown size={88} strokeWidth={1.25} />
                   ) : (
                     <Waves size={88} strokeWidth={1.25} />
                   )}

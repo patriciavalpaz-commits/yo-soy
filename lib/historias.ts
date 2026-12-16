@@ -396,12 +396,133 @@ export const HISTORIAS: Historia[] = [
     oracion:
       "Señor, hoy no veo salida. Tengo miedo de lo que viene detrás y de lo que tengo delante. Tú abriste el mar para tu pueblo; abre camino también para mí. Dame calma para esperar y valor para dar el primer paso. Amén.",
   },
+  {
+    id: "rut",
+    titulo: "Rut",
+    para: "Para cuando empiezas de nuevo",
+    minutos: 5,
+    pasaje: "Rut 1 – 4",
+    lectura: "Rut 1",
+    capitulo: { codigo: "RUT", numero: 1 },
+    portada: `${IMG}/rut-portada.jpg`,
+    posicionPortada: "50% 20%",
+    publica: "2027-01-05",
+    gratis: false,
+    motivo: "trigo",
+    secciones: [
+      {
+        titulo: "Lo perdió todo",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto:
+              "Por una época de hambre, Noemí se fue con su esposo y sus dos hijos a vivir a otro país, Moab. Allí sus hijos se casaron con dos muchachas del lugar: Orfa y Rut. Pero con los años, Noemí enterró a su esposo y después a sus dos hijos.",
+          },
+          {
+            tipo: "cita",
+            texto: "Y murieron también los dos, Mahalón y Chelión, quedando así la mujer desamparada de sus dos hijos y de su marido.",
+            ref: "Rut 1:5",
+          },
+          {
+            tipo: "parrafo",
+            texto:
+              "Tres mujeres viudas, sin nada. Noemí decidió volver a su tierra, Belén, y les dijo a sus nueras que se quedaran con sus familias y rehicieran su vida.",
+          },
+        ],
+      },
+      {
+        titulo: "«Donde tú vayas, iré yo»",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/rut-camino.jpg`, alt: "Rut camina del brazo de su suegra Noemí por un camino entre colinas al amanecer" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Orfa, llorando, se despidió. Pero Rut no quiso dejar sola a su suegra. Le dijo unas palabras que hasta hoy se leen en muchas bodas:",
+          },
+          {
+            tipo: "cita",
+            texto:
+              "No me ruegues que te deje, y me aparte de ti: porque donde quiera que tú fueres, iré yo; y donde quiera que vivieres, viviré. Tu pueblo será mi pueblo, y tu Dios mi Dios.",
+            ref: "Rut 1:16",
+            clave: true,
+          },
+          { tipo: "parrafo", texto: "Y las dos caminaron juntas hacia Belén. Una extranjera y una viuda, empezando de cero." },
+        ],
+      },
+      {
+        titulo: "Volver vacía",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto:
+              "Cuando llegaron, la gente del pueblo reconoció a Noemí. Ella les pidió que ya no la llamaran así, sino «Mara», que significa amarga.",
+          },
+          { tipo: "cita", texto: "Yo me fuí llena, mas vacía me ha vuelto Jehová.", ref: "Rut 1:21" },
+          { tipo: "parrafo", texto: "Pero la Biblia cuenta un detalle pequeño: llegaron justo cuando empezaba la cosecha." },
+        ],
+      },
+      {
+        titulo: "Espigas en un campo ajeno",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/rut-espigas.jpg`, alt: "Rut recoge espigas en un campo de cebada mientras Booz la mira con bondad" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Para que tuvieran qué comer, Rut salió a recoger las espigas que los cosechadores dejaban caer. No conocía a nadie. Y, sin saberlo, entró al campo de Booz, un pariente de la familia.",
+          },
+          {
+            tipo: "cita",
+            texto:
+              "Fué pues, y llegando, espigó en el campo en pos de los segadores: y aconteció por ventura, que la suerte del campo era de Booz, el cual era de la parentela de Elimelech.",
+            ref: "Rut 2:3",
+          },
+          {
+            tipo: "parrafo",
+            texto: "Booz ya sabía todo lo que Rut había hecho por su suegra. La protegió, le dio comida de más y la bendijo:",
+          },
+          {
+            tipo: "cita",
+            texto:
+              "Jehová galardone tu obra, y tu remuneración sea llena por Jehová Dios de Israel, que has venido para cubrirte debajo de sus alas.",
+            ref: "Rut 2:12",
+            clave: true,
+          },
+        ],
+      },
+      {
+        titulo: "Una vida nueva",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/rut-noemi.jpg`, alt: "Noemí sostiene en su regazo a su nieto recién nacido mientras Rut sonríe a su lado" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Con el tiempo, Booz se casó con Rut y tuvieron un hijo. Y Noemí, la que se había llamado «amarga», terminó con un nieto en los brazos. Las vecinas le decían:",
+          },
+          {
+            tipo: "cita",
+            texto:
+              "El cual será restaurador de tu alma, y el que sustentará tu vejez; pues que tu nuera, la cual te ama y te vale más que siete hijos, le ha parido.",
+            ref: "Rut 4:15",
+          },
+          { tipo: "parrafo", texto: "Ese niño se llamó Obed. Fue el abuelo del rey David." },
+        ],
+      },
+    ],
+    hoy: [
+      "Quizá estás empezando de cero: después de una pérdida, de una separación, de un cambio de país, de un trabajo que se terminó. Y te sientes como Noemí: «me fui llena y volví vacía».",
+      "Rut no tenía un gran plan. Solo fue fiel en lo pequeño: acompañar a quien quería y salir a recoger espigas. Y en ese paso sencillo, [b]Dios la llevó al campo correcto[/b]. Lo que parecía casualidad era Dios abriendo camino.",
+      "Hoy no necesitas ver toda tu vida nueva. Da el paso pequeño de hoy, y deja que Él te cubra con sus alas.",
+    ],
+    versiculoHoy: { texto: "Que has venido para cubrirte debajo de sus alas.", ref: "Rut 2:12" },
+    oracion:
+      "Señor, hoy me toca empezar de nuevo y a veces me siento vacía. Como a Rut, guíame al lugar correcto aunque no lo vea todavía. Ayúdame a ser fiel en lo pequeño y cúbreme bajo tus alas. Convierte mi amargura en una vida nueva. Amén.",
+  },
 ];
 
 /** Las que vienen (aún sin texto): se muestran como "Próximamente" con su fecha. */
-export type Motivo = "suenos" | "mar" | "trigo";
+export type Motivo = "suenos" | "mar" | "trigo" | "corona";
 export const PROXIMAS: { titulo: string; para: string; publica: string; motivo?: Motivo }[] = [
-  { titulo: "Rut", para: "Para cuando empiezas de nuevo", publica: "2027-01-05", motivo: "trigo" },
+  { titulo: "Ester", para: "Para cuando necesitas valor", publica: "2027-01-12", motivo: "corona" },
 ];
 
 /** La que sigue a "desde" por fecha (escrita o anunciada). Si ya se publicó, trae su id para abrirla. */
