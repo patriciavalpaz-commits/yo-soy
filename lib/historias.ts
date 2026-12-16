@@ -816,12 +816,104 @@ export const HISTORIAS: Historia[] = [
     oracion:
       "Señor, me alejé de ti. A veces por cansancio, a veces porque no quise escucharte. Gracias porque no te cansaste de buscarme. Aquí estoy otra vez. Háblame una segunda vez, y esta vez quiero escucharte. Amén.",
   },
+  {
+    id: "ana",
+    titulo: "Ana",
+    para: "Para cuando le pides algo a Dios con lágrimas",
+    minutos: 5,
+    pasaje: "1 Samuel 1 – 2",
+    lectura: "1 Samuel 1",
+    capitulo: { codigo: "1SA", numero: 1 },
+    portada: `${IMG}/ana-portada.jpg`,
+    posicionPortada: "50% 15%",
+    publica: "2027-02-02",
+    gratis: false,
+    motivo: "manos",
+    secciones: [
+      {
+        titulo: "Lo que más deseaba",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto:
+              "Ana estaba casada con Elcana, un hombre que la amaba mucho. Pero Ana no podía tener hijos. Y en ese tiempo, eso era un dolor muy grande.",
+          },
+          { tipo: "cita", texto: "Y Peninna tenía hijos, mas Anna no los tenía.", ref: "1 Samuel 1:2" },
+        ],
+      },
+      {
+        titulo: "Una herida que alguien apretaba",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto:
+              "Para colmo, Penina, la otra esposa de Elcana, se burlaba de ella. Año tras año, cuando la familia subía a adorar a Dios, Penina le recordaba lo que no tenía.",
+          },
+          { tipo: "cita", texto: "Por lo cual ella lloraba, y no comía.", ref: "1 Samuel 1:7" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Su esposo la consolaba como podía: «Ana, ¿por qué lloras? ¿No te soy yo mejor que diez hijos?». La amaba, pero no entendía del todo su dolor.",
+          },
+        ],
+      },
+      {
+        titulo: "Derramó su alma",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/ana-oracion.jpg`, alt: "Ana ora de rodillas y llorando en el templo mientras el sacerdote Elí la observa" },
+          {
+            tipo: "parrafo",
+            texto: "Un día, Ana se levantó de la mesa y fue al templo. No preparó palabras bonitas. Se arrodilló y le abrió el corazón a Dios.",
+          },
+          { tipo: "cita", texto: "Ella con amargura de alma oró a Jehová, y lloró abundantemente.", ref: "1 Samuel 1:10" },
+          {
+            tipo: "parrafo",
+            texto: "Oraba tan en silencio, moviendo solo los labios, que el sacerdote Elí pensó que estaba borracha. Y Ana le respondió:",
+          },
+          { tipo: "cita", texto: "He derramado mi alma delante de Jehová.", ref: "1 Samuel 1:15", clave: true },
+        ],
+      },
+      {
+        titulo: "Se fue en paz",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/ana-paz.jpg`, alt: "Ana baja tranquila los escalones del templo al atardecer" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Elí la bendijo: «Ve en paz, y el Dios de Israel te otorgue la petición que le has hecho». Y algo cambió en Ana antes de que cambiara su situación.",
+          },
+          { tipo: "cita", texto: "Y fuése la mujer su camino, y comió, y no estuvo más triste.", ref: "1 Samuel 1:18" },
+          { tipo: "parrafo", texto: "Todavía no tenía la respuesta. Pero ya había dejado su carga en las manos de Dios." },
+        ],
+      },
+      {
+        titulo: "«Por este niño oraba»",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/ana-samuel.jpg`, alt: "Ana abraza a su hijo Samuel en el templo" },
+          {
+            tipo: "parrafo",
+            texto: "Con el tiempo, Ana tuvo un hijo. Lo llamó Samuel, que quiere decir «se lo pedí a Dios». Años después lo llevó al templo y dijo:",
+          },
+          { tipo: "cita", texto: "Por este niño oraba, y Jehová me dió lo que le pedí.", ref: "1 Samuel 1:27", clave: true },
+          { tipo: "parrafo", texto: "Ese niño llegó a ser uno de los grandes profetas de Israel." },
+        ],
+      },
+    ],
+    hoy: [
+      "Quizá tienes un deseo que te duele: un hijo, una sanidad, alguien que vuelva a casa, una puerta que no se abre. Y quizá a tu alrededor alguien te lo recuerda sin piedad, o te dice que ya no llores.",
+      "Ana no fingió estar bien delante de Dios. Lloró, le habló con el corazón abierto, y [b]se levantó en paz antes de ver la respuesta[/b]. No porque supiera cómo terminaría, sino porque ya lo había dejado en las mejores manos.",
+      "Hoy puedes hacer lo mismo: derramar tu alma, sin palabras bonitas. Dios escucha también las oraciones que solo se mueven en los labios.",
+    ],
+    versiculoHoy: { texto: "No hay santo como Jehová […] y no hay refugio como el Dios nuestro.", ref: "1 Samuel 2:2" },
+    oracion:
+      "Señor, tú conoces lo que más deseo y cuánto me duele. Hoy no te traigo palabras bonitas: te traigo mi corazón tal como está. Recíbelo. Dame la paz de Ana, la que llega antes de la respuesta. Lo dejo en tus manos. Amén.",
+  },
 ];
 
 /** Las que vienen (aún sin texto): se muestran como "Próximamente" con su fecha. */
-export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo" | "pez" | "manos";
+export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo" | "pez" | "manos" | "llama";
 export const PROXIMAS: { titulo: string; para: string; publica: string; motivo?: Motivo }[] = [
-  { titulo: "Ana", para: "Para cuando le pides algo a Dios con lágrimas", publica: "2027-02-02", motivo: "manos" },
+  { titulo: "Elías", para: "Para cuando estás agotada", publica: "2027-02-09", motivo: "llama" },
 ];
 
 /** La que sigue a "desde" por fecha (escrita o anunciada). Si ya se publicó, trae su id para abrirla. */
