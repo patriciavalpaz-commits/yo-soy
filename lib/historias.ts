@@ -825,7 +825,7 @@ export const HISTORIAS: Historia[] = [
     lectura: "1 Samuel 1",
     capitulo: { codigo: "1SA", numero: 1 },
     portada: `${IMG}/ana-portada.jpg`,
-    posicionPortada: "50% 15%",
+    posicionPortada: "35% 10%",
     publica: "2027-02-02",
     gratis: false,
     motivo: "manos",
