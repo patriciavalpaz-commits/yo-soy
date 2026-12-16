@@ -908,12 +908,95 @@ export const HISTORIAS: Historia[] = [
     oracion:
       "Señor, tú conoces lo que más deseo y cuánto me duele. Hoy no te traigo palabras bonitas: te traigo mi corazón tal como está. Recíbelo. Dame la paz de Ana, la que llega antes de la respuesta. Lo dejo en tus manos. Amén.",
   },
+  {
+    id: "elias",
+    titulo: "Elías",
+    para: "Para cuando estás agotada",
+    minutos: 5,
+    pasaje: "1 Reyes 18 – 19",
+    lectura: "1 Reyes 19",
+    capitulo: { codigo: "1KI", numero: 19 },
+    portada: `${IMG}/elias-portada.jpg`,
+    posicionPortada: "50% 20%",
+    publica: "2027-02-09",
+    gratis: false,
+    motivo: "llama",
+    secciones: [
+      {
+        titulo: "Después de la gran victoria",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto:
+              "Elías era un profeta valiente. En el monte Carmelo, delante de todo el pueblo, le pidió a Dios que mostrara quién era el Dios verdadero. Y Dios respondió con fuego del cielo.",
+          },
+          {
+            tipo: "cita",
+            texto: "Y viéndolo todo el pueblo, cayeron sobre sus rostros, y dijeron: ¡Jehová es el Dios! ¡Jehová es el Dios!",
+            ref: "1 Reyes 18:39",
+          },
+          { tipo: "parrafo", texto: "Fue el día más grande de su vida. Pero al día siguiente llegó una amenaza: la reina Jezabel juró matarlo." },
+        ],
+      },
+      {
+        titulo: "«Basta ya»",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/elias-enebro.jpg`, alt: "Elías, agotado, sentado bajo un arbusto en el desierto al atardecer" },
+          {
+            tipo: "parrafo",
+            texto:
+              "El mismo hombre que había visto caer fuego del cielo salió corriendo. Caminó solo por el desierto un día entero, hasta que no pudo más. Se sentó bajo un arbusto y le dijo a Dios:",
+          },
+          { tipo: "cita", texto: "Baste ya, oh Jehová, quita mi alma; que no soy yo mejor que mis padres.", ref: "1 Reyes 19:4" },
+          { tipo: "parrafo", texto: "No era falta de fe. Era agotamiento: del cuerpo, de la mente y del alma." },
+        ],
+      },
+      {
+        titulo: "«Levántate, come»",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/elias-angel.jpg`, alt: "Un ángel toca con ternura a Elías dormido junto a un pan sobre brasas y un vaso de agua" },
+          {
+            tipo: "parrafo",
+            texto: "Y Dios no lo regañó. No le dio un sermón. Lo dejó dormir. Y después le mandó un ángel que lo tocó con cuidado.",
+          },
+          { tipo: "cita", texto: "Y he aquí luego un ángel que le tocó, y le dijo: Levántate, come.", ref: "1 Reyes 19:5" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Junto a su cabeza había pan recién cocido sobre las brasas y un vaso de agua. Elías comió, bebió… y se volvió a dormir. Y el ángel volvió una segunda vez:",
+          },
+          { tipo: "cita", texto: "Levántate, come: porque gran camino te resta.", ref: "1 Reyes 19:7", clave: true },
+        ],
+      },
+      {
+        titulo: "El silbo apacible",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/elias-cueva.jpg`, alt: "Elías escucha en silencio a la entrada de una cueva en la montaña" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Con esas fuerzas, Elías caminó hasta el monte de Dios y pasó la noche en una cueva. Allí Dios le habló. Primero pasó un viento que rompía las rocas, luego un terremoto, luego fuego. Pero Dios no estaba en nada de eso.",
+          },
+          { tipo: "cita", texto: "Y tras el fuego un silbo apacible y delicado.", ref: "1 Reyes 19:12", clave: true },
+          { tipo: "parrafo", texto: "Dios le habló en un susurro. Y le dijo que no estaba solo: había miles que seguían siendo fieles como él." },
+        ],
+      },
+    ],
+    hoy: [
+      "Quizá estás agotada. De cuidar a todos, de trabajar, de aguantar, de ser la fuerte. Y a veces piensas «ya no puedo más», y encima te sientes culpable por pensarlo.",
+      "Mira cómo trató Dios a Elías: [b]antes de pedirle nada, lo dejó dormir y le dio de comer[/b]. Dios conoce tu cansancio, no te lo reprocha. A veces lo más espiritual que puedes hacer hoy es descansar, comer bien y dejar que Él te cuide.",
+      "Y cuando estés lista, escucha. Dios no siempre habla en lo ruidoso: muchas veces habla en un susurro.",
+    ],
+    versiculoHoy: { texto: "Y yo haré que queden en Israel siete mil […]", ref: "1 Reyes 19:18" },
+    oracion:
+      "Señor, estoy cansada. Tú lo sabes. No tengo fuerzas para mucho más hoy. Cuídame como cuidaste a Elías: dame descanso, dame alimento para el cuerpo y para el alma. Y cuando me hables, ayúdame a escuchar tu voz suave. Amén.",
+  },
 ];
 
 /** Las que vienen (aún sin texto): se muestran como "Próximamente" con su fecha. */
-export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo" | "pez" | "manos" | "llama";
+export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo" | "pez" | "manos" | "llama" | "arcoiris";
 export const PROXIMAS: { titulo: string; para: string; publica: string; motivo?: Motivo }[] = [
-  { titulo: "Elías", para: "Para cuando estás agotada", publica: "2027-02-09", motivo: "llama" },
+  { titulo: "Noé", para: "Para cuando te toca esperar", publica: "2027-02-16", motivo: "arcoiris" },
 ];
 
 /** La que sigue a "desde" por fecha (escrita o anunciada). Si ya se publicó, trae su id para abrirla. */
