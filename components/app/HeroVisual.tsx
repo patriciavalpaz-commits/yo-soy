@@ -52,7 +52,7 @@ export function HeroVisual() {
           versiculo="Estad quietos, y conoced que yo soy Dios."
           posicionWidget="centro"
           sello
-          fondoSrc="/imagenes/madrugada-lago.jpg"
+          fondoSrc="/imagenes/olivar-mediodia.jpg"
           fondoPosicion="50% 50%"
         />
       </motion.div>
