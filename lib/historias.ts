@@ -620,7 +620,7 @@ export const HISTORIAS: Historia[] = [
     pasaje: "Daniel 6",
     capitulo: { codigo: "DAN", numero: 6 },
     portada: `${IMG}/daniel-portada.jpg`,
-    posicionPortada: "50% 20%",
+    posicionPortada: "45% 18%",
     publica: "2027-01-19",
     gratis: false,
     motivo: "escudo",
