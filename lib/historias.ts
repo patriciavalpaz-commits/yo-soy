@@ -991,12 +991,107 @@ export const HISTORIAS: Historia[] = [
     oracion:
       "Señor, estoy cansada. Tú lo sabes. No tengo fuerzas para mucho más hoy. Cuídame como cuidaste a Elías: dame descanso, dame alimento para el cuerpo y para el alma. Y cuando me hables, ayúdame a escuchar tu voz suave. Amén.",
   },
+  {
+    id: "noe",
+    titulo: "Noé",
+    para: "Para cuando te toca esperar",
+    minutos: 5,
+    pasaje: "Génesis 6 – 9",
+    lectura: "Génesis 8",
+    capitulo: { codigo: "GEN", numero: 8 },
+    portada: `${IMG}/noe-portada.jpg`,
+    posicionPortada: "50% 20%",
+    publica: "2027-02-16",
+    gratis: false,
+    motivo: "arcoiris",
+    secciones: [
+      {
+        titulo: "Un hombre que caminaba con Dios",
+        bloques: [
+          { tipo: "parrafo", texto: "En un tiempo en que casi nadie buscaba a Dios, había un hombre distinto: Noé." },
+          { tipo: "cita", texto: "Empero Noé halló gracia en los ojos de Jehová.", ref: "Génesis 6:8" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Dios le pidió algo que no tenía sentido a simple vista: construir un barco enorme, un arca, en tierra seca, porque vendría un gran diluvio.",
+          },
+        ],
+      },
+      {
+        titulo: "Hizo lo que Dios le pidió",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/noe-arca.jpg`, alt: "Noé y sus hijos construyen el arca de madera en un valle seco" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Noé no vio la lluvia antes de empezar. Pasó años cortando madera, martillando y cubriendo el arca con brea, mientras la gente seguramente lo miraba como a un loco.",
+          },
+          { tipo: "cita", texto: "E hízolo así Noé; hizo conforme a todo lo que Dios le mandó.", ref: "Génesis 6:22" },
+          { tipo: "parrafo", texto: "Cuando llegó el momento, entró con su familia y los animales. Y fue Dios mismo quien cerró la puerta." },
+          { tipo: "cita", texto: "Y Jehová le cerró la puerta.", ref: "Génesis 7:16" },
+        ],
+      },
+      {
+        titulo: "Dentro del arca",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto:
+              "Llovió cuarenta días y cuarenta noches. Y después, meses de agua por todas partes. Noé no sabía cuánto iba a durar. Solo sabía que estaba dentro de lo que Dios le había mandado construir.",
+          },
+          {
+            tipo: "cita",
+            texto: "Y acordóse Dios de Noé, y de todos los animales […] que estaban con él en el arca.",
+            ref: "Génesis 8:1",
+            clave: true,
+          },
+          { tipo: "parrafo", texto: "Dios no se había olvidado de él. Ni un solo día." },
+        ],
+      },
+      {
+        titulo: "La paloma y la hoja de olivo",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/noe-paloma.jpg`, alt: "Noé recibe en la ventana del arca a una paloma con una rama de olivo en el pico" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Un día, Noé abrió la ventana y soltó una paloma. Volvió sin nada. Esperó siete días más y la soltó otra vez. Y esa tarde, la paloma regresó con algo en el pico.",
+          },
+          {
+            tipo: "cita",
+            texto: "Y he aquí que traía una hoja de oliva tomada en su pico: y entendió Noé que las aguas se habían retirado.",
+            ref: "Génesis 8:11",
+          },
+          { tipo: "parrafo", texto: "Todavía no podía salir. Pero ya tenía una señal: lo peor había pasado." },
+        ],
+      },
+      {
+        titulo: "El arcoíris",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/noe-arcoiris.jpg`, alt: "Noé y su familia dan gracias bajo un gran arcoíris, con el arca en la montaña" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Cuando por fin salieron a tierra seca, lo primero que hizo Noé fue darle gracias a Dios. Y Dios le hizo una promesa, y la pintó en el cielo.",
+          },
+          { tipo: "cita", texto: "Mi arco pondré en las nubes, el cual será por señal de convenio entre mí y la tierra.", ref: "Génesis 9:13", clave: true },
+        ],
+      },
+    ],
+    hoy: [
+      "Quizá estás esperando: una respuesta, un cambio, que pase una temporada difícil. Y no sabes cuánto falta. Los días se parecen unos a otros y parece que nada se mueve.",
+      "Noé también esperó sin saber la fecha. Pero la Biblia dice algo precioso: [b]«Y acordóse Dios de Noé»[/b]. En medio de la espera, Dios no se había olvidado de él. Tampoco se ha olvidado de ti.",
+      "Busca tu hoja de olivo: esas pequeñas señales de que lo peor está pasando. Y la próxima vez que veas un arcoíris, recuerda que Dios cumple lo que promete.",
+    ],
+    versiculoHoy: { texto: "Todavía serán todos los tiempos de la tierra […] y día y noche, no cesarán.", ref: "Génesis 8:22" },
+    oracion:
+      "Señor, me toca esperar y a veces me canso. No sé cuánto falta, pero sé que tú no te olvidas de mí. Dame paciencia para quedarme donde tú me pusiste, ojos para ver tus pequeñas señales y fe para creer que el sol vuelve a salir. Amén.",
+  },
 ];
 
 /** Las que vienen (aún sin texto): se muestran como "Próximamente" con su fecha. */
 export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo" | "pez" | "manos" | "llama" | "arcoiris";
 export const PROXIMAS: { titulo: string; para: string; publica: string; motivo?: Motivo }[] = [
-  { titulo: "Noé", para: "Para cuando te toca esperar", publica: "2027-02-16", motivo: "arcoiris" },
 ];
 
 /** La que sigue a "desde" por fecha (escrita o anunciada). Si ya se publicó, trae su id para abrirla. */
