@@ -29,6 +29,7 @@ import {
   type Bloque,
 } from "@/lib/historias";
 import { CLASE_FOTO_TILE, FotoTile } from "@/components/app/FotoTile";
+import { EscucharAudio } from "@/components/app/EscucharAudio";
 import { suscribirMemoria } from "@/components/app/TemasHoy";
 
 const BotonVivo = motion.create("button");
@@ -198,6 +199,9 @@ export function LectorHistoria({ id }: { id: string }) {
       </header>
 
       <div className="mx-auto max-w-[62ch]">
+        {h.audio && !aunNo && !delPlan && (
+          <EscucharAudio src={h.audio.src} duracion={h.audio.duracion} titulo={h.titulo} artista="Historias de la Biblia · Yo Soy" imagen={h.portada} />
+        )}
         {avanceGuardado > 0.08 && !leida && !aunNo && !delPlan && (
           <button
             type="button"
@@ -245,7 +249,7 @@ export function LectorHistoria({ id }: { id: string }) {
                 <Lock size={20} color="var(--accent)" aria-hidden="true" />
               </span>
               <p className="mt-3 text-lg font-semibold [font-family:var(--font-display)]">Sigue la historia con tu plan</p>
-              <p className="mt-1 text-base text-[var(--text-secondary)]">Una historia nueva cada semana, con tu oración de cada día.</p>
+              <p className="mt-1 text-base text-[var(--text-secondary)]">Una historia nueva cada semana, para leer o escuchar, con tu oración de cada día.</p>
               <EnlaceVivo href="/planes" whileTap={{ scale: 0.97 }} className="relieve-oro mt-4 flex h-14 w-full items-center justify-center rounded-[var(--radius-button)] text-base font-bold">
                 Ver mi plan
               </EnlaceVivo>

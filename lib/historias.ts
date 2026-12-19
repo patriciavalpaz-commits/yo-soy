@@ -36,6 +36,8 @@ export interface Historia {
   lectura?: string;
   /** Dibujo de la tarjeta mientras aún no se publica. */
   motivo?: Motivo;
+  /** Historia narrada (voz + música suave), en /public/audio/historias. Sin esto, no se muestra "Escuchar". */
+  audio?: { src: string; duracion: number };
 }
 
 const IMG = "/imagenes/historias";
@@ -43,6 +45,7 @@ const IMG = "/imagenes/historias";
 export const HISTORIAS: Historia[] = [
   {
     id: "david-y-goliat",
+    audio: { src: "/audio/historias/david-y-goliat.mp3", duracion: 322 },
     titulo: "David y Goliat",
     para: "Para cuando algo te parece demasiado grande",
     minutos: 5,
@@ -162,6 +165,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "jose",
+    audio: { src: "/audio/historias/jose.mp3", duracion: 341 },
     titulo: "José",
     para: "Para cuando la vida no tiene sentido",
     minutos: 5,
@@ -281,6 +285,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "moises-y-el-mar",
+    audio: { src: "/audio/historias/moises-y-el-mar.mp3", duracion: 305 },
     titulo: "Moisés y el mar",
     para: "Para cuando no ves salida",
     minutos: 5,
@@ -398,6 +403,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "rut",
+    audio: { src: "/audio/historias/rut.mp3", duracion: 328 },
     titulo: "Rut",
     para: "Para cuando empiezas de nuevo",
     minutos: 5,
@@ -519,6 +525,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "ester",
+    audio: { src: "/audio/historias/ester.mp3", duracion: 307 },
     titulo: "Ester",
     para: "Para cuando necesitas valor",
     minutos: 5,
@@ -614,6 +621,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "daniel",
+    audio: { src: "/audio/historias/daniel.mp3", duracion: 309 },
     titulo: "Daniel",
     para: "Para cuando tienes miedo",
     minutos: 5,
@@ -719,6 +727,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "jonas",
+    audio: { src: "/audio/historias/jonas.mp3", duracion: 282 },
     titulo: "Jonás",
     para: "Para cuando te alejaste de Dios",
     minutos: 5,
@@ -818,6 +827,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "ana",
+    audio: { src: "/audio/historias/ana.mp3", duracion: 271 },
     titulo: "Ana",
     para: "Para cuando le pides algo a Dios con lágrimas",
     minutos: 5,
@@ -910,6 +920,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "elias",
+    audio: { src: "/audio/historias/elias.mp3", duracion: 262 },
     titulo: "Elías",
     para: "Para cuando estás agotada",
     minutos: 5,
@@ -993,6 +1004,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "noe",
+    audio: { src: "/audio/historias/noe.mp3", duracion: 277 },
     titulo: "Noé",
     para: "Para cuando te toca esperar",
     minutos: 5,
@@ -1089,6 +1101,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "gedeon",
+    audio: { src: "/audio/historias/gedeon.mp3", duracion: 286 },
     titulo: "Gedeón",
     para: "Para cuando te sientes poca cosa",
     minutos: 5,
@@ -1187,6 +1200,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "samaritana",
+    audio: { src: "/audio/historias/samaritana.mp3", duracion: 328 },
     titulo: "La mujer samaritana",
     para: "Para cuando cargas con tu pasado",
     minutos: 5,
@@ -1304,6 +1318,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "abraham",
+    audio: { src: "/audio/historias/abraham.mp3", duracion: 301 },
     titulo: "Abraham",
     para: "Para cuando Dios te pide confiar sin ver",
     minutos: 5,
