@@ -1087,12 +1087,110 @@ export const HISTORIAS: Historia[] = [
     oracion:
       "Señor, me toca esperar y a veces me canso. No sé cuánto falta, pero sé que tú no te olvidas de mí. Dame paciencia para quedarme donde tú me pusiste, ojos para ver tus pequeñas señales y fe para creer que el sol vuelve a salir. Amén.",
   },
+  {
+    id: "gedeon",
+    titulo: "Gedeón",
+    para: "Para cuando te sientes poca cosa",
+    minutos: 5,
+    pasaje: "Jueces 6 – 7",
+    lectura: "Jueces 6",
+    capitulo: { codigo: "JDG", numero: 6 },
+    portada: `${IMG}/gedeon-portada.jpg`,
+    posicionPortada: "50% 20%",
+    publica: "2027-02-23",
+    gratis: false,
+    motivo: "antorcha",
+    secciones: [
+      {
+        titulo: "Escondido en el lagar",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto:
+              "Israel vivía con miedo. Cada año llegaban los madianitas y se llevaban sus cosechas. La gente se escondía en cuevas y montes. Gedeón también: estaba sacando el trigo a escondidas, dentro de un lagar, para que no se lo robaran.",
+          },
+          { tipo: "parrafo", texto: "Y justo ahí, escondido y asustado, se le apareció el ángel del Señor." },
+          { tipo: "cita", texto: "Jehová es contigo, varón esforzado.", ref: "Jueces 6:12", clave: true },
+        ],
+      },
+      {
+        titulo: "«¿Yo? ¿Con qué?»",
+        bloques: [
+          { tipo: "parrafo", texto: "Gedeón casi no lo podía creer. ¿Valiente él? Le respondió con sinceridad:" },
+          { tipo: "cita", texto: "He aquí que mi familia es pobre en Manasés, y yo el menor en la casa de mi padre.", ref: "Jueces 6:15" },
+          {
+            tipo: "parrafo",
+            texto: "La familia más pobre. El más pequeño de la casa. Así se veía él. Pero Dios no discutió sus razones. Solo le dio una promesa:",
+          },
+          { tipo: "cita", texto: "Porque yo seré contigo.", ref: "Jueces 6:16" },
+        ],
+      },
+      {
+        titulo: "El vellón de lana",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/gedeon-vellon.jpg`, alt: "Al amanecer, Gedeón exprime el vellón empapado de rocío dentro de un cántaro" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Gedeón seguía con dudas. Y le pidió a Dios una señal: dejaría un vellón de lana en el suelo durante la noche. Si amanecía mojado y la tierra seca, sabría que Dios iba con él.",
+          },
+          { tipo: "parrafo", texto: "Y así pasó. Pero Gedeón, todavía inseguro, pidió otra señal al revés: el vellón seco y la tierra mojada." },
+          {
+            tipo: "cita",
+            texto: "Y aquella noche lo hizo Dios así: porque la sequedad fué sólo en el vellón, y en toda la tierra estuvo el rocío.",
+            ref: "Jueces 6:40",
+          },
+          { tipo: "parrafo", texto: "Dios tuvo paciencia con sus miedos." },
+        ],
+      },
+      {
+        titulo: "Solo trescientos",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/gedeon-trescientos.jpg`, alt: "Hombres bebiendo agua del arroyo con la mano mientras Gedeón observa" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Gedeón reunió un ejército grande. Pero Dios le dijo algo inesperado: «Son demasiados». Quería que todos supieran que la victoria venía de Él. Al final quedaron solo trescientos hombres.",
+          },
+          { tipo: "cita", texto: "Con estos trescientos hombres que lamieron el agua os salvaré.", ref: "Jueces 7:7" },
+        ],
+      },
+      {
+        titulo: "Cántaros, antorchas y trompetas",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/gedeon-antorchas.jpg`, alt: "De noche, Gedeón y los suyos levantan antorchas y tocan trompetas entre cántaros rotos" },
+          {
+            tipo: "parrafo",
+            texto:
+              "De noche, los trescientos rodearon el campamento enemigo. No llevaban grandes armas: solo trompetas y cántaros con antorchas encendidas adentro.",
+          },
+          {
+            tipo: "cita",
+            texto: "Y quebrando los cántaros tomaron en las manos izquierdas las teas, y en las derechas los cuernos con que tañían.",
+            ref: "Jueces 7:20",
+          },
+          {
+            tipo: "parrafo",
+            texto: "La luz brilló de golpe en la oscuridad, las trompetas sonaron, y el enemigo huyó. Dios le dio la victoria al más pequeño, con lo poco que tenía.",
+          },
+        ],
+      },
+    ],
+    hoy: [
+      "Quizá te sientes poca cosa. Piensas que no eres suficiente: no sabes tanto, no tienes tanto, siempre fuiste «la menor», la que nadie tomaba en cuenta.",
+      "Mira cómo llamó Dios a Gedeón: [b]«varón esforzado» mientras estaba escondido y con miedo[/b]. Dios no te ve como te ves tú. Te ve como lo que puedes llegar a ser de su mano.",
+      "Y no necesitas tener mucho. A Gedeón le bastaron trescientos, unos cántaros y unas antorchas. Lo poco que tienes, en las manos de Dios, alcanza.",
+    ],
+    versiculoHoy: { texto: "Ve con esta tu fortaleza […] ¿No te envío yo?", ref: "Jueces 6:14" },
+    oracion:
+      "Señor, muchas veces me siento poca cosa. Me escondo, dudo, pienso que no soy suficiente. Gracias porque tú me ves distinto. Te entrego lo poco que tengo: úsalo tú. Y cuando tenga miedo, recuérdame que tú vas conmigo. Amén.",
+  },
 ];
 
 /** Las que vienen (aún sin texto): se muestran como "Próximamente" con su fecha. */
-export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo" | "pez" | "manos" | "llama" | "arcoiris" | "antorcha";
+export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo" | "pez" | "manos" | "llama" | "arcoiris" | "antorcha" | "cantaro";
 export const PROXIMAS: { titulo: string; para: string; publica: string; motivo?: Motivo }[] = [
-  { titulo: "Gedeón", para: "Para cuando te sientes poca cosa", publica: "2027-02-23", motivo: "antorcha" },
+  { titulo: "La mujer samaritana", para: "Para cuando cargas con tu pasado", publica: "2027-03-02", motivo: "cantaro" },
 ];
 
 /** La que sigue a "desde" por fecha (escrita o anunciada). Si ya se publicó, trae su id para abrirla. */
