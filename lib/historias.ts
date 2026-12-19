@@ -1302,12 +1302,109 @@ export const HISTORIAS: Historia[] = [
     oracion:
       "Jesús, tú conoces todo lo que he hecho y aun así me buscas. Te entrego mi pasado: lo que me pesa, lo que escondo, lo que no me perdono. Dame de tu agua viva, para no tener más sed de lo que no llena. Quiero dejar mi cántaro a tus pies y caminar libre. Amén.",
   },
+  {
+    id: "abraham",
+    titulo: "Abraham",
+    para: "Para cuando Dios te pide confiar sin ver",
+    minutos: 5,
+    pasaje: "Génesis 12 – 21",
+    lectura: "Génesis 15",
+    capitulo: { codigo: "GEN", numero: 15 },
+    portada: `${IMG}/abraham-portada.jpg`,
+    posicionPortada: "50% 20%",
+    publica: "2027-03-09",
+    gratis: false,
+    motivo: "estrellas",
+    secciones: [
+      {
+        titulo: "«Vete a la tierra que te mostraré»",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto:
+              "Abram tenía una vida armada: su tierra, su familia, su casa. Y un día Dios le pidió algo enorme: dejarlo todo e ir a un lugar que todavía no conocía.",
+          },
+          {
+            tipo: "cita",
+            texto: "Vete de tu tierra y de tu parentela, y de la casa de tu padre, a la tierra que te mostraré.",
+            ref: "Génesis 12:1",
+          },
+          { tipo: "parrafo", texto: "Dios no le dio un mapa. Solo una promesa. Y Abram, con setenta y cinco años, empacó y salió." },
+          { tipo: "cita", texto: "Y fuése Abram, como Jehová le dijo.", ref: "Génesis 12:4" },
+          { tipo: "parrafo", texto: "Muchos siglos después, la Biblia lo resume así:" },
+          { tipo: "cita", texto: "Por la fe Abraham, siendo llamado, obedeció […] y salió sin saber dónde iba.", ref: "Hebreos 11:8" },
+        ],
+      },
+      {
+        titulo: "Bajo las estrellas",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/abraham-estrellas.jpg`, alt: "De noche, junto a su tienda, Abraham mira un cielo inmenso lleno de estrellas" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Pasaron los años y el hijo que Dios le había prometido no llegaba. Abram ya estaba cansado de esperar, y se lo dijo a Dios con honestidad: «Ando sin hijo».",
+          },
+          { tipo: "parrafo", texto: "Entonces Dios lo sacó afuera, de noche, y le pidió que mirara el cielo." },
+          {
+            tipo: "cita",
+            texto: "Mira ahora a los cielos, y cuenta las estrellas, si las puedes contar. Y le dijo: Así será tu simiente.",
+            ref: "Génesis 15:5",
+            clave: true,
+          },
+          { tipo: "parrafo", texto: "Abram no veía ningún hijo. Solo veía estrellas. Y aun así, decidió creer." },
+          { tipo: "cita", texto: "Y creyó a Jehová, y contóselo por justicia.", ref: "Génesis 15:6" },
+        ],
+      },
+      {
+        titulo: "¿Hay algo difícil para Dios?",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/abraham-tienda.jpg`, alt: "Sara, en la entrada de la tienda, contiene una risa de sorpresa mientras Abraham descansa bajo una encina" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Siguieron pasando los años. Abraham llegó a los cien, y Sara a los noventa. Ya era humanamente imposible. Cuando escuchó que tendría un hijo, Sara se rió por dentro, sin poder creerlo.",
+          },
+          { tipo: "cita", texto: "Rióse, pues, Sara entre sí, diciendo: ¿Después que he envejecido tendré deleite?", ref: "Génesis 18:12" },
+          { tipo: "parrafo", texto: "Y Dios respondió con una pregunta que sigue sonando hoy:" },
+          { tipo: "cita", texto: "¿Hay para Dios alguna cosa difícil?", ref: "Génesis 18:14" },
+        ],
+      },
+      {
+        titulo: "Dios la hizo reír",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/abraham-isaac.jpg`, alt: "Sara ríe de alegría con el bebé Isaac en brazos mientras Abraham los abraza" },
+          { tipo: "parrafo", texto: "Y Dios cumplió. Justo cuando había dicho." },
+          {
+            tipo: "cita",
+            texto: "Y concibió y parió Sara a Abraham un hijo en su vejez, en el tiempo que Dios le había dicho.",
+            ref: "Génesis 21:2",
+          },
+          {
+            tipo: "parrafo",
+            texto: "Le pusieron por nombre Isaac, que significa «risa». La risa de incredulidad se convirtió en risa de alegría.",
+          },
+          {
+            tipo: "cita",
+            texto: "Entonces dijo Sara: Dios me ha hecho reir, y cualquiera que lo oyere, se reirá conmigo.",
+            ref: "Génesis 21:6",
+          },
+        ],
+      },
+    ],
+    hoy: [
+      "Quizá Dios te está pidiendo dar un paso sin ver el camino completo: un cambio, soltar algo, empezar de nuevo. O quizá llevas años esperando una promesa y ya te cuesta creer.",
+      "Abraham no tenía pruebas, [b]solo tenía estrellas y la palabra de Dios[/b]. Y eso le bastó para seguir caminando. No tienes que ver todo el camino: solo el siguiente paso, de la mano de Él.",
+      "Y si alguna vez te ríes por dentro pensando «esto ya es imposible», recuerda la pregunta de Dios: ¿hay algo difícil para Él?",
+    ],
+    versiculoHoy: { texto: "No temas, Abram; yo soy tu escudo.", ref: "Génesis 15:1" },
+    oracion:
+      "Señor, me cuesta confiar cuando no veo el camino. Quiero tener todo claro antes de dar un paso. Enséñame a creer como Abraham, aunque solo vea estrellas. Toma mis esperas y mis dudas, y cuando piense que algo es imposible, recuérdame que para ti no hay nada difícil. Amén.",
+  },
 ];
 
 /** Las que vienen (aún sin texto): se muestran como "Próximamente" con su fecha. */
 export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo" | "pez" | "manos" | "llama" | "arcoiris" | "antorcha" | "cantaro" | "estrellas";
 export const PROXIMAS: { titulo: string; para: string; publica: string; motivo?: Motivo }[] = [
-  { titulo: "Abraham", para: "Para cuando Dios te pide confiar sin ver", publica: "2027-03-09", motivo: "estrellas" },
 ];
 
 /** La que sigue a "desde" por fecha (escrita o anunciada). Si ya se publicó, trae su id para abrirla. */
