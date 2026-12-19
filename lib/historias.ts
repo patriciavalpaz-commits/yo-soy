@@ -1311,7 +1311,7 @@ export const HISTORIAS: Historia[] = [
     lectura: "Génesis 15",
     capitulo: { codigo: "GEN", numero: 15 },
     portada: `${IMG}/abraham-portada.jpg`,
-    posicionPortada: "50% 20%",
+    posicionPortada: "40% 6%",
     publica: "2027-03-09",
     gratis: false,
     motivo: "estrellas",
