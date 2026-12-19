@@ -1090,8 +1090,9 @@ export const HISTORIAS: Historia[] = [
 ];
 
 /** Las que vienen (aún sin texto): se muestran como "Próximamente" con su fecha. */
-export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo" | "pez" | "manos" | "llama" | "arcoiris";
+export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo" | "pez" | "manos" | "llama" | "arcoiris" | "antorcha";
 export const PROXIMAS: { titulo: string; para: string; publica: string; motivo?: Motivo }[] = [
+  { titulo: "Gedeón", para: "Para cuando te sientes poca cosa", publica: "2027-02-23", motivo: "antorcha" },
 ];
 
 /** La que sigue a "desde" por fecha (escrita o anunciada). Si ya se publicó, trae su id para abrirla. */
