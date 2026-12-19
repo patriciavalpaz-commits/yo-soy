@@ -20,6 +20,7 @@ import { fondoPorId, leerFondo } from "@/lib/preferencias";
 import { animoFrecuente, calcularRacha, hoyISO, pausaDe, registrarAnimo, semanaActual, sumarDias } from "@/lib/progreso";
 import { useEnCliente } from "@/lib/useEnCliente";
 import { useProgreso } from "@/lib/useProgreso";
+import { InstalarApp } from "@/components/comun/InstalarApp";
 
 const OPCIONES: { id: Animo; Icono: typeof Sun }[] = [
   { id: "ansiosa", Icono: CloudRain },
@@ -364,6 +365,9 @@ export default function Hoy() {
 
       {/* Los 3 pasos de la pausa: tarjetas con foto que se deslizan */}
       <TarjetasPausa hecha={racha.hoyHecha} animoElegido={Boolean(hoyPausa)} onElegir={elegirPaso} />
+
+      {/* Pausa hecha: la siguiente mejor acción es tenerla a un toque mañana */}
+      {racha.hoyHecha && <InstalarApp lugar="hoy" />}
 
       {/* Lo que Luz notó (la inversión hecha visible) — bloque dorado claro con relieve */}
       <motion.section {...entrar(5)} aria-label="Lo que Luz notó" className="relieve-tile mb-2 flex items-center gap-3 rounded-[var(--radius-card)] p-4">

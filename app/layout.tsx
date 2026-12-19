@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   title: "Yo Soy — Tu pausa de 3 minutos con Dios",
   description:
     "Versículo, oración y reflexión para lo que sientes hoy, en 3 minutos. La Biblia Reina-Valera 1909 completa, gratis para siempre.",
+  appleWebApp: { capable: true, title: "Yo Soy", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
