@@ -1194,7 +1194,7 @@ export const HISTORIAS: Historia[] = [
     lectura: "Juan 4",
     capitulo: { codigo: "JHN", numero: 4 },
     portada: `${IMG}/samaritana-portada.jpg`,
-    posicionPortada: "50% 20%",
+    posicionPortada: "40% 8%",
     publica: "2027-03-02",
     gratis: false,
     motivo: "cantaro",
