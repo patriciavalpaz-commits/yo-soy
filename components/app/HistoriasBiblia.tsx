@@ -7,7 +7,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Amphora, BookOpen, CalendarClock, Check, Crown, Fish, Flame, FlameKindling, HandHeart, Lock, Rainbow, ShieldCheck, Waves, Wheat } from "lucide-react";
+import { Amphora, BookOpen, CalendarClock, Check, Crown, Fish, Flame, FlameKindling, HandHeart, Lock, MoonStar, Rainbow, ShieldCheck, Waves, Wheat } from "lucide-react";
 import { useAcceso } from "@/lib/useAcceso";
 import { MoonStars } from "@phosphor-icons/react";
 import { CLASE_FOTO_TILE, FotoTile, SelloTile } from "@/components/app/FotoTile";
@@ -112,6 +112,8 @@ export function HistoriasBiblia() {
                     <FlameKindling size={88} strokeWidth={1.25} />
                   ) : p.motivo === "cantaro" ? (
                     <Amphora size={88} strokeWidth={1.25} />
+                  ) : p.motivo === "estrellas" ? (
+                    <MoonStar size={88} strokeWidth={1.25} />
                   ) : (
                     <Waves size={88} strokeWidth={1.25} />
                   )}

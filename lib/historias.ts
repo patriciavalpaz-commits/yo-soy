@@ -1185,12 +1185,129 @@ export const HISTORIAS: Historia[] = [
     oracion:
       "Señor, muchas veces me siento poca cosa. Me escondo, dudo, pienso que no soy suficiente. Gracias porque tú me ves distinto. Te entrego lo poco que tengo: úsalo tú. Y cuando tenga miedo, recuérdame que tú vas conmigo. Amén.",
   },
+  {
+    id: "samaritana",
+    titulo: "La mujer samaritana",
+    para: "Para cuando cargas con tu pasado",
+    minutos: 5,
+    pasaje: "Juan 4",
+    lectura: "Juan 4",
+    capitulo: { codigo: "JHN", numero: 4 },
+    portada: `${IMG}/samaritana-portada.jpg`,
+    posicionPortada: "50% 20%",
+    publica: "2027-03-02",
+    gratis: false,
+    motivo: "cantaro",
+    secciones: [
+      {
+        titulo: "Al mediodía, sola",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto:
+              "En Samaria había un pozo muy antiguo, el pozo de Jacob. Las mujeres iban a sacar agua temprano, cuando hacía fresco, y conversaban juntas.",
+          },
+          {
+            tipo: "parrafo",
+            texto:
+              "Pero ella fue sola, al mediodía, con el sol más fuerte. Quizá para no cruzarse con nadie. Quizá para no escuchar comentarios sobre su vida.",
+          },
+          { tipo: "parrafo", texto: "Y ese día, sentado junto al pozo, había alguien esperando." },
+          { tipo: "cita", texto: "Pues Jesús, cansado del camino, así se sentó a la fuente. Era como la hora de sexta.", ref: "Juan 4:6" },
+        ],
+      },
+      {
+        titulo: "«Dame de beber»",
+        bloques: [
+          {
+            tipo: "parrafo",
+            texto:
+              "Jesús le habló primero. Algo que nadie esperaba: un judío no le dirigía la palabra a una samaritana, y menos un maestro a una mujer sola.",
+          },
+          { tipo: "cita", texto: "Vino una mujer de Samaria a sacar agua: y Jesús le dice: Dame de beber.", ref: "Juan 4:7" },
+          { tipo: "parrafo", texto: "Ella se sorprendió y se lo dijo. Y Jesús le respondió con una promesa:" },
+          {
+            tipo: "cita",
+            texto: "Si conocieses el don de Dios, y quién es el que te dice: Dame de beber: tú pedirías de él, y él te daría agua viva.",
+            ref: "Juan 4:10",
+          },
+        ],
+      },
+      {
+        titulo: "El agua que quita la sed",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/samaritana-pozo.jpg`, alt: "Jesús, sentado en el borde del pozo, conversa con la mujer samaritana que sostiene su cántaro" },
+          { tipo: "parrafo", texto: "Ella miró el pozo, hondo, y su cántaro. ¿De qué agua le hablaba? Jesús le explicó:" },
+          {
+            tipo: "cita",
+            texto: "Cualquiera que bebiere de esta agua, volverá a tener sed; mas el que bebiere del agua que yo le daré, para siempre no tendrá sed.",
+            ref: "Juan 4:13-14",
+            clave: true,
+          },
+          {
+            tipo: "parrafo",
+            texto: "Esa mujer llevaba años intentando llenar un vacío. Y Jesús le estaba ofreciendo algo que ningún pozo le podía dar.",
+          },
+        ],
+      },
+      {
+        titulo: "Él ya lo sabía todo",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/samaritana-mirada.jpg`, alt: "La mujer samaritana, con los ojos húmedos y una leve sonrisa, se siente comprendida por Jesús" },
+          {
+            tipo: "parrafo",
+            texto:
+              "Entonces Jesús tocó lo que más le dolía. Le pidió que llamara a su marido. Ella dijo: «No tengo marido». Y Jesús le contó su propia historia, sin que ella se la contara.",
+          },
+          {
+            tipo: "cita",
+            texto: "Porque cinco maridos has tenido: y el que ahora tienes no es tu marido; esto has dicho con verdad.",
+            ref: "Juan 4:18",
+          },
+          {
+            tipo: "parrafo",
+            texto:
+              "Lo sabía todo. Y aun así, no se fue. No la humilló. No le dio la espalda. Siguió conversando con ella. Y a ella, justamente a ella, le dijo quién era Él:",
+          },
+          { tipo: "cita", texto: "Dícele Jesús: Yo soy, que hablo contigo.", ref: "Juan 4:26" },
+        ],
+      },
+      {
+        titulo: "Dejó su cántaro",
+        bloques: [
+          { tipo: "imagen", src: `${IMG}/samaritana-cantaro.jpg`, alt: "Un cántaro de barro queda junto al pozo mientras la mujer corre feliz hacia el pueblo" },
+          {
+            tipo: "parrafo",
+            texto: "La mujer que había ido sola, escondiéndose, dejó su cántaro allí y corrió a la ciudad. Ya no le importaba lo que dijeran.",
+          },
+          {
+            tipo: "cita",
+            texto: "Venid, ved un hombre que me ha dicho todo lo que he hecho: ¿si quizás es éste el Cristo?",
+            ref: "Juan 4:29",
+          },
+          {
+            tipo: "parrafo",
+            texto: "Su pasado, que antes la hacía esconderse, ahora era parte de su testimonio. Y muchos creyeron por lo que ella contó.",
+          },
+          { tipo: "cita", texto: "Y muchos de los Samaritanos de aquella ciudad creyeron en él por la palabra de la mujer.", ref: "Juan 4:39" },
+        ],
+      },
+    ],
+    hoy: [
+      "Quizá cargas con tu pasado como ella cargaba su cántaro: decisiones que lamentas, cosas que no le cuentas a nadie, una historia que te hace bajar la mirada.",
+      "Jesús fue a buscarla [b]a ella, al mediodía, sabiendo todo[/b]. No esperó a que estuviera «arreglada». La miró con verdad y con amor al mismo tiempo. Lo mismo hace contigo.",
+      "Puedes dejar tu cántaro. Lo que te avergüenza no tiene la última palabra: Él sí.",
+    ],
+    versiculoHoy: { texto: "Yo soy, que hablo contigo.", ref: "Juan 4:26" },
+    oracion:
+      "Jesús, tú conoces todo lo que he hecho y aun así me buscas. Te entrego mi pasado: lo que me pesa, lo que escondo, lo que no me perdono. Dame de tu agua viva, para no tener más sed de lo que no llena. Quiero dejar mi cántaro a tus pies y caminar libre. Amén.",
+  },
 ];
 
 /** Las que vienen (aún sin texto): se muestran como "Próximamente" con su fecha. */
-export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo" | "pez" | "manos" | "llama" | "arcoiris" | "antorcha" | "cantaro";
+export type Motivo = "suenos" | "mar" | "trigo" | "corona" | "escudo" | "pez" | "manos" | "llama" | "arcoiris" | "antorcha" | "cantaro" | "estrellas";
 export const PROXIMAS: { titulo: string; para: string; publica: string; motivo?: Motivo }[] = [
-  { titulo: "La mujer samaritana", para: "Para cuando cargas con tu pasado", publica: "2027-03-02", motivo: "cantaro" },
+  { titulo: "Abraham", para: "Para cuando Dios te pide confiar sin ver", publica: "2027-03-09", motivo: "estrellas" },
 ];
 
 /** La que sigue a "desde" por fecha (escrita o anunciada). Si ya se publicó, trae su id para abrirla. */
