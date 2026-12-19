@@ -94,7 +94,7 @@ async function api(ruta: string, init?: RequestInit) {
   return r;
 }
 
-async function idDeVoz(nombre: string): Promise<string> {
+export async function idDeVoz(nombre: string): Promise<string> {
   const r = await api("/v1/voices");
   const { voices } = (await r.json()) as { voices: { voice_id: string; name: string }[] };
   const v = voices.find((x) => x.name.toLowerCase().includes(nombre.toLowerCase()));
@@ -102,7 +102,7 @@ async function idDeVoz(nombre: string): Promise<string> {
   return v.voice_id;
 }
 
-async function narrarTrozo(voz: string, texto: string, antes: string, despues: string): Promise<string> {
+export async function narrarTrozo(voz: string, texto: string, antes: string, despues: string): Promise<string> {
   mkdirSync(CACHE, { recursive: true });
   const hash = createHash("sha1").update([MODELO, voz, texto].join("|")).digest("hex").slice(0, 16);
   const f = join(CACHE, `${hash}.mp3`);
@@ -146,7 +146,8 @@ export function mezclar(trozos: string[], salida: string) {
     ].join(";"),
     "-map", "[out]", "-ac", "1", "-b:a", "64k", salida, // mono 64k: ~2,4 MB por historia (datos móviles LATAM)
   ]);
-  return Math.round(total);
+  // Duración real del archivo final (piso), la misma que muestra el reproductor.
+  return Math.floor(Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", salida]).toString()));
 }
 
 async function main() {
@@ -183,7 +184,7 @@ async function main() {
   }
 }
 
-if (process.argv[1]?.includes("narrar"))
+if (/narrar\.ts$/.test(process.argv[1] ?? ""))
   main().catch((e) => {
     console.error(String(e instanceof Error ? e.message : e));
     process.exit(1);

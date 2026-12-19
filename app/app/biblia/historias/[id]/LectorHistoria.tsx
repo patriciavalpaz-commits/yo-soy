@@ -184,7 +184,7 @@ export function LectorHistoria({ id }: { id: string }) {
           </motion.p>
           <motion.p {...entrar(3)} className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-[var(--on-photo)] [text-shadow:0_1px_8px_rgb(0_0_0/0.45)]">
             <span className="inline-flex items-center gap-1">
-              <Clock size={14} aria-hidden="true" /> {h.minutos} minutos
+              <Clock size={14} aria-hidden="true" /> {h.minutos} min de lectura
             </span>
             <span className="inline-flex items-center gap-1">
               <BookOpen size={14} aria-hidden="true" /> {h.pasaje}

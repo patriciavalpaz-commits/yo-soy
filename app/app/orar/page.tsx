@@ -14,7 +14,8 @@ import {
   Sun,
 } from "@phosphor-icons/react";
 import { BotonPrincipal, Resalta } from "@/components/onboarding/piezas";
-import { ANIMO_CORTO } from "@/lib/contenido";
+import { ANIMO_CORTO, AUDIO_PAUSA } from "@/lib/contenido";
+import { EscucharAudio } from "@/components/app/EscucharAudio";
 import {
   VERSICULOS,
   leerRespuestas,
@@ -292,6 +293,20 @@ export default function Orar() {
         </motion.section>
       ) : (
         <>
+          {/* Pausa guiada en audio: solo plan completo (la cuenta gratis no la recibe). */}
+          {!contenido.gratis && (
+          <motion.div {...entrar(2)} className="mt-6">
+            <p className="text-sm font-semibold text-[var(--text-secondary)]">¿Prefieres escucharla? Cierra los ojos y déjate guiar</p>
+            <EscucharAudio
+              className="mt-2"
+              onTerminar={() => celebracionRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" })}
+              src={AUDIO_PAUSA[pausa.animo].src}
+              duracion={AUDIO_PAUSA[pausa.animo].duracion}
+              titulo={`Tu pausa guiada · ${ANIMO_CORTO[pausa.animo]}`}
+              etiqueta="Escuchar tu pausa guiada"
+            />
+          </motion.div>
+          )}
           <motion.section
             {...entrar(2)}
             aria-label="Tu oración"
@@ -325,7 +340,7 @@ export default function Orar() {
             className="mt-6 scroll-mt-6"
           >
             <Encabezado n={3} hecho={hecha} texto="Tu reflexión · 1 min" />
-            <p className="relieve-crema rounded-[var(--radius-card)] p-5 text-base font-medium leading-relaxed">
+            <p className="rounded-[var(--radius-card)] bg-[var(--surface)] p-5 text-base font-medium leading-relaxed shadow-[var(--shadow-1)]">
               {contenido.reflexion}
             </p>
           </motion.section>

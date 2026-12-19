@@ -45,7 +45,7 @@ const IMG = "/imagenes/historias";
 export const HISTORIAS: Historia[] = [
   {
     id: "david-y-goliat",
-    audio: { src: "/audio/historias/david-y-goliat.mp3", duracion: 322 },
+    audio: { src: "/audio/historias/david-y-goliat.mp3", duracion: 321 },
     titulo: "David y Goliat",
     para: "Para cuando algo te parece demasiado grande",
     minutos: 5,
@@ -285,7 +285,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "moises-y-el-mar",
-    audio: { src: "/audio/historias/moises-y-el-mar.mp3", duracion: 305 },
+    audio: { src: "/audio/historias/moises-y-el-mar.mp3", duracion: 304 },
     titulo: "Moisés y el mar",
     para: "Para cuando no ves salida",
     minutos: 5,
@@ -403,7 +403,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "rut",
-    audio: { src: "/audio/historias/rut.mp3", duracion: 328 },
+    audio: { src: "/audio/historias/rut.mp3", duracion: 327 },
     titulo: "Rut",
     para: "Para cuando empiezas de nuevo",
     minutos: 5,
@@ -525,7 +525,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "ester",
-    audio: { src: "/audio/historias/ester.mp3", duracion: 307 },
+    audio: { src: "/audio/historias/ester.mp3", duracion: 306 },
     titulo: "Ester",
     para: "Para cuando necesitas valor",
     minutos: 5,
@@ -621,7 +621,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "daniel",
-    audio: { src: "/audio/historias/daniel.mp3", duracion: 309 },
+    audio: { src: "/audio/historias/daniel.mp3", duracion: 308 },
     titulo: "Daniel",
     para: "Para cuando tienes miedo",
     minutos: 5,
@@ -920,7 +920,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "elias",
-    audio: { src: "/audio/historias/elias.mp3", duracion: 262 },
+    audio: { src: "/audio/historias/elias.mp3", duracion: 261 },
     titulo: "Elías",
     para: "Para cuando estás agotada",
     minutos: 5,
@@ -1004,7 +1004,7 @@ export const HISTORIAS: Historia[] = [
   },
   {
     id: "noe",
-    audio: { src: "/audio/historias/noe.mp3", duracion: 277 },
+    audio: { src: "/audio/historias/noe.mp3", duracion: 276 },
     titulo: "Noé",
     para: "Para cuando te toca esperar",
     minutos: 5,

@@ -87,3 +87,12 @@ export const ANIMO_CORTO: Record<Animo, string> = {
   "en-paz": "En paz",
   otra: "Otra cosa",
 };
+
+/** Pausa guiada para escuchar (voz + música original), una por ánimo — solo plan completo. Guiones: docs/producto/PAUSAS-GUIADAS.md */
+export const AUDIO_PAUSA: Record<Animo, { src: string; duracion: number }> = {
+  ansiosa: { src: "/audio/pausas/ansiosa.mp3", duracion: 119 },
+  cansada: { src: "/audio/pausas/cansada.mp3", duracion: 95 },
+  lejos: { src: "/audio/pausas/lejos.mp3", duracion: 92 },
+  "en-paz": { src: "/audio/pausas/en-paz.mp3", duracion: 96 },
+  otra: { src: "/audio/pausas/otra.mp3", duracion: 89 },
+};
