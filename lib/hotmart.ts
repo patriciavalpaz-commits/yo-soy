@@ -105,6 +105,18 @@ export function traducirEvento(p: PayloadHotmart): EventoTraducido | null {
   }
 }
 
+/**
+ * PURCHASE_COMPLETE llega días después del APPROVED (al cerrar la garantía) por la MISMA compra: confirma, no estrena.
+ * Devuelve el estado a aplicar, o null si no hay que tocar la suscripción.
+ */
+export function estadoFinal(tipo: string, nuevo: EstadoSuscripcion, antes: EstadoSuscripcion | "gratis" | null): EstadoSuscripcion | null {
+  // Sin fila previa (se perdió el APPROVED) sí da acceso.
+  if (tipo !== "PURCHASE_COMPLETE" || !antes || antes === "gratis") return nuevo;
+  if (nuevo === "prueba") return null; // no revive una prueba cancelada ni baja a prueba a quien ya paga
+  if (antes === "cancelada" || antes === "vencida" || antes === "reembolsada" || antes === "contracargo") return antes;
+  return nuevo;
+}
+
 const DIA = 86_400_000;
 
 /** Hasta cuándo dura el acceso según el estado (incluye unos días de gracia para cobros que se demoran). */

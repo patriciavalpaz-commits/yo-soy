@@ -106,6 +106,29 @@ describe("webhook de Hotmart", () => {
     await enviar(evento("PURCHASE_APPROVED", 0));
     expect(bienvenida).not.toHaveBeenCalled();
   });
+  it("COMPLETE de una prueba ya cancelada o ya pagada: no toca la suscripción ni manda correo", async () => {
+    for (const antes of ["cancelada", "vencida", "prueba", "activa", "reembolsada"]) {
+      estadoPrevio = antes;
+      expect((await enviar(evento("PURCHASE_COMPLETE", 0))).status).toBe(200);
+    }
+    expect(aplicar()).toBeUndefined();
+    expect(bienvenida).not.toHaveBeenCalled();
+  });
+  it("COMPLETE sin APPROVED previo: sí da acceso", async () => {
+    await enviar(evento("PURCHASE_COMPLETE", 0));
+    expect(aplicar()).toMatchObject({ p_estado: "prueba" });
+  });
+  it("COMPLETE de un cobro tras cancelar: anota la venta y sigue cancelada", async () => {
+    estadoPrevio = "cancelada";
+    await enviar(evento("PURCHASE_COMPLETE", 24.99));
+    expect(aplicar()).toMatchObject({ p_estado: "cancelada", p_economico: "venta" });
+    expect(bienvenida).not.toHaveBeenCalled();
+  });
+  it("COMPLETE de un cobro en curso: sigue activa", async () => {
+    estadoPrevio = "activa";
+    await enviar(evento("PURCHASE_COMPLETE", 24.99));
+    expect(aplicar()).toMatchObject({ p_estado: "activa" });
+  });
   it("reembolso corta el acceso", async () => {
     await enviar(evento("PURCHASE_REFUNDED", 24.99));
     const a = aplicar();

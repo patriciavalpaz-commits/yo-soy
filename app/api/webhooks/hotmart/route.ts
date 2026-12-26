@@ -6,7 +6,7 @@ import crypto from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { correoBienvenida, correoPagoFallido } from "@/lib/correo";
-import { correoDe, detalleEconomico, hottokValido, idDeEvento, traducirEvento, venceSegun, type PayloadHotmart, type Plan } from "@/lib/hotmart";
+import { correoDe, detalleEconomico, hottokValido, estadoFinal, idDeEvento, traducirEvento, venceSegun, type EstadoSuscripcion, type PayloadHotmart, type Plan } from "@/lib/hotmart";
 
 
 type Resultado = "aplicado" | "duplicado" | "ilegal" | "no_autorizado" | "ajeno" | "ignorado" | "error";
@@ -100,8 +100,17 @@ export async function POST(request: NextRequest) {
   }
 
   // Estado ANTERIOR: decide qué correo corresponde (bienvenida solo al empezar; aviso de pago solo al primer fallo).
-  const { data: previa } = await admin.from("suscripciones").select("estado").eq("user_id", userId).maybeSingle<{ estado: string }>();
+  const { data: previa, error: ePrevia } = await admin.from("suscripciones").select("estado").eq("user_id", userId).maybeSingle<{ estado: EstadoSuscripcion | "gratis" }>();
+  if (ePrevia) {
+    await registrar("error", eventoId, tipo);
+    return NextResponse.json({ error: "procesamiento" }, { status: 500 });
+  }
   const antes = previa?.estado ?? null;
+  const nuevoEstado = estadoFinal(tipo, traducido.estado, antes);
+  if (!nuevoEstado) {
+    await registrar("ignorado", eventoId, tipo);
+    return NextResponse.json({ recibido: true, ignorado: "compra ya registrada" });
+  }
 
   const precio = p.data?.purchase?.price;
   const { data, error } = await admin.rpc("aplicar_evento_hotmart", {
@@ -109,9 +118,9 @@ export async function POST(request: NextRequest) {
     p_tipo: tipo,
     p_payload_hash: crypto.createHash("sha256").update(crudo).digest("hex"),
     p_user_id: userId,
-    p_estado: traducido.estado,
+    p_estado: nuevoEstado,
     p_plan: plan,
-    p_vence: venceSegun(traducido.estado, plan).toISOString(),
+    p_vence: venceSegun(nuevoEstado, plan).toISOString(),
     p_transaccion: p.data?.purchase?.transaction ?? null,
     p_suscriptor: p.data?.subscription?.subscriber?.code ?? p.data?.subscriber?.code ?? null,
     p_producto: productoId,
@@ -152,9 +161,9 @@ export async function POST(request: NextRequest) {
     }
     // Correos (18/58). Un fallo de correo no deshace el acceso ni el pago: solo queda registrado.
     const conPlan = new Set(["prueba", "activa", "atrasada"]);
-    if (traducido.estado === "prueba" && antes !== "prueba") await correoBienvenida(correo, plan, true, eventoId);
-    else if (traducido.estado === "activa" && !conPlan.has(antes ?? "")) await correoBienvenida(correo, plan, false, eventoId);
-    else if (traducido.estado === "atrasada" && antes !== "atrasada") await correoPagoFallido(correo, eventoId);
+    if (nuevoEstado === "prueba" && antes !== "prueba") await correoBienvenida(correo, plan, true, eventoId);
+    else if (nuevoEstado === "activa" && !conPlan.has(antes ?? "")) await correoBienvenida(correo, plan, false, eventoId);
+    else if (nuevoEstado === "atrasada" && antes !== "atrasada") await correoPagoFallido(correo, eventoId);
   }
   await registrar(estado === "duplicado" ? "duplicado" : estado === "ilegal" ? "ilegal" : "aplicado", eventoId, tipo);
   return NextResponse.json({ recibido: true, resultado: estado ?? "aplicado" });
